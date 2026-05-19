@@ -580,6 +580,7 @@ def _build_offsets_to_commit(
         if tp_key not in consumer_positions or \
                 next_offset > consumer_positions[tp_key].offset:
             consumer_positions[tp_key] = TopicPartition(topic, partition, next_offset)
+        log.info(f"Topic Partitions are {consumer_positions[tp_key]}")
 
     return list(consumer_positions.values())
 
