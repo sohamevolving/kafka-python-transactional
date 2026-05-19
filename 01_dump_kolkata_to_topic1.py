@@ -1,48 +1,34 @@
 #!/usr/bin/env python3
 """
 =============================================================================
- STEP 2 — Transactional Kafka Mirror  :  Topic 1  →  Topic 2
+ STEP 1 — Kolkata Locations → Kafka Topic 1  (Avro, Schema Registry)
 =============================================================================
- Reads Avro records from:
-   Source Topic : kolkata-locations-raw   (Topic 1)
- Writes them transactionally to:
-   Sink Topic   : kolkata-locations-mirror (Topic 2)
-
- Guarantees
- ─────────────────────────────────────────────────────────────────────────
-  • Exactly-once semantics (EOS)
-      – Transactional Producer  (transactional.id set)
-      – Consumer read_committed isolation
-      – send_offsets_to_transaction() commits consumer offsets atomically
-        inside the producer transaction
-  • Messages are either fully committed to Topic 2 AND offsets advanced on
-    Topic 1, or neither — no partial writes.
+ Produces ALL Kolkata locations (North + South) as Avro records into:
+   Topic : kolkata-locations-raw   (Topic 1)
+   SR    : http://localhost:8081
 
  Dependencies:
    pip install confluent-kafka[avro] fastavro requests
 
  Run:
-   python 02_transactional_mirror_topic1_to_topic2.py
-
- Stop:
-   Ctrl-C  (the current transaction is aborted cleanly before exit)
+   python 01_dump_kolkata_to_topic1.py
 =============================================================================
 """
 
+import json
 import logging
-import signal
+import struct
 import sys
 import time
-from typing import Dict
+from typing import Any
 
 import requests
-from confluent_kafka import Consumer, KafkaError, KafkaException, Producer
+from confluent_kafka import Producer
 from confluent_kafka.schema_registry import SchemaRegistryClient
-from confluent_kafka.schema_registry.avro import AvroDeserializer, AvroSerializer
+from confluent_kafka.schema_registry.avro import AvroSerializer
 from confluent_kafka.serialization import (
     MessageField,
     SerializationContext,
-    StringDeserializer,
     StringSerializer,
 )
 
@@ -55,34 +41,21 @@ logging.basicConfig(
     datefmt="%Y-%m-%d %H:%M:%S",
     handlers=[
         logging.StreamHandler(sys.stdout),
-        logging.FileHandler("mirror_topic2.log", mode="w"),
+        logging.FileHandler("dump_topic1.log", mode="w"),
     ],
 )
-log = logging.getLogger("KolkataMirror")
+log = logging.getLogger("KolkataDumper")
 
 # ─────────────────────────────────────────────────────────────────────────────
 #  Configuration
 # ─────────────────────────────────────────────────────────────────────────────
-BOOTSTRAP_SERVERS      = "localhost:9092,localhost:9093,localhost:9094"
-SCHEMA_REGISTRY_URL    = "http://localhost:8081"
-
-SOURCE_TOPIC           = "kolkata-locations-raw"       # Topic 1  (source)
-SINK_TOPIC             = "kolkata-locations-mirror"    # Topic 2  (destination)
-
-CONSUMER_GROUP_ID      = "kolkata-mirror-consumer-group"
-TRANSACTIONAL_ID       = "kolkata-mirror-txn-producer-001"
-
-# How many messages to batch inside a single transaction
-TRANSACTION_BATCH_SIZE = 10
-
-# Max milliseconds to wait for a batch before committing a partial one
-TRANSACTION_COMMIT_INTERVAL_MS = 5_000
+BOOTSTRAP_SERVERS = "localhost:9092,localhost:9093,localhost:9094"
+SCHEMA_REGISTRY_URL = "http://localhost:8081"
+SOURCE_TOPIC = "kolkata-locations-raw"   # Topic 1
 
 # ─────────────────────────────────────────────────────────────────────────────
-#  Avro Schema  (same schema as Topic 1; mirrored verbatim)
+#  Avro Schema  (registered under subject: kolkata-locations-raw-value)
 # ─────────────────────────────────────────────────────────────────────────────
-import json
-
 LOCATION_SCHEMA_STR = json.dumps(
     {
         "type": "record",
@@ -90,324 +63,212 @@ LOCATION_SCHEMA_STR = json.dumps(
         "namespace": "com.kolkata.locations",
         "doc": "A named location within Kolkata city",
         "fields": [
-            {"name": "id",        "type": "int"},
-            {"name": "name",      "type": "string"},
-            {"name": "zone",      "type": "string"},
-            {"name": "district",  "type": "string"},
-            {"name": "pincode",   "type": "string"},
-            {"name": "latitude",  "type": "double"},
-            {"name": "longitude", "type": "double"},
-            {"name": "landmark",  "type": ["null", "string"], "default": None},
-            {"name": "ts_epoch",  "type": "long"},
+            {"name": "id",         "type": "int",    "doc": "Unique location ID"},
+            {"name": "name",       "type": "string", "doc": "Location / neighbourhood name"},
+            {"name": "zone",       "type": "string", "doc": "North / South / Central / East / West"},
+            {"name": "district",   "type": "string", "doc": "Sub-district / borough"},
+            {"name": "pincode",    "type": "string", "doc": "6-digit postal code"},
+            {"name": "latitude",   "type": "double", "doc": "GPS latitude"},
+            {"name": "longitude",  "type": "double", "doc": "GPS longitude"},
+            {"name": "landmark",   "type": ["null", "string"], "default": None,
+             "doc": "Notable nearby landmark"},
+            {"name": "ts_epoch",   "type": "long",   "doc": "Event timestamp (epoch ms)"},
         ],
     }
 )
 
-
 # ─────────────────────────────────────────────────────────────────────────────
-#  Graceful Shutdown Flag
+#  Kolkata Locations Data
+#  (North Kolkata + South Kolkata + Central + East + West)
 # ─────────────────────────────────────────────────────────────────────────────
-_running = True
+KOLKATA_LOCATIONS = [
+    # ── North Kolkata ──────────────────────────────────────────────────────
+    {"id": 1,  "name": "Shyambazar",        "zone": "North", "district": "North Kolkata",  "pincode": "700004", "latitude": 22.6093, "longitude": 88.3709, "landmark": "Shyambazar Five-Point Crossing"},
+    {"id": 2,  "name": "Belgachia",         "zone": "North", "district": "North Kolkata",  "pincode": "700037", "latitude": 22.6048, "longitude": 88.3668, "landmark": "Belgachia Metro Station"},
+    {"id": 3,  "name": "Shobhabazar",       "zone": "North", "district": "North Kolkata",  "pincode": "700005", "latitude": 22.5965, "longitude": 88.3631, "landmark": "Shobhabazar Rajbari"},
+    {"id": 4,  "name": "Baranagar",         "zone": "North", "district": "North 24 Parganas", "pincode": "700036", "latitude": 22.6433, "longitude": 88.3762, "landmark": "Baranagar Municipality"},
+    {"id": 5,  "name": "Dum Dum",           "zone": "North", "district": "North 24 Parganas", "pincode": "700028", "latitude": 22.6547, "longitude": 88.3954, "landmark": "Netaji Subhas Chandra Bose Airport"},
+    {"id": 6,  "name": "Dunlop",            "zone": "North", "district": "North Kolkata",  "pincode": "700058", "latitude": 22.6377, "longitude": 88.3694, "landmark": "Dunlop Bridge"},
+    {"id": 7,  "name": "Sinthi",            "zone": "North", "district": "North Kolkata",  "pincode": "700050", "latitude": 22.6238, "longitude": 88.3771, "landmark": "Sinthi More"},
+    {"id": 8,  "name": "Ultadanga",         "zone": "North", "district": "North Kolkata",  "pincode": "700067", "latitude": 22.5948, "longitude": 88.3913, "landmark": "Ultadanga Metro Station"},
+    {"id": 9,  "name": "Nager Bazar",       "zone": "North", "district": "North Kolkata",  "pincode": "700028", "latitude": 22.6410, "longitude": 88.3991, "landmark": "Nager Bazar Market"},
+    {"id": 10, "name": "Kumartuli",         "zone": "North", "district": "North Kolkata",  "pincode": "700005", "latitude": 22.5998, "longitude": 88.3582, "landmark": "Kumartuli Idol-Makers Quarter"},
+    {"id": 11, "name": "Jorasanko",         "zone": "North", "district": "North Kolkata",  "pincode": "700007", "latitude": 22.5880, "longitude": 88.3612, "landmark": "Jorasanko Thakur Bari (Tagore House)"},
+    {"id": 12, "name": "Girish Park",       "zone": "North", "district": "North Kolkata",  "pincode": "700007", "latitude": 22.5917, "longitude": 88.3674, "landmark": "Girish Park Metro Station"},
+    {"id": 13, "name": "Hatibagan",         "zone": "North", "district": "North Kolkata",  "pincode": "700006", "latitude": 22.5935, "longitude": 88.3714, "landmark": "Hatibagan Market"},
+    {"id": 14, "name": "Maniktala",         "zone": "North", "district": "North Kolkata",  "pincode": "700054", "latitude": 22.5886, "longitude": 88.3818, "landmark": "Maniktala Market"},
+    {"id": 15, "name": "Lake Town",         "zone": "North", "district": "North 24 Parganas", "pincode": "700089", "latitude": 22.6101, "longitude": 88.4018, "landmark": "Lake Town Block A-B-C"},
+    {"id": 16, "name": "Bidhan Nagar (Salt Lake)", "zone": "North", "district": "North 24 Parganas", "pincode": "700091", "latitude": 22.5775, "longitude": 88.4312, "landmark": "Eco Park"},
+    {"id": 17, "name": "Sinthee",           "zone": "North", "district": "North Kolkata",  "pincode": "700050", "latitude": 22.6215, "longitude": 88.3808, "landmark": "Sinthee Christian Cemetery"},
+    {"id": 18, "name": "Cossipore",         "zone": "North", "district": "North Kolkata",  "pincode": "700002", "latitude": 22.6159, "longitude": 88.3648, "landmark": "Cossipore Gun & Shell Factory"},
+    {"id": 19, "name": "Chitpur",           "zone": "North", "district": "North Kolkata",  "pincode": "700002", "latitude": 22.5984, "longitude": 88.3567, "landmark": "Chitpur Road"},
+    {"id": 20, "name": "Bagbazar",          "zone": "North", "district": "North Kolkata",  "pincode": "700003", "latitude": 22.5960, "longitude": 88.3604, "landmark": "Bagbazar Sarbojanin Durgotsav"},
 
+    # ── South Kolkata ──────────────────────────────────────────────────────
+    {"id": 21, "name": "Ballygunge",        "zone": "South", "district": "South Kolkata",  "pincode": "700019", "latitude": 22.5253, "longitude": 88.3655, "landmark": "Ballygunge Phari"},
+    {"id": 22, "name": "Alipore",           "zone": "South", "district": "South Kolkata",  "pincode": "700027", "latitude": 22.5331, "longitude": 88.3348, "landmark": "Alipore Zoo"},
+    {"id": 23, "name": "Behala",            "zone": "South", "district": "South 24 Parganas", "pincode": "700034", "latitude": 22.4990, "longitude": 88.3070, "landmark": "Behala Chowrasta"},
+    {"id": 24, "name": "Tollygunge",        "zone": "South", "district": "South Kolkata",  "pincode": "700033", "latitude": 22.5006, "longitude": 88.3469, "landmark": "Tollygunge Metro Station"},
+    {"id": 25, "name": "Jadavpur",          "zone": "South", "district": "South Kolkata",  "pincode": "700032", "latitude": 22.4975, "longitude": 88.3696, "landmark": "Jadavpur University"},
+    {"id": 26, "name": "Garia",             "zone": "South", "district": "South 24 Parganas", "pincode": "700084", "latitude": 22.4631, "longitude": 88.3876, "landmark": "Garia Metro Station"},
+    {"id": 27, "name": "Dhakuria",          "zone": "South", "district": "South Kolkata",  "pincode": "700031", "latitude": 22.5107, "longitude": 88.3660, "landmark": "Dhakuria Lake"},
+    {"id": 28, "name": "Regent Park",       "zone": "South", "district": "South Kolkata",  "pincode": "700040", "latitude": 22.4924, "longitude": 88.3787, "landmark": "Regent Park Housing"},
+    {"id": 29, "name": "Narendrapur",       "zone": "South", "district": "South 24 Parganas", "pincode": "700103", "latitude": 22.4267, "longitude": 88.3970, "landmark": "Ramakrishna Mission Narendrapur"},
+    {"id": 30, "name": "Baruipur",          "zone": "South", "district": "South 24 Parganas", "pincode": "743610", "latitude": 22.3592, "longitude": 88.4309, "landmark": "Baruipur Junction"},
+    {"id": 31, "name": "New Alipore",       "zone": "South", "district": "South Kolkata",  "pincode": "700053", "latitude": 22.5154, "longitude": 88.3282, "landmark": "New Alipore Bus Depot"},
+    {"id": 32, "name": "Kasba",             "zone": "South", "district": "South Kolkata",  "pincode": "700042", "latitude": 22.5166, "longitude": 88.3907, "landmark": "Kasba Industrial Estate"},
+    {"id": 33, "name": "Netaji Nagar",      "zone": "South", "district": "South Kolkata",  "pincode": "700092", "latitude": 22.5017, "longitude": 88.3272, "landmark": "Netaji Nagar Colony"},
+    {"id": 34, "name": "Mukundapur",        "zone": "South", "district": "South 24 Parganas", "pincode": "700099", "latitude": 22.4798, "longitude": 88.4098, "landmark": "Mukundapur Metro Station"},
+    {"id": 35, "name": "Sonarpur",          "zone": "South", "district": "South 24 Parganas", "pincode": "700150", "latitude": 22.4319, "longitude": 88.4218, "landmark": "Sonarpur Junction Railway Station"},
+    {"id": 36, "name": "Patuli",            "zone": "South", "district": "South 24 Parganas", "pincode": "700094", "latitude": 22.4792, "longitude": 88.3979, "landmark": "Patuli Floating Market"},
+    {"id": 37, "name": "Rabindra Sarobar",  "zone": "South", "district": "South Kolkata",  "pincode": "700029", "latitude": 22.5100, "longitude": 88.3551, "landmark": "Rabindra Sarobar Lake"},
+    {"id": 38, "name": "Lansdowne",         "zone": "South", "district": "South Kolkata",  "pincode": "700029", "latitude": 22.5227, "longitude": 88.3512, "landmark": "Lansdowne Market"},
+    {"id": 39, "name": "Chetla",            "zone": "South", "district": "South Kolkata",  "pincode": "700027", "latitude": 22.5259, "longitude": 88.3399, "landmark": "Chetla Agrani Club"},
+    {"id": 40, "name": "Kalighat",          "zone": "South", "district": "South Kolkata",  "pincode": "700026", "latitude": 22.5200, "longitude": 88.3434, "landmark": "Kalighat Kali Temple"},
 
-def _handle_signal(sig, frame):  # noqa: ANN001
-    global _running
-    log.warning("[SIGNAL] Received signal %s — initiating graceful shutdown …", sig)
-    _running = False
+    # ── Central Kolkata ────────────────────────────────────────────────────
+    {"id": 41, "name": "Esplanade",         "zone": "Central", "district": "Central Kolkata", "pincode": "700001", "latitude": 22.5627, "longitude": 88.3500, "landmark": "Esplanade Metro Station"},
+    {"id": 42, "name": "BBD Bagh",          "zone": "Central", "district": "Central Kolkata", "pincode": "700001", "latitude": 22.5691, "longitude": 88.3476, "landmark": "Writers' Building"},
+    {"id": 43, "name": "Bowbazar",          "zone": "Central", "district": "Central Kolkata", "pincode": "700012", "latitude": 22.5703, "longitude": 88.3644, "landmark": "Bowbazar Jewellery Market"},
+    {"id": 44, "name": "Park Street",       "zone": "Central", "district": "Central Kolkata", "pincode": "700016", "latitude": 22.5519, "longitude": 88.3518, "landmark": "Park Street Restaurant Row"},
+    {"id": 45, "name": "Dharmatala",        "zone": "Central", "district": "Central Kolkata", "pincode": "700013", "latitude": 22.5600, "longitude": 88.3480, "landmark": "New Market (Hogg Market)"},
 
+    # ── East Kolkata ───────────────────────────────────────────────────────
+    {"id": 46, "name": "Phoolbagan",        "zone": "East",  "district": "East Kolkata",   "pincode": "700054", "latitude": 22.5789, "longitude": 88.3950, "landmark": "Phoolbagan Metro Station"},
+    {"id": 47, "name": "Kankurgachi",       "zone": "East",  "district": "East Kolkata",   "pincode": "700054", "latitude": 22.5785, "longitude": 88.3876, "landmark": "Kankurgachi Park"},
+    {"id": 48, "name": "Sealdah",           "zone": "East",  "district": "Central Kolkata","pincode": "700014", "latitude": 22.5656, "longitude": 88.3697, "landmark": "Sealdah Railway Station"},
+    {"id": 49, "name": "Topsia",            "zone": "East",  "district": "East Kolkata",   "pincode": "700046", "latitude": 22.5380, "longitude": 88.3985, "landmark": "Topsia Road"},
+    {"id": 50, "name": "Rajarhat",          "zone": "East",  "district": "North 24 Parganas","pincode": "700136","latitude": 22.5988, "longitude": 88.4788, "landmark": "New Town Action Area"},
 
-signal.signal(signal.SIGINT,  _handle_signal)
-signal.signal(signal.SIGTERM, _handle_signal)
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-#  Helper: wait for Schema Registry
-# ─────────────────────────────────────────────────────────────────────────────
-def _wait_for_schema_registry(url: str, max_attempts: int = 15) -> None:
-    log.info("[INIT] Waiting for Schema Registry at %s …", url)
-    for attempt in range(1, max_attempts + 1):
-        try:
-            resp = requests.get(f"{url}/subjects", timeout=5)
-            resp.raise_for_status()
-            log.info("[INIT] Schema Registry is UP ✓  (attempt %d)", attempt)
-            return
-        except Exception as exc:
-            log.warning("[INIT] SR not ready (attempt %d/%d): %s",
-                        attempt, max_attempts, exc)
-            time.sleep(3)
-    log.error("[INIT] Schema Registry unreachable. Aborting.")
-    sys.exit(1)
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-#  Build Consumer
-# ─────────────────────────────────────────────────────────────────────────────
-def _build_consumer(sr_client: SchemaRegistryClient) -> tuple:
-    """Returns (consumer, avro_deserializer, string_deserializer)."""
-    log.info("[CONSUMER] Building Kafka Consumer …")
-
-    avro_deserializer   = AvroDeserializer(sr_client, LOCATION_SCHEMA_STR)
-    string_deserializer = StringDeserializer("utf_8")
-
-    consumer_conf = {
-        "bootstrap.servers":  BOOTSTRAP_SERVERS,
-        "group.id":           CONSUMER_GROUP_ID,
-        "auto.offset.reset":  "earliest",
-
-        # ── EOS: read only committed messages from Topic 1 ────────────────
-        "isolation.level":    "read_committed",
-
-        # ── Manual offset management — we commit inside the transaction ───
-        "enable.auto.commit": False,
-
-        # Session / heartbeat tuning
-        "session.timeout.ms":           30_000,
-        "heartbeat.interval.ms":         3_000,
-        "max.poll.interval.ms":        300_000,
-    }
-
-    consumer = Consumer(consumer_conf)
-    log.info("[CONSUMER] Consumer created ✓ (group=%s)", CONSUMER_GROUP_ID)
-    return consumer, avro_deserializer, string_deserializer
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-#  Build Transactional Producer
-# ─────────────────────────────────────────────────────────────────────────────
-def _build_txn_producer(sr_client: SchemaRegistryClient) -> tuple:
-    """Returns (producer, avro_serializer, string_serializer)."""
-    log.info("[PRODUCER] Building Transactional Kafka Producer …")
-
-    avro_serializer   = AvroSerializer(sr_client, LOCATION_SCHEMA_STR, lambda o, c: o)
-    string_serializer = StringSerializer("utf_8")
-
-    producer_conf = {
-        "bootstrap.servers":  BOOTSTRAP_SERVERS,
-
-        # ── Exactly-once: transactional.id enables EOS ───────────────────
-        "transactional.id":   TRANSACTIONAL_ID,
-
-        # Idempotence is automatically enabled when transactional.id is set
-        "enable.idempotence": True,
-        "acks":               "all",
-
-        "retries":            20,
-        "retry.backoff.ms":   500,
-
-        "compression.type":   "snappy",
-        "linger.ms":          5,
-        "batch.size":         32768,
-
-        # Transaction timeout — keep longer than max poll interval
-        "transaction.timeout.ms": 60_000,
-    }
-
-    producer = Producer(producer_conf)
-    log.info("[PRODUCER] Initialising transactions on broker …")
-    producer.init_transactions()
-    log.info("[PRODUCER] Transactions initialised ✓ (transactional.id=%s)",
-             TRANSACTIONAL_ID)
-    return producer, avro_serializer, string_serializer
+    # ── West Kolkata (Howrah-adjacent) ─────────────────────────────────────
+    {"id": 51, "name": "Garden Reach",      "zone": "West",  "district": "South Kolkata",  "pincode": "700024", "latitude": 22.5329, "longitude": 88.2999, "landmark": "Garden Reach Shipbuilders"},
+    {"id": 52, "name": "Metiabruz",         "zone": "West",  "district": "South Kolkata",  "pincode": "700024", "latitude": 22.5272, "longitude": 88.2938, "landmark": "Metiabruz Imambara"},
+    {"id": 53, "name": "Kidderpore",        "zone": "West",  "district": "South Kolkata",  "pincode": "700023", "latitude": 22.5322, "longitude": 88.3165, "landmark": "Kidderpore Docks"},
+    {"id": 54, "name": "Watgunge",          "zone": "West",  "district": "South Kolkata",  "pincode": "700023", "latitude": 22.5287, "longitude": 88.3213, "landmark": "Watgunge Crossing"},
+    {"id": 55, "name": "Taratala",          "zone": "West",  "district": "South Kolkata",  "pincode": "700088", "latitude": 22.5124, "longitude": 88.3077, "landmark": "Taratala Road Industrial Belt"},
+]
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-#  Main Mirror Loop
+#  Delivery Report Callback
+# ─────────────────────────────────────────────────────────────────────────────
+def delivery_report(err, msg):
+    if err is not None:
+        log.error("❌ Delivery FAILED | topic=%s partition=%s | %s",
+                  msg.topic(), msg.partition(), err)
+    else:
+        log.info(
+            "✅ Delivered        | topic=%-30s partition=%d offset=%d key=%s",
+            msg.topic(), msg.partition(), msg.offset(),
+            msg.key().decode() if msg.key() else "None",
+        )
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  Main
 # ─────────────────────────────────────────────────────────────────────────────
 def main() -> None:
     log.info("=" * 70)
-    log.info("  STEP 2 — Transactional Kafka Mirror")
-    log.info("  Source : %s", SOURCE_TOPIC)
-    log.info("  Sink   : %s", SINK_TOPIC)
-    log.info("  EOS    : transactional.id=%s", TRANSACTIONAL_ID)
+    log.info("  STEP 1 — Kolkata Location Dumper → Topic 1")
     log.info("=" * 70)
 
-    _wait_for_schema_registry(SCHEMA_REGISTRY_URL)
+    # ── 1. Wait for Schema Registry ──────────────────────────────────────────
+    log.info("[INIT] Checking Schema Registry at %s …", SCHEMA_REGISTRY_URL)
+    for attempt in range(1, 11):
+        try:
+            resp = requests.get(f"{SCHEMA_REGISTRY_URL}/subjects", timeout=5)
+            resp.raise_for_status()
+            log.info("[INIT] Schema Registry is UP ✓  (subjects: %s)", resp.json())
+            break
+        except Exception as exc:
+            log.warning("[INIT] SR not ready (attempt %d/10): %s", attempt, exc)
+            time.sleep(3)
+    else:
+        log.error("[INIT] Schema Registry unreachable after 10 attempts. Aborting.")
+        sys.exit(1)
 
-    # ── Schema Registry client (shared) ─────────────────────────────────────
+    # ── 2. Build SchemaRegistryClient ────────────────────────────────────────
     log.info("[SR]   Connecting to Schema Registry …")
-    sr_client = SchemaRegistryClient({"url": SCHEMA_REGISTRY_URL})
+    sr_conf = {"url": SCHEMA_REGISTRY_URL}
+    schema_registry_client = SchemaRegistryClient(sr_conf)
     log.info("[SR]   SchemaRegistryClient created ✓")
 
-    # ── Consumer ─────────────────────────────────────────────────────────────
-    consumer, avro_deser, str_deser = _build_consumer(sr_client)
+    # ── 3. Create AvroSerializer ─────────────────────────────────────────────
+    log.info("[SR]   Registering / fetching Avro schema for subject '%s-value' …",
+             SOURCE_TOPIC)
+    avro_serializer = AvroSerializer(
+        schema_registry_client,
+        LOCATION_SCHEMA_STR,
+        lambda obj, ctx: obj,          # passthrough (dict → Avro)
+    )
+    log.info("[SR]   AvroSerializer ready ✓")
 
-    log.info("[CONSUMER] Subscribing to topic '%s' …", SOURCE_TOPIC)
-    consumer.subscribe([SOURCE_TOPIC])
-    log.info("[CONSUMER] Subscribed ✓")
+    string_serializer = StringSerializer("utf_8")
 
-    # ── Transactional Producer ────────────────────────────────────────────────
-    producer, avro_ser, str_ser = _build_txn_producer(sr_client)
+    # ── 4. Build Producer ────────────────────────────────────────────────────
+    log.info("[PROD] Building Kafka Producer (bootstrap: %s) …", BOOTSTRAP_SERVERS)
+    producer_conf = {
+        "bootstrap.servers": BOOTSTRAP_SERVERS,
+        "acks": "all",                 # wait for all ISR replicas
+        "enable.idempotence": True,    # exactly-once within producer session
+        "retries": 10,
+        "retry.backoff.ms": 500,
+        "compression.type": "snappy",
+        "linger.ms": 5,
+        "batch.size": 32768,
+    }
+    producer = Producer(producer_conf)
+    log.info("[PROD] Producer created ✓")
 
-    # ── Counters ──────────────────────────────────────────────────────────────
-    total_consumed   = 0
-    total_produced   = 0
-    total_txn_ok     = 0
-    total_txn_abort  = 0
+    # ── 5. Produce all locations ──────────────────────────────────────────────
+    log.info("[PROD] Starting to produce %d Kolkata location records to topic '%s' …",
+             len(KOLKATA_LOCATIONS), SOURCE_TOPIC)
 
-    # ── Mirror Loop ───────────────────────────────────────────────────────────
-    log.info("[MIRROR] Starting main mirror loop …")
-    log.info("[MIRROR] Batch size=%d  Commit interval=%d ms",
-             TRANSACTION_BATCH_SIZE, TRANSACTION_COMMIT_INTERVAL_MS)
+    produced = 0
+    failed = 0
+    ts_now = int(time.time() * 1000)
 
-    try:
-        while _running:
-            batch_messages   = []      # (msg_object, deserialized_value, key_str)
-            batch_start_ms   = int(time.time() * 1000)
+    for loc in KOLKATA_LOCATIONS:
+        record = {**loc, "ts_epoch": ts_now}
+        key    = f"kolkata-loc-{loc['id']}"
 
-            # ── Gather a batch ────────────────────────────────────────────────
-            log.info("[TXN]  Gathering next batch (max %d records, %d ms window) …",
-                     TRANSACTION_BATCH_SIZE, TRANSACTION_COMMIT_INTERVAL_MS)
+        log.info(
+            "[PROD] Producing record %02d/%02d | id=%-3d zone=%-8s name=%s",
+            loc["id"], len(KOLKATA_LOCATIONS), loc["id"], loc["zone"], loc["name"],
+        )
 
-            while len(batch_messages) < TRANSACTION_BATCH_SIZE and _running:
-                elapsed = int(time.time() * 1000) - batch_start_ms
-                if elapsed >= TRANSACTION_COMMIT_INTERVAL_MS:
-                    log.info("[TXN]  Commit interval elapsed (%d ms) — committing partial batch",
-                             elapsed)
-                    break
-
-                poll_timeout = max(0.1, (TRANSACTION_COMMIT_INTERVAL_MS - elapsed) / 1000)
-                msg = consumer.poll(timeout=poll_timeout)
-
-                if msg is None:
-                    continue
-
-                if msg.error():
-                    if msg.error().code() == KafkaError._PARTITION_EOF:
-                        log.info("[CONSUMER] Reached end of partition %d @ offset %d",
-                                 msg.partition(), msg.offset())
-                        continue
-                    else:
-                        raise KafkaException(msg.error())
-
-                # ── Deserialise ───────────────────────────────────────────────
-                key_str = str_deser(msg.key()) if msg.key() else None
-                value   = avro_deser(
-                    msg.value(),
+        try:
+            producer.produce(
+                topic   = SOURCE_TOPIC,
+                key     = string_serializer(key),
+                value   = avro_serializer(
+                    record,
                     SerializationContext(SOURCE_TOPIC, MessageField.VALUE),
-                )
-
-                log.info(
-                    "[CONSUMER] Consumed msg | topic=%s partition=%d offset=%d "
-                    "key=%s id=%-3s zone=%-8s name=%s",
-                    msg.topic(), msg.partition(), msg.offset(),
-                    key_str,
-                    value.get("id")   if value else "?",
-                    value.get("zone") if value else "?",
-                    value.get("name") if value else "?",
-                )
-
-                batch_messages.append((msg, value, key_str))
-                total_consumed += 1
-
-            # ── Skip empty batches ────────────────────────────────────────────
-            if not batch_messages:
-                if not _running:
-                    break
-                log.debug("[TXN]  Empty poll window — waiting …")
-                time.sleep(0.5)
-                continue
-
-            # ══════════════════════════════════════════════════════════════════
-            #  TRANSACTION  BEGIN
-            # ══════════════════════════════════════════════════════════════════
-            txn_id_label = (
-                f"txn-{total_txn_ok + total_txn_abort + 1:05d}"
-                f"  [{len(batch_messages)} records]"
+                ),
+                on_delivery = delivery_report,
             )
-            log.info("[TXN]  ─── BEGIN TRANSACTION %s ───", txn_id_label)
-            producer.begin_transaction()
+            produced += 1
+        except Exception as exc:
+            log.error("[PROD] Failed to enqueue record %d: %s", loc["id"], exc)
+            failed += 1
 
-            try:
-                # ── Produce each message to sink topic ────────────────────────
-                for msg_obj, value, key_str in batch_messages:
-                    serialized_key   = str_ser(key_str) if key_str else None
-                    serialized_value = avro_ser(
-                        value,
-                        SerializationContext(SINK_TOPIC, MessageField.VALUE),
-                    )
+        # Poll delivery reports periodically
+        producer.poll(0)
 
-                    log.info(
-                        "[TXN]    Producing → %s | key=%s id=%-3s zone=%-8s name=%s",
-                        SINK_TOPIC, key_str,
-                        value.get("id")   if value else "?",
-                        value.get("zone") if value else "?",
-                        value.get("name") if value else "?",
-                    )
+    # ── 6. Flush ──────────────────────────────────────────────────────────────
+    log.info("[PROD] All %d records enqueued. Flushing … (waiting for brokers)", produced)
+    remaining = producer.flush(timeout=60)
+    if remaining:
+        log.warning("[PROD] %d messages still pending after flush timeout!", remaining)
+    else:
+        log.info("[PROD] Flush complete — all messages acknowledged ✓")
 
-                    producer.produce(
-                        topic = SINK_TOPIC,
-                        key   = serialized_key,
-                        value = serialized_value,
-                    )
-                    total_produced += 1
-
-                # ── Send consumer offsets to transaction ──────────────────────
-                #    This atomically commits the offsets together with the
-                #    produce — if the transaction aborts, offsets roll back too.
-                log.info("[TXN]    Calling send_offsets_to_transaction …")
-                consumer_positions: Dict[str, object] = {}
-                for msg_obj, _, _ in batch_messages:
-                    tp = msg_obj.topic_partition()
-                    # Offset to commit = last consumed offset + 1
-                    if tp not in consumer_positions or \
-                            msg_obj.offset() + 1 > consumer_positions[tp].offset:
-                        from confluent_kafka import TopicPartition
-                        consumer_positions[tp] = TopicPartition(
-                            tp.topic, tp.partition, msg_obj.offset() + 1
-                        )
-
-                offsets_to_commit = list(consumer_positions.values())
-                log.info("[TXN]    Committing offsets atomically: %s",
-                         [(o.topic, o.partition, o.offset) for o in offsets_to_commit])
-
-                producer.send_offsets_to_transaction(
-                    offsets_to_commit,
-                    consumer.consumer_group_metadata(),
-                )
-
-                # ── Commit transaction ─────────────────────────────────────────
-                log.info("[TXN]    Committing transaction …")
-                producer.commit_transaction()
-                total_txn_ok += 1
-                log.info("[TXN]  ─── COMMITTED %s ✅ ───", txn_id_label)
-
-            except KafkaException as kafka_exc:
-                # ── Abort on any Kafka error ───────────────────────────────────
-                log.error("[TXN]  KafkaException during transaction: %s", kafka_exc)
-                log.warning("[TXN]  Aborting transaction %s …", txn_id_label)
-                producer.abort_transaction()
-                total_txn_abort += 1
-                log.warning("[TXN]  ─── ABORTED %s ❌ ───", txn_id_label)
-                time.sleep(1)   # Brief back-off before retry
-
-            except Exception as exc:
-                log.exception("[TXN]  Unexpected error: %s — aborting transaction", exc)
-                try:
-                    producer.abort_transaction()
-                except Exception:
-                    pass
-                total_txn_abort += 1
-                raise
-
-    finally:
-        # ── Cleanup ────────────────────────────────────────────────────────────
-        log.info("[SHUTDOWN] Closing consumer …")
-        consumer.close()
-        log.info("[SHUTDOWN] Consumer closed ✓")
-
-        log.info("[SHUTDOWN] Flushing producer …")
-        producer.flush(timeout=30)
-        log.info("[SHUTDOWN] Producer flushed ✓")
-
-        log.info("=" * 70)
-        log.info("  FINAL SUMMARY")
-        log.info("  Source Topic  : %s", SOURCE_TOPIC)
-        log.info("  Sink Topic    : %s", SINK_TOPIC)
-        log.info("  Consumed msgs : %d", total_consumed)
-        log.info("  Produced msgs : %d", total_produced)
-        log.info("  Txn Committed : %d ✅", total_txn_ok)
-        log.info("  Txn Aborted   : %d ❌", total_txn_abort)
-        log.info("=" * 70)
+    # ── 7. Summary ────────────────────────────────────────────────────────────
+    log.info("=" * 70)
+    log.info("  SUMMARY")
+    log.info("  Topic   : %s", SOURCE_TOPIC)
+    log.info("  Produced: %d ✅   Failed: %d ❌", produced, failed)
+    log.info("=" * 70)
 
 
 if __name__ == "__main__":

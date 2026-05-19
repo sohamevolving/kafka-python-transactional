@@ -1,0 +1,212 @@
+2026-05-19 18:48:24  INFO      KolkataMirror  |  ======================================================================
+2026-05-19 18:48:24  INFO      KolkataMirror  |    STEP 2 -- Transactional Kafka Mirror
+2026-05-19 18:48:24  INFO      KolkataMirror  |    Source          : kolkata-locations-raw
+2026-05-19 18:48:24  INFO      KolkataMirror  |    Sink            : kolkata-locations-mirror
+2026-05-19 18:48:24  INFO      KolkataMirror  |    Bootstrap       : localhost:9092,localhost:9093,localhost:9094
+2026-05-19 18:48:24  INFO      KolkataMirror  |    Schema Registry : http://localhost:8081
+2026-05-19 18:48:24  INFO      KolkataMirror  |    Consumer Group  : kolkata-mirror-consumer-group
+2026-05-19 18:48:24  INFO      KolkataMirror  |    Txn ID format   : kolkata-mirror-raw-p<N>.<M>...  (assigned after rebalance)
+2026-05-19 18:48:24  INFO      KolkataMirror  |    Txn init retry  : max_attempts=15  backoff=3.0 s
+2026-05-19 18:48:24  INFO      KolkataMirror  |  ======================================================================
+2026-05-19 18:48:24  INFO      KolkataMirror  |  [INIT] Waiting for Schema Registry at http://localhost:8081 ...
+2026-05-19 18:48:24  INFO      KolkataMirror  |  [INIT] Schema Registry is UP  (attempt 1)
+2026-05-19 18:48:24  INFO      KolkataMirror  |  [SR] Connecting to Schema Registry ...
+2026-05-19 18:48:25  INFO      KolkataMirror  |  [SR] SchemaRegistryClient created
+2026-05-19 18:48:25  INFO      KolkataMirror  |  [CONSUMER] Building Kafka Consumer ...
+2026-05-19 18:48:25  INFO      KolkataMirror  |  [CONSUMER] Consumer created  group='kolkata-mirror-consumer-group'
+2026-05-19 18:48:25  INFO      KolkataMirror  |  [CONSUMER] Subscribing to 'kolkata-locations-raw' with rebalance listener ...
+2026-05-19 18:48:25  INFO      KolkataMirror  |  [CONSUMER] Subscribed  (waiting for partition assignment ...)
+2026-05-19 18:48:25  INFO      KolkataMirror  |  [MIRROR] Starting main mirror loop ...
+2026-05-19 18:48:25  INFO      KolkataMirror  |  [MIRROR] Batch size=10  Commit interval=5000 ms
+2026-05-19 18:48:28  INFO      KolkataMirror  |  [REBALANCE] -- on_assign ------------------------------------------
+2026-05-19 18:48:28  INFO      KolkataMirror  |  [REBALANCE] Assigned partitions : [0, 1, 2, 3, 4, 5]
+2026-05-19 18:48:28  INFO      KolkataMirror  |  [REBALANCE] Partitions recorded as pending -- producer will be built in main loop (deferred, with retry).
+2026-05-19 18:48:28  INFO      KolkataMirror  |  [REBALANCE] -----------------------------------------------------------
+2026-05-19 18:48:28  INFO      KolkataMirror  |  [MIRROR] Building producer for pending partitions [0, 1, 2, 3, 4, 5] txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' (with retry) ...
+2026-05-19 18:48:28  INFO      KolkataMirror  |  [PRODUCER] Building Transactional Producer | txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' ...
+2026-05-19 18:48:28  INFO      KolkataMirror  |  [PRODUCER] Initialising transactions on broker ...
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [PRODUCER] Transactions initialised  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5'
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [MIRROR] Producer ready  partitions=[0, 1, 2, 3, 4, 5]  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5'
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:48:29  INFO      httpx  |  HTTP Request: GET http://localhost:8081/associations/resources/-/kolkata-locations-raw?resourceType=topic&associationType=value "HTTP/1.1 404 Not Found"
+2026-05-19 18:48:29  INFO      httpx  |  HTTP Request: GET http://localhost:8081/schemas/ids/1?subject=kolkata-locations-raw-value "HTTP/1.1 200 OK"
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=0 key=kolkata-loc-3 id=3   zone=North    name=Shobhabazar
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=1 key=kolkata-loc-8 id=8   zone=North    name=Ultadanga
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=2 key=kolkata-loc-9 id=9   zone=North    name=Nager Bazar
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=3 key=kolkata-loc-14 id=14  zone=North    name=Maniktala
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=4 key=kolkata-loc-15 id=15  zone=North    name=Lake Town
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=5 key=kolkata-loc-16 id=16  zone=North    name=Bidhan Nagar (Salt Lake)
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=6 key=kolkata-loc-17 id=17  zone=North    name=Sinthee
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=7 key=kolkata-loc-22 id=22  zone=South    name=Alipore
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=8 key=kolkata-loc-28 id=28  zone=South    name=Regent Park
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=9 key=kolkata-loc-34 id=34  zone=South    name=Mukundapur
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]  --- BEGIN txn-00001  [10 records]  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' ---
+2026-05-19 18:48:29  INFO      httpx  |  HTTP Request: GET http://localhost:8081/associations/resources/-/kolkata-locations-mirror?resourceType=topic&associationType=value "HTTP/1.1 404 Not Found"
+2026-05-19 18:48:29  INFO      httpx  |  HTTP Request: POST http://localhost:8081/subjects/kolkata-locations-mirror-value/versions?normalize=False "HTTP/1.1 200 OK"
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-3 id=3   zone=North    name=Shobhabazar
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-8 id=8   zone=North    name=Ultadanga
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-9 id=9   zone=North    name=Nager Bazar
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-14 id=14  zone=North    name=Maniktala
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-15 id=15  zone=North    name=Lake Town
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-16 id=16  zone=North    name=Bidhan Nagar (Salt Lake)
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-17 id=17  zone=North    name=Sinthee
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-22 id=22  zone=South    name=Alipore
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-28 id=28  zone=South    name=Regent Park
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-34 id=34  zone=South    name=Mukundapur
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    Offsets -> [('kolkata-locations-raw', 5, 10)]
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]  --- COMMITTED txn-00001  [10 records]  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' ---
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=10 key=kolkata-loc-42 id=42  zone=Central  name=BBD Bagh
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=11 key=kolkata-loc-48 id=48  zone=East     name=Sealdah
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=12 key=kolkata-loc-54 id=54  zone=West     name=Watgunge
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=5 offset=13 key=kolkata-loc-55 id=55  zone=West     name=Taratala
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=0 offset=0 key=kolkata-loc-6 id=6   zone=North    name=Dunlop
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=0 offset=1 key=kolkata-loc-11 id=11  zone=North    name=Jorasanko
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=0 offset=2 key=kolkata-loc-12 id=12  zone=North    name=Girish Park
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=0 offset=3 key=kolkata-loc-13 id=13  zone=North    name=Hatibagan
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=0 offset=4 key=kolkata-loc-24 id=24  zone=South    name=Tollygunge
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [CONSUMER] msg | partition=0 offset=5 key=kolkata-loc-25 id=25  zone=South    name=Jadavpur
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]  --- BEGIN txn-00002  [10 records]  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' ---
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-42 id=42  zone=Central  name=BBD Bagh
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-48 id=48  zone=East     name=Sealdah
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-54 id=54  zone=West     name=Watgunge
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-55 id=55  zone=West     name=Taratala
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-6 id=6   zone=North    name=Dunlop
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-11 id=11  zone=North    name=Jorasanko
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-12 id=12  zone=North    name=Girish Park
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-13 id=13  zone=North    name=Hatibagan
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-24 id=24  zone=South    name=Tollygunge
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-25 id=25  zone=South    name=Jadavpur
+2026-05-19 18:48:29  INFO      KolkataMirror  |  [TXN]    Offsets -> [('kolkata-locations-raw', 5, 14), ('kolkata-locations-raw', 0, 6)]
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]  --- COMMITTED txn-00002  [10 records]  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' ---
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [CONSUMER] msg | partition=0 offset=6 key=kolkata-loc-27 id=27  zone=South    name=Dhakuria
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [CONSUMER] msg | partition=0 offset=7 key=kolkata-loc-30 id=30  zone=South    name=Baruipur
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [CONSUMER] msg | partition=0 offset=8 key=kolkata-loc-32 id=32  zone=South    name=Kasba
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [CONSUMER] msg | partition=0 offset=9 key=kolkata-loc-44 id=44  zone=Central  name=Park Street
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [CONSUMER] msg | partition=0 offset=10 key=kolkata-loc-50 id=50  zone=East     name=Rajarhat
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [CONSUMER] msg | partition=4 offset=0 key=kolkata-loc-4 id=4   zone=North    name=Baranagar
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [CONSUMER] msg | partition=4 offset=1 key=kolkata-loc-5 id=5   zone=North    name=Dum Dum
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [CONSUMER] msg | partition=4 offset=2 key=kolkata-loc-7 id=7   zone=North    name=Sinthi
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [CONSUMER] msg | partition=4 offset=3 key=kolkata-loc-10 id=10  zone=North    name=Kumartuli
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [CONSUMER] msg | partition=4 offset=4 key=kolkata-loc-18 id=18  zone=North    name=Cossipore
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]  --- BEGIN txn-00003  [10 records]  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' ---
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-27 id=27  zone=South    name=Dhakuria
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-30 id=30  zone=South    name=Baruipur
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-32 id=32  zone=South    name=Kasba
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-44 id=44  zone=Central  name=Park Street
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-50 id=50  zone=East     name=Rajarhat
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-4 id=4   zone=North    name=Baranagar
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-5 id=5   zone=North    name=Dum Dum
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-7 id=7   zone=North    name=Sinthi
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-10 id=10  zone=North    name=Kumartuli
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-18 id=18  zone=North    name=Cossipore
+2026-05-19 18:48:30  INFO      KolkataMirror  |  [TXN]    Offsets -> [('kolkata-locations-raw', 0, 11), ('kolkata-locations-raw', 4, 5)]
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]  --- COMMITTED txn-00003  [10 records]  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' ---
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=4 offset=5 key=kolkata-loc-39 id=39  zone=South    name=Chetla
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=4 offset=6 key=kolkata-loc-45 id=45  zone=Central  name=Dharmatala
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=4 offset=7 key=kolkata-loc-46 id=46  zone=East     name=Phoolbagan
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=4 offset=8 key=kolkata-loc-47 id=47  zone=East     name=Kankurgachi
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=4 offset=9 key=kolkata-loc-52 id=52  zone=West     name=Metiabruz
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=4 offset=10 key=kolkata-loc-53 id=53  zone=West     name=Kidderpore
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=1 offset=0 key=kolkata-loc-1 id=1   zone=North    name=Shyambazar
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=1 offset=1 key=kolkata-loc-2 id=2   zone=North    name=Belgachia
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=1 offset=2 key=kolkata-loc-37 id=37  zone=South    name=Rabindra Sarobar
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=1 offset=3 key=kolkata-loc-40 id=40  zone=South    name=Kalighat
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]  --- BEGIN txn-00004  [10 records]  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' ---
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-39 id=39  zone=South    name=Chetla
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-45 id=45  zone=Central  name=Dharmatala
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-46 id=46  zone=East     name=Phoolbagan
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-47 id=47  zone=East     name=Kankurgachi
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-52 id=52  zone=West     name=Metiabruz
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-53 id=53  zone=West     name=Kidderpore
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-1 id=1   zone=North    name=Shyambazar
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-2 id=2   zone=North    name=Belgachia
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-37 id=37  zone=South    name=Rabindra Sarobar
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-40 id=40  zone=South    name=Kalighat
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    Offsets -> [('kolkata-locations-raw', 4, 11), ('kolkata-locations-raw', 1, 4)]
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]  --- COMMITTED txn-00004  [10 records]  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' ---
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=1 offset=4 key=kolkata-loc-43 id=43  zone=Central  name=Bowbazar
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=1 offset=5 key=kolkata-loc-49 id=49  zone=East     name=Topsia
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=3 offset=0 key=kolkata-loc-20 id=20  zone=North    name=Bagbazar
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=3 offset=1 key=kolkata-loc-21 id=21  zone=South    name=Ballygunge
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=3 offset=2 key=kolkata-loc-23 id=23  zone=South    name=Behala
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=3 offset=3 key=kolkata-loc-29 id=29  zone=South    name=Narendrapur
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=3 offset=4 key=kolkata-loc-35 id=35  zone=South    name=Sonarpur
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=3 offset=5 key=kolkata-loc-36 id=36  zone=South    name=Patuli
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=3 offset=6 key=kolkata-loc-41 id=41  zone=Central  name=Esplanade
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=2 offset=0 key=kolkata-loc-19 id=19  zone=North    name=Chitpur
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]  --- BEGIN txn-00005  [10 records]  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' ---
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-43 id=43  zone=Central  name=Bowbazar
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-49 id=49  zone=East     name=Topsia
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-20 id=20  zone=North    name=Bagbazar
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-21 id=21  zone=South    name=Ballygunge
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-23 id=23  zone=South    name=Behala
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-29 id=29  zone=South    name=Narendrapur
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-35 id=35  zone=South    name=Sonarpur
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-36 id=36  zone=South    name=Patuli
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-41 id=41  zone=Central  name=Esplanade
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-19 id=19  zone=North    name=Chitpur
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]    Offsets -> [('kolkata-locations-raw', 1, 6), ('kolkata-locations-raw', 3, 7), ('kolkata-locations-raw', 2, 1)]
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]  --- COMMITTED txn-00005  [10 records]  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' ---
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=2 offset=1 key=kolkata-loc-26 id=26  zone=South    name=Garia
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=2 offset=2 key=kolkata-loc-31 id=31  zone=South    name=New Alipore
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=2 offset=3 key=kolkata-loc-33 id=33  zone=South    name=Netaji Nagar
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=2 offset=4 key=kolkata-loc-38 id=38  zone=South    name=Lansdowne
+2026-05-19 18:48:31  INFO      KolkataMirror  |  [CONSUMER] msg | partition=2 offset=5 key=kolkata-loc-51 id=51  zone=West     name=Garden Reach
+2026-05-19 18:48:37  INFO      KolkataMirror  |  [TXN]  Commit interval elapsed (5172 ms) -- flushing partial batch
+2026-05-19 18:48:37  INFO      KolkataMirror  |  [TXN]  --- BEGIN txn-00006  [5 records]  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' ---
+2026-05-19 18:48:37  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-26 id=26  zone=South    name=Garia
+2026-05-19 18:48:37  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-31 id=31  zone=South    name=New Alipore
+2026-05-19 18:48:37  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-33 id=33  zone=South    name=Netaji Nagar
+2026-05-19 18:48:37  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-38 id=38  zone=South    name=Lansdowne
+2026-05-19 18:48:37  INFO      KolkataMirror  |  [TXN]    -> kolkata-locations-mirror | key=kolkata-loc-51 id=51  zone=West     name=Garden Reach
+2026-05-19 18:48:37  INFO      KolkataMirror  |  [TXN]    Offsets -> [('kolkata-locations-raw', 2, 6)]
+2026-05-19 18:48:37  INFO      KolkataMirror  |  [TXN]  --- COMMITTED txn-00006  [5 records]  txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5' ---
+2026-05-19 18:48:37  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:48:42  INFO      KolkataMirror  |  [TXN]  Commit interval elapsed (5165 ms) -- flushing partial batch
+2026-05-19 18:48:42  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:48:48  INFO      KolkataMirror  |  [TXN]  Commit interval elapsed (5213 ms) -- flushing partial batch
+2026-05-19 18:48:48  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:48:53  INFO      KolkataMirror  |  [TXN]  Commit interval elapsed (5169 ms) -- flushing partial batch
+2026-05-19 18:48:54  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:48:59  INFO      KolkataMirror  |  [TXN]  Commit interval elapsed (5165 ms) -- flushing partial batch
+2026-05-19 18:48:59  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:49:05  INFO      KolkataMirror  |  [TXN]  Commit interval elapsed (5172 ms) -- flushing partial batch
+2026-05-19 18:49:05  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:49:10  INFO      KolkataMirror  |  [TXN]  Commit interval elapsed (5195 ms) -- flushing partial batch
+2026-05-19 18:49:11  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:49:16  INFO      KolkataMirror  |  [TXN]  Commit interval elapsed (5196 ms) -- flushing partial batch
+2026-05-19 18:49:16  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:49:22  INFO      KolkataMirror  |  [TXN]  Commit interval elapsed (5192 ms) -- flushing partial batch
+2026-05-19 18:49:22  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:49:27  INFO      KolkataMirror  |  [TXN]  Commit interval elapsed (5182 ms) -- flushing partial batch
+2026-05-19 18:49:28  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:49:33  INFO      KolkataMirror  |  [TXN]  Commit interval elapsed (5155 ms) -- flushing partial batch
+2026-05-19 18:49:34  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:49:39  INFO      KolkataMirror  |  [TXN]  Commit interval elapsed (5205 ms) -- flushing partial batch
+2026-05-19 18:49:39  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:49:44  INFO      KolkataMirror  |  [TXN]  Commit interval elapsed (5268 ms) -- flushing partial batch
+2026-05-19 18:49:45  INFO      KolkataMirror  |  [TXN]  Gathering next batch (max=10, window=5000 ms, txn.id='kolkata-mirror-raw-p0.p1.p2.p3.p4.p5') ...
+2026-05-19 18:49:45  WARNING   KolkataMirror  |  [SIGNAL] Received signal 2 -- initiating graceful shutdown ...
+2026-05-19 18:49:50  INFO      KolkataMirror  |  [SHUTDOWN] Closing consumer ...
+2026-05-19 18:49:50  WARNING   KolkataMirror  |  [REBALANCE] -- on_revoke ------------------------------------------
+2026-05-19 18:49:50  WARNING   KolkataMirror  |  [REBALANCE] Revoking partitions : [0, 1, 2, 3, 4, 5]
+2026-05-19 18:49:50  WARNING   KolkataMirror  |  [REBALANCE] Aborting in-flight transaction before revoke ...
+2026-05-19 18:49:50  WARNING   KolkataMirror  |  [REBALANCE] abort_transaction: KafkaError{code=_STATE,val=-172,str="Operation not valid in state Ready"}
+2026-05-19 18:49:50  WARNING   KolkataMirror  |  [REBALANCE] Producer torn down
+2026-05-19 18:49:50  WARNING   KolkataMirror  |  [REBALANCE] -----------------------------------------------------------
+2026-05-19 18:49:50  INFO      KolkataMirror  |  [SHUTDOWN] Consumer closed
+2026-05-19 18:49:50  INFO      KolkataMirror  |  ======================================================================
+2026-05-19 18:49:50  INFO      KolkataMirror  |    FINAL SUMMARY
+2026-05-19 18:49:50  INFO      KolkataMirror  |    Source Topic    : kolkata-locations-raw
+2026-05-19 18:49:50  INFO      KolkataMirror  |    Sink Topic      : kolkata-locations-mirror
+2026-05-19 18:49:50  INFO      KolkataMirror  |    Transactional ID: None
+2026-05-19 18:49:50  INFO      KolkataMirror  |    Consumed msgs   : 55
+2026-05-19 18:49:50  INFO      KolkataMirror  |    Produced msgs   : 55
+2026-05-19 18:49:50  INFO      KolkataMirror  |    Txn Committed   : 6
+2026-05-19 18:49:50  INFO      KolkataMirror  |    Txn Aborted     : 0
+2026-05-19 18:49:50  INFO      KolkataMirror  |  ======================================================================

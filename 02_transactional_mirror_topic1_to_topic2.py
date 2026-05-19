@@ -1,61 +1,194 @@
 #!/usr/bin/env python3
 """
++----------+              +-------------------------+              +------------------------+
+
+|          |              |       Transaction       |              |  __transaction_state   |
+| Producer |              |       Coordinator       |              |         Topic          |
++----+-----+              +------------+------------+              +-----------+------------+
+
+     |                                 |                                       |
+     | (1) InitProducerId              |                                       |
+     |-------------------------------->|                                       |
+     |                                 | (2) Log: Empty / Ongoing              |
+     |                                 |-------------------------------------->|
+     |                                 |                                       |
+     | (3) AddPartitionsToTxnRequest   |                                       |
+     |-------------------------------->|                                       |
+     |                                 | (4) Log: Partitions Added             |
+     |                                 |-------------------------------------->|
+     |                                 |                                       |
+     | (5) Produce Request             |                                       |
+     |---------------------------------+------------------------------------> [ Kafka Topic Partitions ]
+
+     |                                 |                                       |
+     | (6) EndTxnRequest (Commit/Abort)|                                       |
+     |-------------------------------->|                                       |
+     |                                 | (7) Log: Prepare Commit/Abort         |
+     |                                 |-------------------------------------->|
+     |                                 |                                       |
+     |                                 | (8) Write Control Markers             |
+     |                                 |------------------------------------> [ Kafka Topic Partitions ]
+     |                                 |                                       |
+     |                                 | (9) Write Offsets Control Marker      |
+     |                                 |------------------------------------> [ __consumer_offsets ]
+     |                                 |                                       |
+     |                                 | (10) Log: Complete Commit/Abort       |
+     |                                 |-------------------------------------->|
+     v                                 v                                       v
+
+
 =============================================================================
- STEP 1 — Kolkata Locations → Kafka Topic 1  (Avro, Schema Registry)
+ STEP 2 -- Transactional Kafka Mirror  :  Topic 1  ->  Topic 2
 =============================================================================
- Produces ALL Kolkata locations (North + South) as Avro records into:
-   Topic : kolkata-locations-raw   (Topic 1)
-   SR    : http://localhost:8081
+ Reads Avro records from:
+   Source Topic : kolkata-locations-raw    (Topic 1)
+ Writes them transactionally to:
+   Sink Topic   : kolkata-locations-mirror (Topic 2)
+
+ Guarantees
+ -------------------------------------------------------------------------
+  * Exactly-once semantics (EOS)
+      - Transactional Producer  (transactional.id set)
+      - Consumer read_committed isolation
+      - send_offsets_to_transaction() commits consumer offsets atomically
+        inside the producer transaction
+  * Messages are either fully committed to Topic 2 AND offsets advanced on
+    Topic 1, or neither -- no partial writes.
+
+ Transactional ID Strategy
+ -------------------------------------------------------------------------
+  * ID is derived from the ACTUAL partitions Kafka assigns to this consumer
+    via the rebalance listener (on_assign callback).
+  * Format:  kolkata-mirror-raw-p<N>.p<M>...
+    e.g.     kolkata-mirror-raw-p0.p1   (if assigned partitions 0 and 1)
+  * This ID is STABLE across restarts as long as Kafka reassigns the same
+    partitions -- enabling proper zombie fencing.
+  * On rebalance (partition revoke + reassign), the producer is cleanly
+    torn down and rebuilt with the new partition-scoped ID.
+
+ Fixes applied
+ -------------------------------------------------------------------------
+  * BUG 1 (AttributeError): confluent_kafka.cimpl.Message has no
+    .topic_partition() method.  Fixed by using .topic(), .partition(),
+    and .offset() individually; the offset-tracking dict is keyed on
+    (topic, partition) tuples instead.
+
+  * BUG 2 (COORDINATOR_LOAD_IN_PROGRESS / KafkaException on startup):
+    init_transactions() was called inside on_assign(), which runs on the
+    consumer poll thread.  When the Transaction Coordinator broker is still
+    loading its __transaction_state log (common on fresh cluster start or
+    broker restart), the blocking init_transactions() RPC exhausts its
+    internal deadline and raises KafkaException right through consumer.poll(),
+    crashing the process.
+
+    Fix -- two-part:
+      1. on_assign() now only RECORDS the assigned partitions in
+         producer_state["pending_partitions"]; it does NOT call
+         init_transactions() or build a Producer at all.
+      2. The main loop detects pending_partitions, then calls
+         _build_txn_producer_with_retry(), which retries the
+         init_transactions() call (with configurable back-off) for
+         COORDINATOR_LOAD_IN_PROGRESS and COORDINATOR_NOT_AVAILABLE --
+         the two transient errors that occur during coordinator warm-up.
+         All other KafkaExceptions are re-raised immediately.
+
+ Running outside Docker
+ -------------------------------------------------------------------------
+  Bootstrap  : localhost:9092,localhost:9093,localhost:9094  (EXTERNAL)
+  Schema Reg : http://localhost:8081
 
  Dependencies:
    pip install confluent-kafka[avro] fastavro requests
 
- Run:
-   python 01_dump_kolkata_to_topic1.py
+ Run (3 terminals, same command -- Kafka handles partition split):
+   python 02_transactional_mirror_topic1_to_topic2.py
+
+ Stop:
+   Ctrl-C  (current transaction is aborted cleanly before exit)
 =============================================================================
 """
 
+import io
 import json
 import logging
-import struct
+import signal
 import sys
 import time
-from typing import Any
+from typing import Dict, List, Optional
 
 import requests
-from confluent_kafka import Producer
+from confluent_kafka import (
+    Consumer,
+    KafkaError,
+    KafkaException,
+    Producer,
+    TopicPartition,
+)
 from confluent_kafka.schema_registry import SchemaRegistryClient
-from confluent_kafka.schema_registry.avro import AvroSerializer
+from confluent_kafka.schema_registry.avro import AvroDeserializer, AvroSerializer
 from confluent_kafka.serialization import (
     MessageField,
     SerializationContext,
+    StringDeserializer,
     StringSerializer,
 )
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  Logging Setup
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
+#  Logging
+#  StreamHandler is wrapped with utf-8 to avoid UnicodeEncodeError on Windows
+#  consoles that default to cp1252 (which cannot encode the pipe character).
+# -----------------------------------------------------------------------------
 logging.basicConfig(
     level=logging.INFO,
-    format="%(asctime)s  %(levelname)-8s  %(name)s  │  %(message)s",
+    format="%(asctime)s  %(levelname)-8s  %(name)s  |  %(message)s",
     datefmt="%Y-%m-%d %H:%M:%S",
     handlers=[
-        logging.StreamHandler(sys.stdout),
-        logging.FileHandler("dump_topic1.log", mode="w"),
+        logging.StreamHandler(io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")),
+        logging.FileHandler("mirror_topic2.log", mode="w", encoding="utf-8"),
     ],
 )
-log = logging.getLogger("KolkataDumper")
+log = logging.getLogger("KolkataMirror")
 
-# ─────────────────────────────────────────────────────────────────────────────
+# -----------------------------------------------------------------------------
 #  Configuration
-# ─────────────────────────────────────────────────────────────────────────────
+#  Running OUTSIDE Docker -> EXTERNAL listeners (localhost + host ports)
+#
+#  docker-compose port map:
+#    kafka-1  EXTERNAL -> localhost:9092
+#    kafka-2  EXTERNAL -> localhost:9093
+#    kafka-3  EXTERNAL -> localhost:9094
+#    schema-registry-1  -> localhost:8081
+# -----------------------------------------------------------------------------
 BOOTSTRAP_SERVERS = "localhost:9092,localhost:9093,localhost:9094"
 SCHEMA_REGISTRY_URL = "http://localhost:8081"
-SOURCE_TOPIC = "kolkata-locations-raw"   # Topic 1
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  Avro Schema  (registered under subject: kolkata-locations-raw-value)
-# ─────────────────────────────────────────────────────────────────────────────
+SOURCE_TOPIC = "kolkata-locations-raw"       # Topic 1  (source)
+SINK_TOPIC = "kolkata-locations-mirror"      # Topic 2  (destination)
+
+# All 3 instances share the same group -> Kafka splits partitions across them
+CONSUMER_GROUP_ID = "kolkata-mirror-consumer-group"
+
+# Transactional ID prefix -- suffix is built from assigned partition numbers
+# after Kafka rebalance. Set in MirrorRebalanceListener.on_assign().
+TXN_ID_PREFIX = "kolkata-mirror-raw"
+
+# How many messages to batch inside a single transaction
+TRANSACTION_BATCH_SIZE = 10
+
+# Max milliseconds to wait for a batch before committing a partial one
+TRANSACTION_COMMIT_INTERVAL_MS = 5_000
+
+# -----------------------------------------------------------------------------
+#  Retry tuning for init_transactions()
+#  The Transaction Coordinator may be loading its __transaction_state log on
+#  cluster/broker startup.  These two constants control how long we wait.
+# -----------------------------------------------------------------------------
+TXN_INIT_MAX_ATTEMPTS = 15    # total attempts before giving up
+TXN_INIT_BACKOFF_S    = 3.0   # seconds between attempts
+
+# -----------------------------------------------------------------------------
+#  Avro Schema  (same schema as Topic 1; mirrored verbatim)
+# -----------------------------------------------------------------------------
 LOCATION_SCHEMA_STR = json.dumps(
     {
         "type": "record",
@@ -63,212 +196,672 @@ LOCATION_SCHEMA_STR = json.dumps(
         "namespace": "com.kolkata.locations",
         "doc": "A named location within Kolkata city",
         "fields": [
-            {"name": "id",         "type": "int",    "doc": "Unique location ID"},
-            {"name": "name",       "type": "string", "doc": "Location / neighbourhood name"},
-            {"name": "zone",       "type": "string", "doc": "North / South / Central / East / West"},
-            {"name": "district",   "type": "string", "doc": "Sub-district / borough"},
-            {"name": "pincode",    "type": "string", "doc": "6-digit postal code"},
-            {"name": "latitude",   "type": "double", "doc": "GPS latitude"},
-            {"name": "longitude",  "type": "double", "doc": "GPS longitude"},
-            {"name": "landmark",   "type": ["null", "string"], "default": None,
-             "doc": "Notable nearby landmark"},
-            {"name": "ts_epoch",   "type": "long",   "doc": "Event timestamp (epoch ms)"},
+            {"name": "id", "type": "int"},
+            {"name": "name", "type": "string"},
+            {"name": "zone", "type": "string"},
+            {"name": "district", "type": "string"},
+            {"name": "pincode", "type": "string"},
+            {"name": "latitude", "type": "double"},
+            {"name": "longitude", "type": "double"},
+            {"name": "landmark", "type": ["null", "string"], "default": None},
+            {"name": "ts_epoch", "type": "long"},
         ],
     }
 )
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  Kolkata Locations Data
-#  (North Kolkata + South Kolkata + Central + East + West)
-# ─────────────────────────────────────────────────────────────────────────────
-KOLKATA_LOCATIONS = [
-    # ── North Kolkata ──────────────────────────────────────────────────────
-    {"id": 1,  "name": "Shyambazar",        "zone": "North", "district": "North Kolkata",  "pincode": "700004", "latitude": 22.6093, "longitude": 88.3709, "landmark": "Shyambazar Five-Point Crossing"},
-    {"id": 2,  "name": "Belgachia",         "zone": "North", "district": "North Kolkata",  "pincode": "700037", "latitude": 22.6048, "longitude": 88.3668, "landmark": "Belgachia Metro Station"},
-    {"id": 3,  "name": "Shobhabazar",       "zone": "North", "district": "North Kolkata",  "pincode": "700005", "latitude": 22.5965, "longitude": 88.3631, "landmark": "Shobhabazar Rajbari"},
-    {"id": 4,  "name": "Baranagar",         "zone": "North", "district": "North 24 Parganas", "pincode": "700036", "latitude": 22.6433, "longitude": 88.3762, "landmark": "Baranagar Municipality"},
-    {"id": 5,  "name": "Dum Dum",           "zone": "North", "district": "North 24 Parganas", "pincode": "700028", "latitude": 22.6547, "longitude": 88.3954, "landmark": "Netaji Subhas Chandra Bose Airport"},
-    {"id": 6,  "name": "Dunlop",            "zone": "North", "district": "North Kolkata",  "pincode": "700058", "latitude": 22.6377, "longitude": 88.3694, "landmark": "Dunlop Bridge"},
-    {"id": 7,  "name": "Sinthi",            "zone": "North", "district": "North Kolkata",  "pincode": "700050", "latitude": 22.6238, "longitude": 88.3771, "landmark": "Sinthi More"},
-    {"id": 8,  "name": "Ultadanga",         "zone": "North", "district": "North Kolkata",  "pincode": "700067", "latitude": 22.5948, "longitude": 88.3913, "landmark": "Ultadanga Metro Station"},
-    {"id": 9,  "name": "Nager Bazar",       "zone": "North", "district": "North Kolkata",  "pincode": "700028", "latitude": 22.6410, "longitude": 88.3991, "landmark": "Nager Bazar Market"},
-    {"id": 10, "name": "Kumartuli",         "zone": "North", "district": "North Kolkata",  "pincode": "700005", "latitude": 22.5998, "longitude": 88.3582, "landmark": "Kumartuli Idol-Makers Quarter"},
-    {"id": 11, "name": "Jorasanko",         "zone": "North", "district": "North Kolkata",  "pincode": "700007", "latitude": 22.5880, "longitude": 88.3612, "landmark": "Jorasanko Thakur Bari (Tagore House)"},
-    {"id": 12, "name": "Girish Park",       "zone": "North", "district": "North Kolkata",  "pincode": "700007", "latitude": 22.5917, "longitude": 88.3674, "landmark": "Girish Park Metro Station"},
-    {"id": 13, "name": "Hatibagan",         "zone": "North", "district": "North Kolkata",  "pincode": "700006", "latitude": 22.5935, "longitude": 88.3714, "landmark": "Hatibagan Market"},
-    {"id": 14, "name": "Maniktala",         "zone": "North", "district": "North Kolkata",  "pincode": "700054", "latitude": 22.5886, "longitude": 88.3818, "landmark": "Maniktala Market"},
-    {"id": 15, "name": "Lake Town",         "zone": "North", "district": "North 24 Parganas", "pincode": "700089", "latitude": 22.6101, "longitude": 88.4018, "landmark": "Lake Town Block A-B-C"},
-    {"id": 16, "name": "Bidhan Nagar (Salt Lake)", "zone": "North", "district": "North 24 Parganas", "pincode": "700091", "latitude": 22.5775, "longitude": 88.4312, "landmark": "Eco Park"},
-    {"id": 17, "name": "Sinthee",           "zone": "North", "district": "North Kolkata",  "pincode": "700050", "latitude": 22.6215, "longitude": 88.3808, "landmark": "Sinthee Christian Cemetery"},
-    {"id": 18, "name": "Cossipore",         "zone": "North", "district": "North Kolkata",  "pincode": "700002", "latitude": 22.6159, "longitude": 88.3648, "landmark": "Cossipore Gun & Shell Factory"},
-    {"id": 19, "name": "Chitpur",           "zone": "North", "district": "North Kolkata",  "pincode": "700002", "latitude": 22.5984, "longitude": 88.3567, "landmark": "Chitpur Road"},
-    {"id": 20, "name": "Bagbazar",          "zone": "North", "district": "North Kolkata",  "pincode": "700003", "latitude": 22.5960, "longitude": 88.3604, "landmark": "Bagbazar Sarbojanin Durgotsav"},
-
-    # ── South Kolkata ──────────────────────────────────────────────────────
-    {"id": 21, "name": "Ballygunge",        "zone": "South", "district": "South Kolkata",  "pincode": "700019", "latitude": 22.5253, "longitude": 88.3655, "landmark": "Ballygunge Phari"},
-    {"id": 22, "name": "Alipore",           "zone": "South", "district": "South Kolkata",  "pincode": "700027", "latitude": 22.5331, "longitude": 88.3348, "landmark": "Alipore Zoo"},
-    {"id": 23, "name": "Behala",            "zone": "South", "district": "South 24 Parganas", "pincode": "700034", "latitude": 22.4990, "longitude": 88.3070, "landmark": "Behala Chowrasta"},
-    {"id": 24, "name": "Tollygunge",        "zone": "South", "district": "South Kolkata",  "pincode": "700033", "latitude": 22.5006, "longitude": 88.3469, "landmark": "Tollygunge Metro Station"},
-    {"id": 25, "name": "Jadavpur",          "zone": "South", "district": "South Kolkata",  "pincode": "700032", "latitude": 22.4975, "longitude": 88.3696, "landmark": "Jadavpur University"},
-    {"id": 26, "name": "Garia",             "zone": "South", "district": "South 24 Parganas", "pincode": "700084", "latitude": 22.4631, "longitude": 88.3876, "landmark": "Garia Metro Station"},
-    {"id": 27, "name": "Dhakuria",          "zone": "South", "district": "South Kolkata",  "pincode": "700031", "latitude": 22.5107, "longitude": 88.3660, "landmark": "Dhakuria Lake"},
-    {"id": 28, "name": "Regent Park",       "zone": "South", "district": "South Kolkata",  "pincode": "700040", "latitude": 22.4924, "longitude": 88.3787, "landmark": "Regent Park Housing"},
-    {"id": 29, "name": "Narendrapur",       "zone": "South", "district": "South 24 Parganas", "pincode": "700103", "latitude": 22.4267, "longitude": 88.3970, "landmark": "Ramakrishna Mission Narendrapur"},
-    {"id": 30, "name": "Baruipur",          "zone": "South", "district": "South 24 Parganas", "pincode": "743610", "latitude": 22.3592, "longitude": 88.4309, "landmark": "Baruipur Junction"},
-    {"id": 31, "name": "New Alipore",       "zone": "South", "district": "South Kolkata",  "pincode": "700053", "latitude": 22.5154, "longitude": 88.3282, "landmark": "New Alipore Bus Depot"},
-    {"id": 32, "name": "Kasba",             "zone": "South", "district": "South Kolkata",  "pincode": "700042", "latitude": 22.5166, "longitude": 88.3907, "landmark": "Kasba Industrial Estate"},
-    {"id": 33, "name": "Netaji Nagar",      "zone": "South", "district": "South Kolkata",  "pincode": "700092", "latitude": 22.5017, "longitude": 88.3272, "landmark": "Netaji Nagar Colony"},
-    {"id": 34, "name": "Mukundapur",        "zone": "South", "district": "South 24 Parganas", "pincode": "700099", "latitude": 22.4798, "longitude": 88.4098, "landmark": "Mukundapur Metro Station"},
-    {"id": 35, "name": "Sonarpur",          "zone": "South", "district": "South 24 Parganas", "pincode": "700150", "latitude": 22.4319, "longitude": 88.4218, "landmark": "Sonarpur Junction Railway Station"},
-    {"id": 36, "name": "Patuli",            "zone": "South", "district": "South 24 Parganas", "pincode": "700094", "latitude": 22.4792, "longitude": 88.3979, "landmark": "Patuli Floating Market"},
-    {"id": 37, "name": "Rabindra Sarobar",  "zone": "South", "district": "South Kolkata",  "pincode": "700029", "latitude": 22.5100, "longitude": 88.3551, "landmark": "Rabindra Sarobar Lake"},
-    {"id": 38, "name": "Lansdowne",         "zone": "South", "district": "South Kolkata",  "pincode": "700029", "latitude": 22.5227, "longitude": 88.3512, "landmark": "Lansdowne Market"},
-    {"id": 39, "name": "Chetla",            "zone": "South", "district": "South Kolkata",  "pincode": "700027", "latitude": 22.5259, "longitude": 88.3399, "landmark": "Chetla Agrani Club"},
-    {"id": 40, "name": "Kalighat",          "zone": "South", "district": "South Kolkata",  "pincode": "700026", "latitude": 22.5200, "longitude": 88.3434, "landmark": "Kalighat Kali Temple"},
-
-    # ── Central Kolkata ────────────────────────────────────────────────────
-    {"id": 41, "name": "Esplanade",         "zone": "Central", "district": "Central Kolkata", "pincode": "700001", "latitude": 22.5627, "longitude": 88.3500, "landmark": "Esplanade Metro Station"},
-    {"id": 42, "name": "BBD Bagh",          "zone": "Central", "district": "Central Kolkata", "pincode": "700001", "latitude": 22.5691, "longitude": 88.3476, "landmark": "Writers' Building"},
-    {"id": 43, "name": "Bowbazar",          "zone": "Central", "district": "Central Kolkata", "pincode": "700012", "latitude": 22.5703, "longitude": 88.3644, "landmark": "Bowbazar Jewellery Market"},
-    {"id": 44, "name": "Park Street",       "zone": "Central", "district": "Central Kolkata", "pincode": "700016", "latitude": 22.5519, "longitude": 88.3518, "landmark": "Park Street Restaurant Row"},
-    {"id": 45, "name": "Dharmatala",        "zone": "Central", "district": "Central Kolkata", "pincode": "700013", "latitude": 22.5600, "longitude": 88.3480, "landmark": "New Market (Hogg Market)"},
-
-    # ── East Kolkata ───────────────────────────────────────────────────────
-    {"id": 46, "name": "Phoolbagan",        "zone": "East",  "district": "East Kolkata",   "pincode": "700054", "latitude": 22.5789, "longitude": 88.3950, "landmark": "Phoolbagan Metro Station"},
-    {"id": 47, "name": "Kankurgachi",       "zone": "East",  "district": "East Kolkata",   "pincode": "700054", "latitude": 22.5785, "longitude": 88.3876, "landmark": "Kankurgachi Park"},
-    {"id": 48, "name": "Sealdah",           "zone": "East",  "district": "Central Kolkata","pincode": "700014", "latitude": 22.5656, "longitude": 88.3697, "landmark": "Sealdah Railway Station"},
-    {"id": 49, "name": "Topsia",            "zone": "East",  "district": "East Kolkata",   "pincode": "700046", "latitude": 22.5380, "longitude": 88.3985, "landmark": "Topsia Road"},
-    {"id": 50, "name": "Rajarhat",          "zone": "East",  "district": "North 24 Parganas","pincode": "700136","latitude": 22.5988, "longitude": 88.4788, "landmark": "New Town Action Area"},
-
-    # ── West Kolkata (Howrah-adjacent) ─────────────────────────────────────
-    {"id": 51, "name": "Garden Reach",      "zone": "West",  "district": "South Kolkata",  "pincode": "700024", "latitude": 22.5329, "longitude": 88.2999, "landmark": "Garden Reach Shipbuilders"},
-    {"id": 52, "name": "Metiabruz",         "zone": "West",  "district": "South Kolkata",  "pincode": "700024", "latitude": 22.5272, "longitude": 88.2938, "landmark": "Metiabruz Imambara"},
-    {"id": 53, "name": "Kidderpore",        "zone": "West",  "district": "South Kolkata",  "pincode": "700023", "latitude": 22.5322, "longitude": 88.3165, "landmark": "Kidderpore Docks"},
-    {"id": 54, "name": "Watgunge",          "zone": "West",  "district": "South Kolkata",  "pincode": "700023", "latitude": 22.5287, "longitude": 88.3213, "landmark": "Watgunge Crossing"},
-    {"id": 55, "name": "Taratala",          "zone": "West",  "district": "South Kolkata",  "pincode": "700088", "latitude": 22.5124, "longitude": 88.3077, "landmark": "Taratala Road Industrial Belt"},
-]
+# -----------------------------------------------------------------------------
+#  Graceful Shutdown
+# -----------------------------------------------------------------------------
+_running = True
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  Delivery Report Callback
-# ─────────────────────────────────────────────────────────────────────────────
-def delivery_report(err, msg):
-    if err is not None:
-        log.error("❌ Delivery FAILED | topic=%s partition=%s | %s",
-                  msg.topic(), msg.partition(), err)
-    else:
-        log.info(
-            "✅ Delivered        | topic=%-30s partition=%d offset=%d key=%s",
-            msg.topic(), msg.partition(), msg.offset(),
-            msg.key().decode() if msg.key() else "None",
-        )
+def _handle_signal(sig, frame):  # noqa: ANN001
+    global _running
+    log.warning("[SIGNAL] Received signal %s -- initiating graceful shutdown ...", sig)
+    _running = False
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-#  Main
-# ─────────────────────────────────────────────────────────────────────────────
-def main() -> None:
-    log.info("=" * 70)
-    log.info("  STEP 1 — Kolkata Location Dumper → Topic 1")
-    log.info("=" * 70)
+signal.signal(signal.SIGINT, _handle_signal)
+signal.signal(signal.SIGTERM, _handle_signal)
 
-    # ── 1. Wait for Schema Registry ──────────────────────────────────────────
-    log.info("[INIT] Checking Schema Registry at %s …", SCHEMA_REGISTRY_URL)
-    for attempt in range(1, 11):
-        try:
-            resp = requests.get(f"{SCHEMA_REGISTRY_URL}/subjects", timeout=5)
-            resp.raise_for_status()
-            log.info("[INIT] Schema Registry is UP ✓  (subjects: %s)", resp.json())
-            break
-        except Exception as exc:
-            log.warning("[INIT] SR not ready (attempt %d/10): %s", attempt, exc)
-            time.sleep(3)
-    else:
-        log.error("[INIT] Schema Registry unreachable after 10 attempts. Aborting.")
-        sys.exit(1)
 
-    # ── 2. Build SchemaRegistryClient ────────────────────────────────────────
-    log.info("[SR]   Connecting to Schema Registry …")
-    sr_conf = {"url": SCHEMA_REGISTRY_URL}
-    schema_registry_client = SchemaRegistryClient(sr_conf)
-    log.info("[SR]   SchemaRegistryClient created ✓")
+# -----------------------------------------------------------------------------
+#  Helper: build stable transactional.id from partition list
+# -----------------------------------------------------------------------------
+def _build_transactional_id(partitions: List[TopicPartition]) -> str:
+    """
+    Derives a stable, deterministic transactional.id from assigned partitions.
 
-    # ── 3. Create AvroSerializer ─────────────────────────────────────────────
-    log.info("[SR]   Registering / fetching Avro schema for subject '%s-value' …",
-             SOURCE_TOPIC)
-    avro_serializer = AvroSerializer(
-        schema_registry_client,
-        LOCATION_SCHEMA_STR,
-        lambda obj, ctx: obj,          # passthrough (dict → Avro)
+    Examples:
+      [P0, P1]  ->  'kolkata-mirror-raw-p0.p1'
+      [P2, P3]  ->  'kolkata-mirror-raw-p2.p3'
+      [P4, P5]  ->  'kolkata-mirror-raw-p4.p5'
+
+    Why this is stable:
+      * cooperative-sticky assignor tends to reassign same partitions to
+        the same consumer instance on clean restarts.
+      * Same partitions -> same ID -> broker fences the zombie from the
+        previous run of this instance.
+      * If partitions shift (e.g. scale-out), new ID correctly scopes
+        the producer to the new partition set.
+    """
+    part_suffix = ".".join(
+        f"p{tp.partition}"
+        for tp in sorted(partitions, key=lambda x: x.partition)
     )
-    log.info("[SR]   AvroSerializer ready ✓")
+    return f"{TXN_ID_PREFIX}-{part_suffix}"
 
+
+# -----------------------------------------------------------------------------
+#  Helper: wait for Schema Registry
+# -----------------------------------------------------------------------------
+def _wait_for_schema_registry(url: str, max_attempts: int = 15) -> None:
+    log.info("[INIT] Waiting for Schema Registry at %s ...", url)
+    for attempt in range(1, max_attempts + 1):
+        try:
+            resp = requests.get(f"{url}/subjects", timeout=5)
+            resp.raise_for_status()
+            log.info("[INIT] Schema Registry is UP  (attempt %d)", attempt)
+            return
+        except Exception as exc:
+            log.warning("[INIT] SR not ready (attempt %d/%d): %s",
+                        attempt, max_attempts, exc)
+            time.sleep(3)
+    log.error("[INIT] Schema Registry unreachable. Aborting.")
+    sys.exit(1)
+
+
+# -----------------------------------------------------------------------------
+#  Build Transactional Producer (low-level, single attempt)
+# -----------------------------------------------------------------------------
+def _build_txn_producer(
+    sr_client: SchemaRegistryClient,
+    transactional_id: str,
+) -> tuple:
+    """
+    Creates a Producer, calls init_transactions() ONCE, and returns
+    (producer, avro_serializer, string_serializer).
+
+    Raises KafkaException on any broker-level failure -- callers that want
+    retry behaviour should use _build_txn_producer_with_retry() instead.
+
+    NOTE: Do NOT call this directly from a rebalance callback (on_assign /
+    on_revoke).  Those callbacks run on the consumer poll thread and must
+    return quickly.  A blocking init_transactions() that hits a coordinator
+    that is still loading will raise KafkaException straight through
+    consumer.poll(), crashing the process.  Use the deferred / retry
+    pattern in the main loop instead.
+    """
+    log.info("[PRODUCER] Building Transactional Producer | txn.id='%s' ...",
+             transactional_id)
+
+    avro_serializer = AvroSerializer(sr_client, LOCATION_SCHEMA_STR, lambda o, c: o)
     string_serializer = StringSerializer("utf_8")
 
-    # ── 4. Build Producer ────────────────────────────────────────────────────
-    log.info("[PROD] Building Kafka Producer (bootstrap: %s) …", BOOTSTRAP_SERVERS)
     producer_conf = {
         "bootstrap.servers": BOOTSTRAP_SERVERS,
-        "acks": "all",                 # wait for all ISR replicas
-        "enable.idempotence": True,    # exactly-once within producer session
-        "retries": 10,
+        "transactional.id": transactional_id,
+        "enable.idempotence": True,
+        "acks": "all",
+        "retries": 20,
         "retry.backoff.ms": 500,
         "compression.type": "snappy",
         "linger.ms": 5,
-        "batch.size": 32768,
+        "batch.size": 32_768,
+        # Must be longer than max.poll.interval.ms
+        "transaction.timeout.ms": 60_000,
     }
+
     producer = Producer(producer_conf)
-    log.info("[PROD] Producer created ✓")
+    log.info("[PRODUCER] Initialising transactions on broker ...")
+    producer.init_transactions()
+    log.info("[PRODUCER] Transactions initialised  txn.id='%s'", transactional_id)
+    return producer, avro_serializer, string_serializer
 
-    # ── 5. Produce all locations ──────────────────────────────────────────────
-    log.info("[PROD] Starting to produce %d Kolkata location records to topic '%s' …",
-             len(KOLKATA_LOCATIONS), SOURCE_TOPIC)
 
-    produced = 0
-    failed = 0
-    ts_now = int(time.time() * 1000)
+# -----------------------------------------------------------------------------
+#  Build Transactional Producer with retry  (FIX for BUG 2)
+# -----------------------------------------------------------------------------
+# Transient error codes that warrant a retry.
+# COORDINATOR_LOAD_IN_PROGRESS  -- coordinator is replaying __transaction_state
+# COORDINATOR_NOT_AVAILABLE     -- coordinator election not yet complete
+# confluent-kafka's KafkaError constants are plain ints at the C level;
+# kafka_err.code() also returns a plain int.  Coerce here so the `in` check
+# works regardless of confluent-kafka version.
+_RETRYABLE_TXN_INIT_CODES = frozenset([
+    int(KafkaError.COORDINATOR_LOAD_IN_PROGRESS),
+    int(KafkaError.COORDINATOR_NOT_AVAILABLE),
+])
 
-    for loc in KOLKATA_LOCATIONS:
-        record = {**loc, "ts_epoch": ts_now}
-        key    = f"kolkata-loc-{loc['id']}"
 
-        log.info(
-            "[PROD] Producing record %02d/%02d | id=%-3d zone=%-8s name=%s",
-            loc["id"], len(KOLKATA_LOCATIONS), loc["id"], loc["zone"], loc["name"],
-        )
+def _build_txn_producer_with_retry(
+    sr_client: SchemaRegistryClient,
+    transactional_id: str,
+    max_attempts: int = TXN_INIT_MAX_ATTEMPTS,
+    backoff_s: float = TXN_INIT_BACKOFF_S,
+) -> tuple:
+    """
+    Wrapper around _build_txn_producer() that retries on transient
+    coordinator errors (COORDINATOR_LOAD_IN_PROGRESS, COORDINATOR_NOT_AVAILABLE).
 
+    These errors are normal on cluster start or after a broker restart:
+    the Transaction Coordinator must finish replaying its __transaction_state
+    log before it can issue a Producer ID.  rdkafka surfaces this as a
+    KafkaException rather than retrying transparently forever, so we handle
+    it here.
+
+    All other KafkaExceptions are considered non-retryable and are re-raised
+    immediately so the caller can take appropriate action.
+
+    Returns:
+        (producer, avro_serializer, string_serializer)  -- same as
+        _build_txn_producer().
+
+    Raises:
+        KafkaException  -- non-retryable broker error.
+        RuntimeError    -- max_attempts exhausted on a retryable error.
+    """
+    for attempt in range(1, max_attempts + 1):
         try:
-            producer.produce(
-                topic   = SOURCE_TOPIC,
-                key     = string_serializer(key),
-                value   = avro_serializer(
-                    record,
-                    SerializationContext(SOURCE_TOPIC, MessageField.VALUE),
-                ),
-                on_delivery = delivery_report,
+            return _build_txn_producer(sr_client, transactional_id)
+
+        except KafkaException as exc:
+            kafka_err = exc.args[0]
+            # kafka_err.code() returns a plain int in some confluent-kafka
+            # builds (not an enum), so coerce to int before comparing and
+            # avoid calling .name on it.
+            err_code = int(kafka_err.code())
+            if err_code in _RETRYABLE_TXN_INIT_CODES:
+                log.warning(
+                    "[PRODUCER] init_transactions attempt %d/%d failed "
+                    "(code=%d: %s) -- retrying in %.1f s ...",
+                    attempt, max_attempts,
+                    err_code, kafka_err.str(),
+                    backoff_s,
+                )
+                time.sleep(backoff_s)
+            else:
+                log.error(
+                    "[PRODUCER] init_transactions failed with non-retryable "
+                    "error on attempt %d/%d: %s",
+                    attempt, max_attempts, exc,
+                )
+                raise  # non-retryable -- propagate immediately
+
+    raise RuntimeError(
+        f"Could not initialise transactions for txn.id='{transactional_id}' "
+        f"after {max_attempts} attempts.  "
+        f"Check broker health and __transaction_state replication."
+    )
+
+
+# -----------------------------------------------------------------------------
+#  Rebalance Listener
+#
+#  FIX (BUG 2) -- producer creation is DEFERRED out of on_assign().
+#
+#  Previously on_assign() called _build_txn_producer() directly, which in
+#  turn calls producer.init_transactions().  Because on_assign() runs on the
+#  consumer poll thread, any exception raised inside it propagates out through
+#  consumer.poll() and crashes the process.  When the Transaction Coordinator
+#  is still loading (COORDINATOR_LOAD_IN_PROGRESS) this is exactly what
+#  happened.
+#
+#  New contract:
+#    on_assign  -> stores assigned TopicPartition list in
+#                  producer_state["pending_partitions"] and clears the
+#                  active producer.  Returns immediately -- no RPC.
+#    on_revoke  -> aborts any in-flight transaction and clears the producer,
+#                  exactly as before.
+#
+#  The main loop detects producer_state["pending_partitions"] != None and
+#  calls _build_txn_producer_with_retry() there, safely outside the poll
+#  thread, with full retry support.
+# -----------------------------------------------------------------------------
+class MirrorRebalanceListener:
+    """
+    on_assign  -> records pending partitions for deferred producer creation
+    on_revoke  -> aborts in-flight txn and tears down producer
+
+    Transactional ID per instance (6-partition topic, 3 instances):
+      Instance-1 assigned [P0, P1]  ->  kolkata-mirror-raw-p0.p1
+      Instance-2 assigned [P2, P3]  ->  kolkata-mirror-raw-p2.p3
+      Instance-3 assigned [P4, P5]  ->  kolkata-mirror-raw-p4.p5
+
+    Restart Instance-2:
+      Kafka reassigns P2, P3 back to it (cooperative-sticky)
+      -> same ID 'kolkata-mirror-raw-p2.p3'
+      -> broker fences zombie from previous run
+    """
+
+    def __init__(self, sr_client: SchemaRegistryClient, state: dict):
+        self._sr_client = sr_client
+        self._state = state   # shared dict owned by main()
+
+    def on_assign(self, consumer: Consumer, partitions: List[TopicPartition]) -> None:
+        """
+        Called by confluent-kafka on the poll thread when new partitions are
+        assigned.  MUST return quickly -- no blocking RPCs here.
+
+        Records the assigned partitions so the main loop can build the
+        transactional producer outside the poll thread (with retry support).
+        """
+        assigned = [tp.partition for tp in partitions]
+        log.info("[REBALANCE] -- on_assign ------------------------------------------")
+        log.info("[REBALANCE] Assigned partitions : %s", assigned)
+
+        # Abort and tear down any existing producer
+        if self._state.get("producer") is not None:
+            log.warning("[REBALANCE] Tearing down previous producer ...")
+            try:
+                self._state["producer"].abort_transaction()
+            except Exception as exc:
+                log.warning("[REBALANCE] abort_transaction (old producer): %s", exc)
+            self._state["producer"] = None
+            self._state["txn_id"] = None
+
+        if not partitions:
+            log.warning("[REBALANCE] No partitions assigned -- nothing to do.")
+            self._state["pending_partitions"] = None
+            return
+
+        # Store pending partitions; main loop will build the producer safely.
+        self._state["pending_partitions"] = partitions
+        log.info(
+            "[REBALANCE] Partitions recorded as pending -- "
+            "producer will be built in main loop (deferred, with retry)."
+        )
+        log.info("[REBALANCE] -----------------------------------------------------------")
+
+    def on_revoke(self, consumer: Consumer, partitions: List[TopicPartition]) -> None:
+        revoked = [tp.partition for tp in partitions]
+        log.warning("[REBALANCE] -- on_revoke ------------------------------------------")
+        log.warning("[REBALANCE] Revoking partitions : %s", revoked)
+
+        # Cancel any pending producer build that hasn't started yet
+        self._state["pending_partitions"] = None
+
+        if self._state.get("producer") is not None:
+            log.warning("[REBALANCE] Aborting in-flight transaction before revoke ...")
+            try:
+                self._state["producer"].abort_transaction()
+            except Exception as exc:
+                log.warning("[REBALANCE] abort_transaction: %s", exc)
+            self._state["producer"] = None
+            self._state["txn_id"] = None
+
+        log.warning("[REBALANCE] Producer torn down")
+        log.warning("[REBALANCE] -----------------------------------------------------------")
+
+
+# -----------------------------------------------------------------------------
+#  Build Consumer
+# -----------------------------------------------------------------------------
+def _build_consumer(sr_client: SchemaRegistryClient) -> tuple:
+    """Returns (consumer, avro_deserializer, string_deserializer)."""
+    log.info("[CONSUMER] Building Kafka Consumer ...")
+
+    avro_deserializer = AvroDeserializer(sr_client, LOCATION_SCHEMA_STR)
+    string_deserializer = StringDeserializer("utf_8")
+
+    consumer_conf = {
+        "bootstrap.servers": BOOTSTRAP_SERVERS,
+        "group.id": CONSUMER_GROUP_ID,
+        "auto.offset.reset": "earliest",
+
+        # EOS: read only committed messages from source topic
+        "isolation.level": "read_committed",
+
+        # Manual offset management -- committed atomically inside transaction
+        "enable.auto.commit": False,
+
+        # cooperative-sticky maximises partition stability across restarts
+        # -> same consumer instance tends to get same partitions
+        # -> same transactional.id -> proper zombie fencing
+        "partition.assignment.strategy": "cooperative-sticky",
+
+        "session.timeout.ms": 30_000,
+        "heartbeat.interval.ms": 3_000,
+        "max.poll.interval.ms": 300_000,
+    }
+
+    consumer = Consumer(consumer_conf)
+    log.info("[CONSUMER] Consumer created  group='%s'", CONSUMER_GROUP_ID)
+    return consumer, avro_deserializer, string_deserializer
+
+
+# -----------------------------------------------------------------------------
+#  Helper: build offset commit list from a completed batch
+#
+#  FIX (Bug 1): confluent_kafka.cimpl.Message has no .topic_partition() method.
+#
+#  The original code called msg_obj.topic_partition() which raises:
+#    AttributeError: 'confluent_kafka.cimpl.Message' object has no
+#    attribute 'topic_partition'
+#
+#  Correct approach: use .topic(), .partition(), and .offset() separately
+#  and key the tracking dict on a plain (topic, partition) tuple.
+#  The values remain proper TopicPartition objects as required by
+#  send_offsets_to_transaction().
+# -----------------------------------------------------------------------------
+def _build_offsets_to_commit(
+    batch_messages: list,
+) -> List[TopicPartition]:
+    """
+    Scans the consumed batch and returns the highest next-offset per
+    (topic, partition) pair as a list of TopicPartition objects suitable
+    for send_offsets_to_transaction().
+
+    Key change vs. original:
+      BEFORE (broken):
+        tp          = msg_obj.topic_partition()   # AttributeError
+        next_offset = msg_obj.offset() + 1
+        consumer_positions[tp] = TopicPartition(tp.topic, tp.partition, next_offset)
+
+      AFTER (fixed):
+        tp_key      = (msg_obj.topic(), msg_obj.partition())   # plain tuple
+        next_offset = msg_obj.offset() + 1
+        consumer_positions[tp_key] = TopicPartition(
+            msg_obj.topic(), msg_obj.partition(), next_offset
+        )
+    """
+    # Dict[(topic_str, partition_int), TopicPartition]
+    consumer_positions: Dict[tuple, TopicPartition] = {}
+
+    for msg_obj, _value, _key in batch_messages:
+        # --- FIX: use individual accessors, NOT .topic_partition() ----------
+        topic = msg_obj.topic()
+        partition = msg_obj.partition()
+        next_offset = msg_obj.offset() + 1
+        tp_key = (topic, partition)
+        # ---------------------------------------------------------------------
+
+        # Keep only the highest offset seen per partition
+        if tp_key not in consumer_positions or \
+                next_offset > consumer_positions[tp_key].offset:
+            consumer_positions[tp_key] = TopicPartition(topic, partition, next_offset)
+
+    return list(consumer_positions.values())
+
+
+# -----------------------------------------------------------------------------
+#  Main
+# -----------------------------------------------------------------------------
+def main() -> None:
+    log.info("=" * 70)
+    log.info("  STEP 2 -- Transactional Kafka Mirror")
+    log.info("  Source          : %s", SOURCE_TOPIC)
+    log.info("  Sink            : %s", SINK_TOPIC)
+    log.info("  Bootstrap       : %s", BOOTSTRAP_SERVERS)
+    log.info("  Schema Registry : %s", SCHEMA_REGISTRY_URL)
+    log.info("  Consumer Group  : %s", CONSUMER_GROUP_ID)
+    log.info("  Txn ID format   : %s-p<N>.<M>...  (assigned after rebalance)",
+             TXN_ID_PREFIX)
+    log.info("  Txn init retry  : max_attempts=%d  backoff=%.1f s",
+             TXN_INIT_MAX_ATTEMPTS, TXN_INIT_BACKOFF_S)
+    log.info("=" * 70)
+
+    _wait_for_schema_registry(SCHEMA_REGISTRY_URL)
+
+    # Schema Registry client
+    log.info("[SR] Connecting to Schema Registry ...")
+    sr_client = SchemaRegistryClient({"url": SCHEMA_REGISTRY_URL})
+    log.info("[SR] SchemaRegistryClient created")
+
+    # Shared mutable state -- updated by rebalance listener and main loop.
+    #
+    # pending_partitions (NEW):
+    #   Set by on_assign() to the newly assigned TopicPartition list.
+    #   Main loop consumes this, builds the producer with retry, then clears it.
+    #   None means no pending build is required.
+    producer_state: dict = {
+        "producer":           None,   # confluent_kafka.Producer | None
+        "avro_ser":           None,   # AvroSerializer | None
+        "str_ser":            None,   # StringSerializer | None
+        "txn_id":             None,   # str | None  -- current transactional.id
+        "pending_partitions": None,   # List[TopicPartition] | None  (deferred build)
+    }
+
+    # Consumer + rebalance listener
+    consumer, avro_deser, str_deser = _build_consumer(sr_client)
+
+    listener = MirrorRebalanceListener(sr_client, producer_state)
+
+    log.info("[CONSUMER] Subscribing to '%s' with rebalance listener ...", SOURCE_TOPIC)
+    consumer.subscribe(
+        [SOURCE_TOPIC],
+        on_assign=listener.on_assign,
+        on_revoke=listener.on_revoke,
+    )
+    log.info("[CONSUMER] Subscribed  (waiting for partition assignment ...)")
+
+    # Counters
+    total_consumed = 0
+    total_produced = 0
+    total_txn_ok = 0
+    total_txn_abort = 0
+
+    log.info("[MIRROR] Starting main mirror loop ...")
+    log.info("[MIRROR] Batch size=%d  Commit interval=%d ms",
+             TRANSACTION_BATCH_SIZE, TRANSACTION_COMMIT_INTERVAL_MS)
+
+    try:
+        while _running:
+
+            # ------------------------------------------------------------------
+            #  Phase 1: handle deferred producer build triggered by on_assign()
+            #
+            #  on_assign() stores the assigned partitions in
+            #  producer_state["pending_partitions"] and returns immediately
+            #  (no blocking RPCs on the poll thread).
+            #
+            #  Here, in the main loop, we safely call
+            #  _build_txn_producer_with_retry() which will block and retry
+            #  until the Transaction Coordinator is ready.
+            # ------------------------------------------------------------------
+            if producer_state["pending_partitions"] is not None:
+                pending = producer_state["pending_partitions"]
+                txn_id = _build_transactional_id(pending)
+                log.info(
+                    "[MIRROR] Building producer for pending partitions %s "
+                    "txn.id='%s' (with retry) ...",
+                    [tp.partition for tp in pending], txn_id,
+                )
+                try:
+                    producer, avro_ser, str_ser = _build_txn_producer_with_retry(
+                        sr_client, txn_id
+                    )
+                    producer_state["producer"]           = producer
+                    producer_state["avro_ser"]           = avro_ser
+                    producer_state["str_ser"]            = str_ser
+                    producer_state["txn_id"]             = txn_id
+                    producer_state["pending_partitions"] = None  # consumed
+                    log.info(
+                        "[MIRROR] Producer ready  partitions=%s  txn.id='%s'",
+                        [tp.partition for tp in pending], txn_id,
+                    )
+                except RuntimeError as exc:
+                    # Exhausted all retries -- fatal; shut down cleanly.
+                    log.error("[MIRROR] %s  Shutting down.", exc)
+                    break
+                continue  # re-enter loop to check _running before proceeding
+
+            # ------------------------------------------------------------------
+            #  Phase 2: wait for on_assign() to fire (no producer yet)
+            # ------------------------------------------------------------------
+            if producer_state["producer"] is None:
+                log.debug("[MIRROR] Producer not ready -- polling for group assignment ...")
+                consumer.poll(timeout=1.0)   # triggers on_assign -> sets pending_partitions
+                continue
+
+            # ------------------------------------------------------------------
+            #  Phase 3: gather a batch of messages
+            # ------------------------------------------------------------------
+            batch_messages = []   # [(msg_obj, deserialized_value, key_str), ...]
+            batch_start_ms = int(time.time() * 1000)
+
+            log.info(
+                "[TXN]  Gathering next batch (max=%d, window=%d ms, txn.id='%s') ...",
+                TRANSACTION_BATCH_SIZE, TRANSACTION_COMMIT_INTERVAL_MS,
+                producer_state["txn_id"],
             )
-            produced += 1
-        except Exception as exc:
-            log.error("[PROD] Failed to enqueue record %d: %s", loc["id"], exc)
-            failed += 1
 
-        # Poll delivery reports periodically
-        producer.poll(0)
+            while len(batch_messages) < TRANSACTION_BATCH_SIZE and _running:
 
-    # ── 6. Flush ──────────────────────────────────────────────────────────────
-    log.info("[PROD] All %d records enqueued. Flushing … (waiting for brokers)", produced)
-    remaining = producer.flush(timeout=60)
-    if remaining:
-        log.warning("[PROD] %d messages still pending after flush timeout!", remaining)
-    else:
-        log.info("[PROD] Flush complete — all messages acknowledged ✓")
+                # Guard: producer may be revoked mid-batch during rebalance
+                if producer_state["producer"] is None:
+                    log.warning("[TXN]  Producer revoked mid-batch -- discarding batch")
+                    batch_messages.clear()
+                    break
 
-    # ── 7. Summary ────────────────────────────────────────────────────────────
-    log.info("=" * 70)
-    log.info("  SUMMARY")
-    log.info("  Topic   : %s", SOURCE_TOPIC)
-    log.info("  Produced: %d ✅   Failed: %d ❌", produced, failed)
-    log.info("=" * 70)
+                elapsed = int(time.time() * 1000) - batch_start_ms
+                if elapsed >= TRANSACTION_COMMIT_INTERVAL_MS:
+                    log.info("[TXN]  Commit interval elapsed (%d ms) -- flushing partial batch",
+                             elapsed)
+                    break
+
+                poll_timeout = max(0.1, (TRANSACTION_COMMIT_INTERVAL_MS - elapsed) / 1000)
+                msg = consumer.poll(timeout=poll_timeout)
+
+                if msg is None:
+                    continue
+
+                if msg.error():
+                    if msg.error().code() == KafkaError._PARTITION_EOF:
+                        log.info("[CONSUMER] EOF partition=%d offset=%d",
+                                 msg.partition(), msg.offset())
+                        continue
+                    raise KafkaException(msg.error())
+
+                # Deserialise
+                key_str = str_deser(msg.key()) if msg.key() else None
+                value = avro_deser(
+                    msg.value(),
+                    SerializationContext(SOURCE_TOPIC, MessageField.VALUE),
+                )
+
+                log.info(
+                    "[CONSUMER] msg | partition=%d offset=%d key=%s "
+                    "id=%-3s zone=%-8s name=%s",
+                    msg.partition(), msg.offset(), key_str,
+                    value.get("id") if value else "?",
+                    value.get("zone") if value else "?",
+                    value.get("name") if value else "?",
+                )
+
+                batch_messages.append((msg, value, key_str))
+                total_consumed += 1
+
+            # Skip empty / discarded batches
+            if not batch_messages:
+                if not _running:
+                    break
+                time.sleep(0.5)
+                continue
+
+            # Snapshot producer state (safe reference for this transaction)
+            producer = producer_state["producer"]
+            avro_ser = producer_state["avro_ser"]
+            str_ser  = producer_state["str_ser"]
+            txn_id   = producer_state["txn_id"]
+
+            if producer is None:
+                log.warning("[TXN]  Producer disappeared before transaction -- skipping")
+                continue
+
+            # ==================================================================
+            #  TRANSACTION  BEGIN
+            # ==================================================================
+            txn_label = (
+                f"txn-{total_txn_ok + total_txn_abort + 1:05d}"
+                f"  [{len(batch_messages)} records]"
+                f"  txn.id='{txn_id}'"
+            )
+            log.info("[TXN]  --- BEGIN %s ---", txn_label)
+            producer.begin_transaction()
+
+            try:
+                # Produce messages to sink topic
+                for msg_obj, value, key_str in batch_messages:
+                    serialized_key = str_ser(key_str) if key_str else None
+                    serialized_value = avro_ser(
+                        value,
+                        SerializationContext(SINK_TOPIC, MessageField.VALUE),
+                    )
+
+                    log.info(
+                        "[TXN]    -> %s | key=%s id=%-3s zone=%-8s name=%s",
+                        SINK_TOPIC, key_str,
+                        value.get("id") if value else "?",
+                        value.get("zone") if value else "?",
+                        value.get("name") if value else "?",
+                    )
+
+                    producer.produce(
+                        topic=SINK_TOPIC,
+                        key=serialized_key,
+                        value=serialized_value,
+                    )
+                    total_produced += 1
+
+                # Atomically commit consumer offsets inside transaction.
+                # FIX (Bug 1): offset tracking extracted to _build_offsets_to_commit()
+                # which uses .topic()/.partition()/.offset() instead of the
+                # non-existent .topic_partition() method.
+                offsets_to_commit = _build_offsets_to_commit(batch_messages)
+
+                log.info("[TXN]    Offsets -> %s",
+                         [(o.topic, o.partition, o.offset) for o in offsets_to_commit])
+
+                producer.send_offsets_to_transaction(
+                    offsets_to_commit,
+                    consumer.consumer_group_metadata(),
+                )
+
+                producer.commit_transaction()
+                total_txn_ok += 1
+                log.info("[TXN]  --- COMMITTED %s ---", txn_label)
+
+            except KafkaException as kafka_exc:
+                log.error("[TXN]  KafkaException: %s", kafka_exc)
+                try:
+                    producer.abort_transaction()
+                except Exception as abort_exc:
+                    log.error("[TXN]  abort_transaction failed: %s", abort_exc)
+                total_txn_abort += 1
+                log.warning("[TXN]  --- ABORTED %s ---", txn_label)
+                time.sleep(1)
+
+            except Exception as exc:
+                log.exception("[TXN]  Unexpected error -- aborting: %s", exc)
+                try:
+                    producer.abort_transaction()
+                except Exception:
+                    pass
+                total_txn_abort += 1
+                raise
+
+    finally:
+        log.info("[SHUTDOWN] Closing consumer ...")
+        consumer.close()
+        log.info("[SHUTDOWN] Consumer closed")
+
+        if producer_state["producer"] is not None:
+            log.info("[SHUTDOWN] Flushing producer (txn.id='%s') ...",
+                     producer_state["txn_id"])
+            producer_state["producer"].flush(timeout=30)
+            log.info("[SHUTDOWN] Producer flushed")
+
+        log.info("=" * 70)
+        log.info("  FINAL SUMMARY")
+        log.info("  Source Topic    : %s", SOURCE_TOPIC)
+        log.info("  Sink Topic      : %s", SINK_TOPIC)
+        log.info("  Transactional ID: %s", producer_state.get("txn_id", "N/A"))
+        log.info("  Consumed msgs   : %d", total_consumed)
+        log.info("  Produced msgs   : %d", total_produced)
+        log.info("  Txn Committed   : %d", total_txn_ok)
+        log.info("  Txn Aborted     : %d", total_txn_abort)
+        log.info("=" * 70)
 
 
 if __name__ == "__main__":
