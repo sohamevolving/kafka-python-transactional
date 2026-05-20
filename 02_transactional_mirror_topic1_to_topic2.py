@@ -716,6 +716,9 @@ def main() -> None:
                     break
 
                 elapsed = int(time.time() * 1000) - batch_start_ms
+
+                log.info(f"[COMMON] elapsed time is {elapsed} ms and Transaction_commit_interval is {TRANSACTION_COMMIT_INTERVAL_MS} ms")
+
                 if elapsed >= TRANSACTION_COMMIT_INTERVAL_MS:
                     log.info("[TXN]  Commit interval elapsed (%d ms) -- flushing partial batch",
                              elapsed)

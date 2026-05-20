@@ -1,0 +1,2001 @@
+id,name,zone,district,pincode,latitude,longitude,landmark,ts_epoch
+1,T. Nagar,North,Chennai,600095,12.947718,80.104626,Central Railway Station,1751012946025.0
+2,Anna Nagar,East,Chennai,600004,12.838917,80.110297,Guindy National Park,1751552080817.0
+3,Adyar,West,Kancheepuram,600029,13.052225,80.137614,Phoenix MarketCity,1751475285882.0
+4,Velachery,East,Kancheepuram,600036,12.875988,80.545028,Central Railway Station,1750108575357.0
+5,Mylapore,North,Kancheepuram,600109,12.989073,80.129413,,1750450014822.0
+6,Egmore,West,Chennai,600119,13.009821,80.301924,Fort St. George,1750956508607.0
+7,Porur,South,Tiruvallur,600009,12.810195,80.107439,Central Railway Station,1752150361638.0
+8,Tambaram,South,Chennai,600049,12.949484,80.352111,Fort St. George,1750002676051.0
+9,Sholinganallur,South,Tiruvallur,600035,13.203792,80.380829,,1751204010979.0
+10,Perambur,South,Tiruvallur,600094,12.929587,80.248056,Anna University,1751417195823.0
+11,Kodambakkam,Central,Chennai,600030,13.275782,80.453727,Central Railway Station,1749382964396.0
+12,Chromepet,West,Tiruvallur,600041,12.910276,80.270239,Tidel Park,1749090428803.0
+13,Guindy,Central,Chennai,600032,13.229693,80.294086,DLF IT Park,1752332919925.0
+14,Nungambakkam,West,Kancheepuram,600047,12.914292,80.569223,Central Railway Station,1751722859658.0
+15,Manali,North,Chennai,600020,13.159168,80.445948,Central Railway Station,1750129363013.0
+16,Ambattur,East,Tiruvallur,600060,13.100169,80.553347,Marina Beach,1751398594983.0
+17,Avadi,North,Tiruvallur,600114,13.104882,80.130795,Chennai Airport,1749737373448.0
+18,Pallavaram,East,Chennai,600059,12.784647,80.403955,Phoenix MarketCity,1750657276188.0
+19,Madhavaram,North,Tiruvallur,600039,13.287702,80.275298,Fort St. George,1751751758945.0
+20,Virugambakkam,South,Tiruvallur,600100,13.33616,80.521796,SIPCOT IT Park,1748560451970.0
+21,Tondiarpet,North,Kancheepuram,600113,13.373893,80.454765,Anna University,1752247822520.0
+22,Royapuram,West,Chennai,600011,13.221845,80.460314,Express Avenue Mall,1749028237149.0
+23,Washermanpet,East,Tiruvallur,600022,12.941734,80.49416,Guindy National Park,1750793059067.0
+24,Alandur,South,Tiruvallur,600040,13.022095,80.373712,Tidel Park,1748996509079.0
+25,Medavakkam,South,Chennai,600009,12.985551,80.323685,Anna University,1748507684438.0
+26,Thoraipakkam,North,Tiruvallur,600081,12.818024,80.01114,,1749895979580.0
+27,Palavakkam,North,Tiruvallur,600031,12.949786,80.261949,SIPCOT IT Park,1749520465192.0
+28,Injambakkam,East,Kancheepuram,600025,12.839295,80.36609,DLF IT Park,1750482655667.0
+29,Ottiyambakkam,North,Tiruvallur,600084,13.373199,80.029751,Government Museum,1751915318641.0
+30,Nanmangalam,North,Chennai,600025,12.896825,80.239868,IIT Madras,1750463772437.0
+31,Poonamallee,South,Chennai,600057,13.267513,80.48428,,1751277740984.0
+32,Kundrathur,West,Chennai,600012,13.33852,80.479917,SIPCOT IT Park,1750544218686.0
+33,Madipakkam,South,Kancheepuram,600116,12.817881,80.198084,IIT Madras,1751844357574.0
+34,Keelkattalai,East,Kancheepuram,600055,13.200655,80.409003,SIPCOT IT Park,1749141647319.0
+35,Chitlapakkam,South,Kancheepuram,600028,13.363926,80.318208,Government Museum,1748722322987.0
+36,Pammal,North,Tiruvallur,600062,13.08441,80.482332,Central Railway Station,1752133288400.0
+37,Anakaputhur,South,Chennai,600077,12.823477,80.487792,Anna University,1750963238403.0
+38,Mangadu,West,Chennai,600080,12.83189,80.365124,Government Museum,1749596780130.0
+39,Sriperumbudur,South,Tiruvallur,600092,12.97121,80.130069,,1751249204776.0
+40,Guduvanchery,Central,Kancheepuram,600041,13.340111,80.532141,,1751144658669.0
+41,Urapakkam,West,Chennai,600010,13.105281,80.274231,,1749975781529.0
+42,Vandalur,North,Chennai,600048,12.953692,80.233611,Loyola College,1751103935980.0
+43,Perungalathur,West,Chennai,600086,13.272962,80.150327,Express Avenue Mall,1749612672495.0
+44,Padappai,North,Chennai,600096,13.114634,80.134109,Government Museum,1749351243787.0
+45,Nazarethpet,Central,Tiruvallur,600063,12.933373,80.515595,,1751201030947.0
+46,Kattupakkam,East,Kancheepuram,600006,12.784827,80.433372,IIT Madras,1749170789311.0
+47,Valasaravakkam,East,Tiruvallur,600091,13.039312,79.976502,,1752269713072.0
+48,Ramapuram,South,Tiruvallur,600005,13.283457,80.320206,,1749024174338.0
+49,Alapakkam,North,Kancheepuram,600047,13.322089,80.448373,Fort St. George,1749379071852.0
+50,Mugalivakkam,South,Tiruvallur,600014,12.994907,80.30663,Express Avenue Mall,1749493579084.0
+51,Saidapet,South,Chennai,600113,13.030077,80.078316,DLF IT Park,1751922373666.0
+52,Kotturpuram,South,Kancheepuram,600021,13.255125,80.035557,SIPCOT IT Park,1749432145537.0
+53,Thiruvanmiyur,South,Kancheepuram,600045,12.965815,80.447907,Marina Beach,1751311620954.0
+54,Besant Nagar,South,Kancheepuram,600043,12.949862,80.012352,Fort St. George,1751231943093.0
+55,Foreshore Estate,West,Kancheepuram,600087,13.37139,80.292429,Chennai Airport,1752243651291.0
+56,Royapettah,Central,Chennai,600075,13.360221,80.12998,,1750343237132.0
+57,Triplicane,Central,Tiruvallur,600101,12.970906,80.334425,Valluvar Kottam,1752340143401.0
+58,Chepauk,West,Chennai,600033,12.809332,80.232335,Guindy National Park,1750041119318.0
+59,Vepery,East,Chennai,600086,13.335163,80.344593,Chennai Airport,1751568120992.0
+60,Purasawalkam,Central,Tiruvallur,600040,13.182836,80.16641,Express Avenue Mall,1749300746934.0
+61,Villivakkam,East,Tiruvallur,600049,13.189091,80.512383,Loyola College,1750220879573.0
+62,Thirumullaivoyal,West,Chennai,600039,12.954848,80.228633,Government Museum,1750473909065.0
+63,Kolathur,East,Kancheepuram,600087,12.910921,80.254612,Phoenix MarketCity,1751306542424.0
+64,Thirumangalam,North,Kancheepuram,600066,13.181012,80.342256,,1751702913732.0
+65,Padi,South,Tiruvallur,600040,12.917484,80.090178,,1749528390706.0
+66,T. Nagar Extension,East,Tiruvallur,600109,13.243794,80.24395,Guindy National Park,1751562072193.0
+67,Anna Nagar Extension,East,Kancheepuram,600052,12.929091,80.364335,,1751702167864.0
+68,Adyar Extension,North,Kancheepuram,600029,12.888232,80.54548,Kapaleeshwarar Temple,1750870839673.0
+69,Velachery Extension,South,Chennai,600059,12.862703,80.249486,Government Museum,1751720574098.0
+70,Mylapore Extension,East,Tiruvallur,600105,13.214264,80.273567,Tidel Park,1752330279481.0
+71,Egmore Extension,South,Tiruvallur,600111,13.067505,80.126215,IIT Madras,1751765944721.0
+72,Porur Extension,West,Kancheepuram,600081,12.926248,80.234624,Anna University,1749643807513.0
+73,Tambaram Extension,Central,Kancheepuram,600115,13.106791,80.053724,Express Avenue Mall,1751510847118.0
+74,Sholinganallur Extension,South,Chennai,600054,13.02726,80.296267,Guindy National Park,1752054040334.0
+75,Perambur Extension,East,Kancheepuram,600116,13.244577,80.538337,,1752259191589.0
+76,Kodambakkam Extension,West,Kancheepuram,600062,12.786238,80.181755,DLF IT Park,1750788439723.0
+77,Chromepet Extension,West,Tiruvallur,600115,12.915023,80.102353,Marina Beach,1750146928972.0
+78,Guindy Extension,Central,Tiruvallur,600087,13.261585,80.405209,Express Avenue Mall,1751149373305.0
+79,Nungambakkam Extension,West,Chennai,600117,13.019112,80.309335,,1751237388734.0
+80,Manali Extension,East,Chennai,600111,13.059719,80.000871,Guindy National Park,1750429718745.0
+81,Ambattur Extension,Central,Kancheepuram,600098,13.310484,80.137654,DLF IT Park,1749560297965.0
+82,Avadi Extension,North,Kancheepuram,600003,13.232115,80.001951,Anna University,1751269147639.0
+83,Pallavaram Extension,North,Tiruvallur,600006,13.23524,80.540467,Marina Beach,1751145416333.0
+84,Madhavaram Extension,South,Chennai,600017,13.066837,80.039334,Tidel Park,1751480979184.0
+85,Virugambakkam Extension,Central,Kancheepuram,600022,13.146236,80.548941,Phoenix MarketCity,1749812701990.0
+86,Tondiarpet Extension,North,Tiruvallur,600004,13.340032,80.316178,Valluvar Kottam,1750180417827.0
+87,Royapuram Extension,South,Chennai,600076,13.197069,80.347045,,1751794580148.0
+88,Washermanpet Extension,Central,Tiruvallur,600077,13.266017,80.448436,Kapaleeshwarar Temple,1749968028808.0
+89,Alandur Extension,West,Kancheepuram,600085,13.005043,80.274276,DLF IT Park,1752008684396.0
+90,Medavakkam Extension,East,Chennai,600056,13.359173,80.352051,Express Avenue Mall,1750347203050.0
+91,Thoraipakkam Extension,South,Tiruvallur,600067,13.361984,80.132749,SIPCOT IT Park,1750473417659.0
+92,Palavakkam Extension,East,Tiruvallur,600076,12.943737,80.481728,Central Railway Station,1749674787692.0
+93,Injambakkam Extension,East,Chennai,600097,13.061525,80.336899,Marina Beach,1750599830247.0
+94,Ottiyambakkam Extension,Central,Chennai,600063,12.909972,80.449399,IIT Madras,1750863904291.0
+95,Nanmangalam Extension,North,Tiruvallur,600025,12.834068,80.402745,Anna University,1751442944543.0
+96,Poonamallee Extension,East,Tiruvallur,600092,13.077193,80.44646,,1749428549308.0
+97,Kundrathur Extension,East,Tiruvallur,600032,12.966424,80.319633,Fort St. George,1750304324957.0
+98,Madipakkam Extension,West,Kancheepuram,600046,13.204413,80.13325,Chennai Airport,1751574692639.0
+99,Keelkattalai Extension,South,Kancheepuram,600016,13.228429,80.541227,Guindy National Park,1749406164954.0
+100,Chitlapakkam Extension,East,Kancheepuram,600093,13.136452,80.426825,Chennai Airport,1752052911591.0
+101,Pammal Extension,South,Kancheepuram,600030,12.999229,80.152061,Express Avenue Mall,1749654958203.0
+102,Anakaputhur Extension,North,Chennai,600071,12.957982,80.537154,SIPCOT IT Park,1748917410570.0
+103,Mangadu Extension,North,Tiruvallur,600037,13.064338,80.234981,Kapaleeshwarar Temple,1749561186400.0
+104,Sriperumbudur Extension,East,Chennai,600106,12.821906,80.265748,Kapaleeshwarar Temple,1749128462547.0
+105,Guduvanchery Extension,South,Tiruvallur,600039,12.833809,80.119615,DLF IT Park,1751080914475.0
+106,Urapakkam Extension,West,Tiruvallur,600029,13.248116,80.198927,Loyola College,1752171187705.0
+107,Vandalur Extension,West,Kancheepuram,600040,13.123878,80.006838,Chennai Airport,1751752730923.0
+108,Perungalathur Extension,South,Tiruvallur,600028,12.941488,80.019412,Central Railway Station,1749149102490.0
+109,Padappai Extension,North,Kancheepuram,600058,13.196323,80.252647,,1749714201063.0
+110,Nazarethpet Extension,Central,Tiruvallur,600111,13.055119,80.383131,Guindy National Park,1750302757977.0
+111,Kattupakkam Extension,North,Tiruvallur,600029,13.171281,80.515747,Central Railway Station,1748732943439.0
+112,Valasaravakkam Extension,South,Kancheepuram,600077,13.232075,80.312224,Chennai Airport,1750489842435.0
+113,Ramapuram Extension,Central,Tiruvallur,600052,13.348306,80.270983,Central Railway Station,1751045347910.0
+114,Alapakkam Extension,North,Kancheepuram,600095,12.976093,80.120921,,1751372889430.0
+115,Mugalivakkam Extension,West,Tiruvallur,600003,13.382443,80.374069,Kapaleeshwarar Temple,1751754328204.0
+116,Saidapet Extension,South,Kancheepuram,600067,13.173606,80.520344,DLF IT Park,1751203179588.0
+117,Kotturpuram Extension,East,Chennai,600061,12.991477,80.170685,Phoenix MarketCity,1749893295962.0
+118,Thiruvanmiyur Extension,East,Tiruvallur,600064,12.955631,80.537816,Kapaleeshwarar Temple,1750430262417.0
+119,Besant Nagar Extension,North,Kancheepuram,600033,12.976664,80.552811,Marina Beach,1751301429834.0
+120,Foreshore Estate Extension,West,Kancheepuram,600053,12.815222,80.281764,SIPCOT IT Park,1751162910098.0
+121,Royapettah Extension,East,Chennai,600027,12.942934,80.049308,SIPCOT IT Park,1748998321078.0
+122,Triplicane Extension,North,Tiruvallur,600078,13.262288,80.39657,Marina Beach,1750848701750.0
+123,Chepauk Extension,East,Chennai,600029,13.378054,80.518458,Chennai Airport,1751258691923.0
+124,Vepery Extension,South,Kancheepuram,600092,12.957817,80.393947,SIPCOT IT Park,1750504968523.0
+125,Purasawalkam Extension,South,Kancheepuram,600071,12.869485,80.085066,Express Avenue Mall,1752187767433.0
+126,Villivakkam Extension,North,Kancheepuram,600099,13.256704,80.219665,IIT Madras,1752001033168.0
+127,Thirumullaivoyal Extension,North,Kancheepuram,600093,12.961834,80.322863,SIPCOT IT Park,1752193065973.0
+128,Kolathur Extension,South,Kancheepuram,600069,13.073305,80.170164,Valluvar Kottam,1750432490228.0
+129,Thirumangalam Extension,Central,Chennai,600090,12.925983,80.200483,DLF IT Park,1748664263722.0
+130,Padi Extension,Central,Tiruvallur,600061,13.205837,80.457545,Express Avenue Mall,1750604220335.0
+131,T. Nagar Layout,North,Chennai,600065,13.361912,80.169897,,1752106216688.0
+132,Anna Nagar Layout,East,Chennai,600068,13.328965,79.979909,,1752217428617.0
+133,Adyar Layout,South,Chennai,600061,13.251615,80.129714,Valluvar Kottam,1751267827186.0
+134,Velachery Layout,North,Kancheepuram,600110,13.187314,80.290873,SIPCOT IT Park,1752223656528.0
+135,Mylapore Layout,West,Chennai,600080,12.823752,80.349397,Anna University,1751684137120.0
+136,Egmore Layout,North,Kancheepuram,600013,13.238922,80.393034,,1749191331298.0
+137,Porur Layout,Central,Chennai,600006,12.977325,80.004372,DLF IT Park,1749102017504.0
+138,Tambaram Layout,South,Tiruvallur,600053,13.122257,80.446212,Central Railway Station,1751094547281.0
+139,Sholinganallur Layout,East,Tiruvallur,600088,12.927198,80.518397,,1750457423803.0
+140,Perambur Layout,Central,Kancheepuram,600033,13.182804,80.510045,Loyola College,1751387116591.0
+141,Kodambakkam Layout,West,Chennai,600010,13.047738,80.178039,DLF IT Park,1751441673967.0
+142,Chromepet Layout,Central,Kancheepuram,600109,12.963973,80.570324,Chennai Airport,1749495590736.0
+143,Guindy Layout,East,Tiruvallur,600046,13.127587,80.566315,Valluvar Kottam,1749655684276.0
+144,Nungambakkam Layout,North,Tiruvallur,600111,13.19418,80.417501,,1751081296061.0
+145,Manali Layout,East,Kancheepuram,600100,13.262016,80.334939,Guindy National Park,1751143507262.0
+146,Ambattur Layout,Central,Tiruvallur,600097,13.215257,80.366209,Chennai Airport,1752356889348.0
+147,Avadi Layout,North,Kancheepuram,600101,13.047194,80.318444,Central Railway Station,1749744289756.0
+148,Pallavaram Layout,Central,Tiruvallur,600054,12.888084,80.049996,Fort St. George,1750756793598.0
+149,Madhavaram Layout,West,Kancheepuram,600107,12.881427,80.519129,Loyola College,1751683247974.0
+150,Virugambakkam Layout,Central,Chennai,600060,13.360436,80.055154,Valluvar Kottam,1752109244865.0
+151,Tondiarpet Layout,West,Kancheepuram,600012,13.257109,79.979051,Tidel Park,1750059863357.0
+152,Royapuram Layout,Central,Tiruvallur,600049,13.27615,80.534875,,1749481057438.0
+153,Washermanpet Layout,East,Chennai,600080,13.313241,80.307544,Anna University,1751258445815.0
+154,Alandur Layout,North,Tiruvallur,600106,13.061261,80.391346,Chennai Airport,1749077137712.0
+155,Medavakkam Layout,North,Chennai,600039,13.380256,80.040372,Express Avenue Mall,1750146021121.0
+156,Thoraipakkam Layout,East,Kancheepuram,600086,13.352328,80.38859,Express Avenue Mall,1752279623261.0
+157,Palavakkam Layout,East,Tiruvallur,600013,13.282916,80.340091,IIT Madras,1748617315379.0
+158,Injambakkam Layout,Central,Chennai,600057,13.049518,80.112368,Fort St. George,1750815263041.0
+159,Ottiyambakkam Layout,Central,Chennai,600051,12.948229,80.551624,Tidel Park,1748870534347.0
+160,Nanmangalam Layout,South,Tiruvallur,600082,13.140988,79.983514,Anna University,1749017638949.0
+161,Poonamallee Layout,West,Chennai,600009,13.280591,80.303225,Anna University,1749887952518.0
+162,Kundrathur Layout,South,Tiruvallur,600001,12.949065,80.561117,IIT Madras,1751906390757.0
+163,Madipakkam Layout,South,Chennai,600085,13.302569,80.049782,Anna University,1751005904043.0
+164,Keelkattalai Layout,Central,Chennai,600023,12.941921,80.046755,Chennai Airport,1751679407993.0
+165,Chitlapakkam Layout,North,Kancheepuram,600058,13.24951,80.278643,,1750640770710.0
+166,Pammal Layout,South,Tiruvallur,600006,13.219046,80.515951,Loyola College,1750444077638.0
+167,Anakaputhur Layout,North,Chennai,600062,13.291079,80.226464,,1751536540329.0
+168,Mangadu Layout,East,Chennai,600116,12.831174,80.335678,,1749657984718.0
+169,Sriperumbudur Layout,West,Tiruvallur,600075,13.111714,80.165811,Loyola College,1750425492883.0
+170,Guduvanchery Layout,West,Tiruvallur,600056,12.842207,80.391768,Guindy National Park,1750323936322.0
+171,Urapakkam Layout,East,Chennai,600053,12.986059,80.242799,Chennai Airport,1749819184949.0
+172,Vandalur Layout,East,Kancheepuram,600086,12.935634,80.542856,SIPCOT IT Park,1748765135378.0
+173,Perungalathur Layout,North,Chennai,600012,13.041826,80.417453,Express Avenue Mall,1750866394115.0
+174,Padappai Layout,North,Tiruvallur,600072,13.11971,80.372708,DLF IT Park,1752205227375.0
+175,Nazarethpet Layout,North,Kancheepuram,600077,12.970169,80.03286,Express Avenue Mall,1751297460931.0
+176,Kattupakkam Layout,East,Chennai,600109,12.847631,80.477924,IIT Madras,1750942540756.0
+177,Valasaravakkam Layout,South,Kancheepuram,600109,13.119279,80.43116,Marina Beach,1751092413239.0
+178,Ramapuram Layout,Central,Chennai,600024,12.946662,80.428146,Fort St. George,1748503024160.0
+179,Alapakkam Layout,South,Chennai,600073,13.177107,80.012451,Marina Beach,1748870896254.0
+180,Mugalivakkam Layout,West,Chennai,600049,13.034599,80.175238,Government Museum,1751813283568.0
+181,Saidapet Layout,West,Tiruvallur,600011,13.312705,80.064048,Kapaleeshwarar Temple,1751371473596.0
+182,Kotturpuram Layout,North,Kancheepuram,600057,13.179863,80.262097,IIT Madras,1749402661658.0
+183,Thiruvanmiyur Layout,West,Chennai,600045,13.040648,80.140648,SIPCOT IT Park,1750739964755.0
+184,Besant Nagar Layout,Central,Chennai,600029,13.019858,80.330295,,1749771386283.0
+185,Foreshore Estate Layout,South,Chennai,600098,12.936012,80.167573,,1751685201216.0
+186,Royapettah Layout,East,Chennai,600017,13.010824,80.392903,Fort St. George,1748786361891.0
+187,Triplicane Layout,East,Tiruvallur,600006,13.044432,80.246553,,1749821385158.0
+188,Chepauk Layout,West,Kancheepuram,600074,13.025354,80.354785,Valluvar Kottam,1748566378218.0
+189,Vepery Layout,Central,Chennai,600103,13.351269,80.246758,Fort St. George,1748855314962.0
+190,Purasawalkam Layout,East,Chennai,600032,13.044106,80.21097,,1752215673895.0
+191,Villivakkam Layout,Central,Tiruvallur,600044,12.915643,80.438171,,1751196479239.0
+192,Thirumullaivoyal Layout,North,Tiruvallur,600066,12.899042,80.436437,Express Avenue Mall,1749491566981.0
+193,Kolathur Layout,North,Chennai,600033,12.901063,80.332139,Central Railway Station,1749237636806.0
+194,Thirumangalam Layout,East,Kancheepuram,600097,13.120941,80.318381,Government Museum,1752188712062.0
+195,Padi Layout,Central,Chennai,600057,12.823672,80.236025,IIT Madras,1751016928512.0
+196,T. Nagar Colony,North,Kancheepuram,600065,12.827214,80.247745,,1750060515924.0
+197,Anna Nagar Colony,Central,Chennai,600083,13.30125,80.483876,Valluvar Kottam,1750464131439.0
+198,Adyar Colony,West,Tiruvallur,600102,13.226053,79.995314,Guindy National Park,1749857746943.0
+199,Velachery Colony,West,Kancheepuram,600065,12.873217,80.007824,,1752338520326.0
+200,Mylapore Colony,Central,Tiruvallur,600011,13.085429,80.074235,Tidel Park,1750364102225.0
+201,Egmore Colony,West,Tiruvallur,600079,12.877948,80.194411,DLF IT Park,1751803100928.0
+202,Porur Colony,Central,Tiruvallur,600077,12.814119,80.349232,Government Museum,1748882699939.0
+203,Tambaram Colony,West,Tiruvallur,600050,12.953188,80.40494,Express Avenue Mall,1749908579064.0
+204,Sholinganallur Colony,North,Tiruvallur,600085,12.867557,80.180592,Valluvar Kottam,1749030643145.0
+205,Perambur Colony,West,Tiruvallur,600011,12.968449,80.196708,Express Avenue Mall,1751354928023.0
+206,Kodambakkam Colony,West,Chennai,600083,13.184974,80.275793,,1749803369692.0
+207,Chromepet Colony,South,Chennai,600044,13.351301,80.262463,Express Avenue Mall,1749142284476.0
+208,Guindy Colony,North,Kancheepuram,600109,13.255572,80.275314,Kapaleeshwarar Temple,1751319764443.0
+209,Nungambakkam Colony,Central,Tiruvallur,600017,13.141048,80.063252,Phoenix MarketCity,1751574257395.0
+210,Manali Colony,East,Chennai,600053,13.00128,80.402451,Loyola College,1751708295430.0
+211,Ambattur Colony,East,Chennai,600069,12.926201,80.550058,Guindy National Park,1750056664877.0
+212,Avadi Colony,West,Kancheepuram,600060,13.244363,80.437574,DLF IT Park,1749172834559.0
+213,Pallavaram Colony,South,Tiruvallur,600018,13.306501,80.002008,Fort St. George,1750858534362.0
+214,Madhavaram Colony,North,Tiruvallur,600109,13.092246,80.045507,,1749165336251.0
+215,Virugambakkam Colony,Central,Kancheepuram,600116,13.090712,80.469328,,1749430445978.0
+216,Tondiarpet Colony,East,Kancheepuram,600004,13.031638,80.208572,Valluvar Kottam,1748827292684.0
+217,Royapuram Colony,Central,Chennai,600004,12.973911,80.03015,Government Museum,1751875753973.0
+218,Washermanpet Colony,South,Chennai,600005,12.954828,80.468557,Express Avenue Mall,1751735997927.0
+219,Alandur Colony,East,Kancheepuram,600079,12.785851,80.018235,Express Avenue Mall,1750833896258.0
+220,Medavakkam Colony,West,Tiruvallur,600055,12.849412,80.143561,Kapaleeshwarar Temple,1749500889868.0
+221,Thoraipakkam Colony,East,Tiruvallur,600102,13.156386,80.008384,SIPCOT IT Park,1751039774666.0
+222,Palavakkam Colony,West,Chennai,600081,13.091925,80.115863,,1750320367009.0
+223,Injambakkam Colony,North,Tiruvallur,600046,12.927039,80.220641,Central Railway Station,1750725149034.0
+224,Ottiyambakkam Colony,Central,Chennai,600068,13.109149,80.442547,Marina Beach,1750153786013.0
+225,Nanmangalam Colony,East,Chennai,600082,13.014829,80.194681,Fort St. George,1751863467704.0
+226,Poonamallee Colony,North,Kancheepuram,600031,13.222465,80.347654,Government Museum,1749049789855.0
+227,Kundrathur Colony,North,Kancheepuram,600070,12.985828,80.356377,Tidel Park,1751463474107.0
+228,Madipakkam Colony,East,Tiruvallur,600024,13.269599,80.00856,Tidel Park,1748635644179.0
+229,Keelkattalai Colony,Central,Chennai,600006,13.257366,80.502174,Loyola College,1750690355655.0
+230,Chitlapakkam Colony,East,Tiruvallur,600061,12.934688,80.422675,Fort St. George,1752179656787.0
+231,Pammal Colony,North,Tiruvallur,600043,12.94663,80.450305,Valluvar Kottam,1751669282284.0
+232,Anakaputhur Colony,East,Kancheepuram,600044,13.366934,80.268422,IIT Madras,1751917704834.0
+233,Mangadu Colony,North,Tiruvallur,600055,12.830056,80.332172,Loyola College,1749856392595.0
+234,Sriperumbudur Colony,North,Chennai,600042,13.179252,80.154598,DLF IT Park,1749192533827.0
+235,Guduvanchery Colony,East,Kancheepuram,600058,12.808113,80.492722,DLF IT Park,1749656006294.0
+236,Urapakkam Colony,North,Chennai,600086,13.165208,80.188687,Phoenix MarketCity,1748610547952.0
+237,Vandalur Colony,South,Tiruvallur,600087,13.251487,79.991579,,1751820498064.0
+238,Perungalathur Colony,Central,Kancheepuram,600050,13.35238,79.990131,Tidel Park,1750070080440.0
+239,Padappai Colony,Central,Kancheepuram,600098,12.828831,80.053317,Government Museum,1751266642140.0
+240,Nazarethpet Colony,Central,Chennai,600015,12.798248,80.082329,Chennai Airport,1749601122241.0
+241,Kattupakkam Colony,Central,Tiruvallur,600058,12.911442,80.337826,SIPCOT IT Park,1749336559428.0
+242,Valasaravakkam Colony,North,Chennai,600110,12.827131,80.074294,Central Railway Station,1751957927747.0
+243,Ramapuram Colony,Central,Tiruvallur,600045,13.208424,80.300698,Loyola College,1752133372173.0
+244,Alapakkam Colony,South,Tiruvallur,600091,13.339095,80.35332,Anna University,1748998047759.0
+245,Mugalivakkam Colony,South,Chennai,600031,13.256924,79.98647,Fort St. George,1750484292791.0
+246,Saidapet Colony,West,Chennai,600079,13.313248,80.010149,SIPCOT IT Park,1750734645661.0
+247,Kotturpuram Colony,East,Kancheepuram,600106,13.12764,80.045896,Central Railway Station,1750409425737.0
+248,Thiruvanmiyur Colony,East,Tiruvallur,600067,12.989409,80.497476,Phoenix MarketCity,1751774397008.0
+249,Besant Nagar Colony,South,Kancheepuram,600065,13.329127,80.003948,,1749133996424.0
+250,Foreshore Estate Colony,Central,Chennai,600021,12.976296,80.396299,Loyola College,1752110057620.0
+251,Royapettah Colony,North,Kancheepuram,600026,13.163734,80.301205,,1749777421767.0
+252,Triplicane Colony,West,Tiruvallur,600012,13.084244,80.071882,Express Avenue Mall,1749212101069.0
+253,Chepauk Colony,West,Tiruvallur,600116,13.145783,80.476218,Marina Beach,1748825649508.0
+254,Vepery Colony,North,Tiruvallur,600099,13.128763,80.361378,DLF IT Park,1751131555464.0
+255,Purasawalkam Colony,North,Kancheepuram,600114,13.158998,80.144503,SIPCOT IT Park,1749528542593.0
+256,Villivakkam Colony,East,Kancheepuram,600059,12.826484,80.006648,SIPCOT IT Park,1750471563896.0
+257,Thirumullaivoyal Colony,South,Kancheepuram,600078,12.868901,80.487591,Fort St. George,1750189274804.0
+258,Kolathur Colony,South,Kancheepuram,600066,13.119691,80.16217,IIT Madras,1750407800173.0
+259,Thirumangalam Colony,South,Chennai,600013,12.813063,80.537931,DLF IT Park,1749543112714.0
+260,Padi Colony,South,Kancheepuram,600074,13.215377,80.0846,Tidel Park,1750618956616.0
+261,T. Nagar Nagar,Central,Kancheepuram,600003,12.836729,80.206645,Anna University,1749400838246.0
+262,Anna Nagar Nagar,West,Kancheepuram,600007,12.813024,80.267637,SIPCOT IT Park,1749704079967.0
+263,Adyar Nagar,West,Chennai,600109,12.847198,80.051061,Fort St. George,1751757539820.0
+264,Velachery Nagar,East,Kancheepuram,600006,13.023049,80.312869,Loyola College,1748792616454.0
+265,Mylapore Nagar,East,Tiruvallur,600058,13.241342,80.138532,Chennai Airport,1749029405034.0
+266,Egmore Nagar,North,Kancheepuram,600048,13.259638,80.174151,Express Avenue Mall,1749331747088.0
+267,Porur Nagar,West,Tiruvallur,600052,13.082747,79.997882,,1749907198942.0
+268,Tambaram Nagar,East,Tiruvallur,600059,12.872064,80.506579,,1751109907545.0
+269,Sholinganallur Nagar,Central,Chennai,600051,13.377069,80.414292,Government Museum,1750655701271.0
+270,Perambur Nagar,West,Tiruvallur,600063,13.207944,80.150574,Fort St. George,1749899463210.0
+271,Kodambakkam Nagar,North,Kancheepuram,600075,12.967307,80.50996,Marina Beach,1751040507272.0
+272,Chromepet Nagar,East,Kancheepuram,600084,13.252442,80.436397,Kapaleeshwarar Temple,1750983013395.0
+273,Guindy Nagar,East,Chennai,600068,13.160115,80.342541,Express Avenue Mall,1752005808370.0
+274,Nungambakkam Nagar,South,Chennai,600074,13.351623,80.036637,,1749824098951.0
+275,Manali Nagar,East,Chennai,600053,13.197,80.216926,SIPCOT IT Park,1752225523498.0
+276,Ambattur Nagar,North,Tiruvallur,600018,13.09391,80.307232,SIPCOT IT Park,1750733707178.0
+277,Avadi Nagar,East,Kancheepuram,600023,13.058498,80.290576,IIT Madras,1751097058967.0
+278,Pallavaram Nagar,East,Chennai,600032,12.950104,80.149799,Loyola College,1751788968268.0
+279,Madhavaram Nagar,Central,Tiruvallur,600027,13.196844,80.264102,IIT Madras,1749712845959.0
+280,Virugambakkam Nagar,North,Tiruvallur,600087,13.108615,80.508156,Fort St. George,1751797085987.0
+281,Tondiarpet Nagar,South,Kancheepuram,600006,12.955278,80.399185,Tidel Park,1751294178520.0
+282,Royapuram Nagar,Central,Tiruvallur,600062,12.911092,80.467471,IIT Madras,1749066382865.0
+283,Washermanpet Nagar,North,Tiruvallur,600095,13.134798,80.116175,Anna University,1751216751076.0
+284,Alandur Nagar,South,Chennai,600013,13.030681,80.401115,,1751787215016.0
+285,Medavakkam Nagar,South,Chennai,600071,13.369446,80.065465,SIPCOT IT Park,1750527425761.0
+286,Thoraipakkam Nagar,South,Kancheepuram,600042,12.953949,80.006198,Anna University,1750775261504.0
+287,Palavakkam Nagar,North,Chennai,600054,13.312047,80.076173,Valluvar Kottam,1751861065148.0
+288,Injambakkam Nagar,East,Chennai,600096,13.359979,80.526324,Marina Beach,1749758384789.0
+289,Ottiyambakkam Nagar,West,Tiruvallur,600014,13.339773,80.171725,SIPCOT IT Park,1752296142448.0
+290,Nanmangalam Nagar,South,Tiruvallur,600060,12.946402,80.455988,Tidel Park,1751261164341.0
+291,Poonamallee Nagar,Central,Tiruvallur,600024,12.791151,80.172967,Guindy National Park,1749230544909.0
+292,Kundrathur Nagar,West,Tiruvallur,600115,13.025994,80.227322,Valluvar Kottam,1751351232021.0
+293,Madipakkam Nagar,North,Chennai,600018,13.069172,80.532195,,1750124239475.0
+294,Keelkattalai Nagar,South,Kancheepuram,600097,12.942897,80.168475,Marina Beach,1749600162233.0
+295,Chitlapakkam Nagar,Central,Tiruvallur,600031,12.819975,80.041635,Valluvar Kottam,1751423463769.0
+296,Pammal Nagar,West,Tiruvallur,600099,12.969287,80.041149,Loyola College,1750055389030.0
+297,Anakaputhur Nagar,West,Chennai,600029,13.357116,80.257609,Fort St. George,1750262843319.0
+298,Mangadu Nagar,West,Kancheepuram,600097,13.105211,80.369157,Anna University,1751398846273.0
+299,Sriperumbudur Nagar,West,Chennai,600068,13.050749,80.39296,,1750899886220.0
+300,Guduvanchery Nagar,North,Chennai,600107,13.11129,80.273992,Express Avenue Mall,1749183481697.0
+301,Urapakkam Nagar,Central,Tiruvallur,600057,12.852444,80.093941,Central Railway Station,1752337500382.0
+302,Vandalur Nagar,West,Kancheepuram,600104,12.816081,80.049867,Kapaleeshwarar Temple,1750876815680.0
+303,Perungalathur Nagar,East,Tiruvallur,600104,12.967602,79.983762,Marina Beach,1751680005881.0
+304,Padappai Nagar,South,Tiruvallur,600010,12.809874,80.177417,,1748735595967.0
+305,Nazarethpet Nagar,North,Kancheepuram,600005,12.954954,80.078689,,1751232128890.0
+306,Kattupakkam Nagar,East,Kancheepuram,600115,13.012188,80.492472,Valluvar Kottam,1748821471094.0
+307,Valasaravakkam Nagar,West,Chennai,600084,13.298872,80.04188,Valluvar Kottam,1750748161431.0
+308,Ramapuram Nagar,South,Tiruvallur,600029,13.283593,80.424408,Tidel Park,1751369459845.0
+309,Alapakkam Nagar,West,Kancheepuram,600069,13.010266,80.108498,Express Avenue Mall,1749660706581.0
+310,Mugalivakkam Nagar,South,Tiruvallur,600098,12.850407,80.456387,Marina Beach,1749510453860.0
+311,Saidapet Nagar,South,Chennai,600013,13.139066,80.238565,Kapaleeshwarar Temple,1749527925170.0
+312,Kotturpuram Nagar,North,Kancheepuram,600057,12.923304,80.101062,Kapaleeshwarar Temple,1749078677719.0
+313,Thiruvanmiyur Nagar,West,Kancheepuram,600030,13.272172,80.40961,Government Museum,1749494295081.0
+314,Besant Nagar Nagar,Central,Chennai,600085,13.095451,80.218836,Phoenix MarketCity,1751165420050.0
+315,Foreshore Estate Nagar,East,Tiruvallur,600064,12.81083,80.177349,Valluvar Kottam,1751851805052.0
+316,Royapettah Nagar,West,Kancheepuram,600090,13.032495,80.060231,SIPCOT IT Park,1749511750478.0
+317,Triplicane Nagar,South,Kancheepuram,600110,13.207246,80.454166,DLF IT Park,1750265687661.0
+318,Chepauk Nagar,West,Tiruvallur,600018,13.015751,80.123697,Central Railway Station,1750408619683.0
+319,Vepery Nagar,Central,Chennai,600069,13.217451,80.084989,Kapaleeshwarar Temple,1752228971298.0
+320,Purasawalkam Nagar,North,Chennai,600103,13.239718,80.405283,SIPCOT IT Park,1749373971779.0
+321,Villivakkam Nagar,Central,Kancheepuram,600117,12.7919,80.532996,Chennai Airport,1751684621845.0
+322,Thirumullaivoyal Nagar,East,Chennai,600090,13.145341,80.093408,Government Museum,1751807606782.0
+323,Kolathur Nagar,Central,Kancheepuram,600060,13.10289,80.186256,SIPCOT IT Park,1750478272250.0
+324,Thirumangalam Nagar,North,Tiruvallur,600061,13.239677,80.16284,Government Museum,1750254616561.0
+325,Padi Nagar,North,Tiruvallur,600111,12.915464,80.058254,DLF IT Park,1749744641227.0
+326,T. Nagar Road Area,South,Chennai,600043,12.920711,80.312574,Government Museum,1749582009993.0
+327,Anna Nagar Road Area,East,Tiruvallur,600083,13.226456,80.247197,Fort St. George,1749203790714.0
+328,Adyar Road Area,South,Tiruvallur,600070,13.07569,80.52084,Kapaleeshwarar Temple,1750727124141.0
+329,Velachery Road Area,North,Chennai,600105,13.183629,80.429303,Anna University,1748768720078.0
+330,Mylapore Road Area,South,Chennai,600028,13.08614,80.19462,SIPCOT IT Park,1751308404672.0
+331,Egmore Road Area,East,Chennai,600001,13.102027,80.217503,,1751578594134.0
+332,Porur Road Area,Central,Tiruvallur,600037,12.792986,80.458594,Phoenix MarketCity,1748936432043.0
+333,Tambaram Road Area,North,Tiruvallur,600020,12.927281,80.342569,Fort St. George,1749624951005.0
+334,Model Town,East,Ludhiana,146113,31.380379,75.429899,Fatehgarh Sahib,1749765181269.0
+335,Civil Lines,North,Sangrur,150648,31.260552,75.2106,Muktsar Memorial,1748717811818.0
+336,Ranjit Avenue,North,Kapurthala,142808,30.854412,75.661698,Tarn Taran Sahib,1750907135702.0
+337,Guru Nanak Pura,North,Fazilka,148654,31.356291,75.29236,Muktsar Memorial,1749641144392.0
+338,Sultanwind,North,Fazilka,141219,31.215457,75.322724,Jallianwala Bagh,1749247121709.0
+339,Majitha Road,Central,Amritsar,143395,31.157022,75.605853,Jagatjit Palace,1748807244012.0
+340,Lawrence Road,Central,Jalandhar,149240,30.949083,75.65529,Tarn Taran Sahib,1750125406935.0
+341,GT Road Area,South,Gurdaspur,151294,31.239298,75.454976,Jallianwala Bagh,1748896357255.0
+342,Sarabha Nagar,East,Patiala,141246,31.009156,75.615903,Jagatjit Palace,1751799193065.0
+343,Dugri,Central,Amritsar,150390,30.968796,75.750052,Hussainiwala Memorial,1750852078922.0
+344,Rajguru Nagar,East,Pathankot,143044,31.212617,75.550903,,1751133735034.0
+345,BRS Nagar,Central,Gurdaspur,144038,31.232665,75.203723,Sukhna Lake,1751653595294.0
+346,Gurdev Nagar,East,Mohali,145910,30.868731,75.157617,Hussainiwala Memorial,1751746758296.0
+347,Shastri Nagar,Central,Ludhiana,142171,30.857178,75.413088,Faridkot Fort,1750229336389.0
+348,Haibowal,North,Amritsar,141469,31.017149,75.210339,Tarn Taran Sahib,1752186441319.0
+349,Focal Point,East,Amritsar,144782,31.053086,75.622001,Fatehgarh Sahib,1750933351333.0
+350,Sherpur,West,Jalandhar,151229,31.033239,75.237804,Muktsar Memorial,1749103585308.0
+351,Jawahar Nagar,North,Jalandhar,147122,30.970377,75.334351,Hussainiwala Memorial,1749557842134.0
+352,Basti Sheikh,South,Kapurthala,150241,31.102281,75.524501,Sukhna Lake,1749785296151.0
+353,Basti Danishmanda,North,Pathankot,145444,31.309768,75.382434,Ranjit Sagar Dam,1749914481124.0
+354,Adarsh Nagar,East,Rupnagar,150667,31.389335,75.236175,Anandpur Sahib Gurudwara,1750534131177.0
+355,Lajpat Nagar,Central,Jalandhar,146525,31.386035,75.329369,Muktsar Memorial,1750950182684.0
+356,Preet Nagar,South,Mohali,146162,30.97298,75.62602,Anandpur Sahib Gurudwara,1751020395727.0
+357,New Quarters,West,Jalandhar,151170,31.265371,75.17065,Anandpur Sahib Gurudwara,1750359949695.0
+358,Prem Nagar,Central,Rupnagar,151352,30.846295,75.663173,Muktsar Memorial,1749074569760.0
+359,Urban Estate,Central,Patiala,144140,31.199998,75.583642,Wagah Border,1750405526872.0
+360,Tripuri,West,Hoshiarpur,149540,31.045283,75.458468,Patiala Heritage Walk,1750811738378.0
+361,Kaka Pind,North,Gurdaspur,145891,31.225781,75.641878,Wagah Border,1748946538105.0
+362,Phagwara Road Area,South,Sangrur,150891,31.017805,75.5427,,1751247187920.0
+363,Nakodar Road Area,East,Gurdaspur,145433,31.38423,75.412773,,1749588072861.0
+364,New Leela Bhawan,South,Firozpur,148500,31.139596,75.567099,Hussainiwala Memorial,1750156708454.0
+365,Sham Nagar,East,Gurdaspur,151134,31.157954,75.454779,Golden Temple,1750550286033.0
+366,Kartarpur,North,Bathinda,146816,31.357129,75.206013,Sukhna Lake,1749972860167.0
+367,Goraya,Central,Mohali,147461,31.275362,75.467169,Rock Garden,1750358708383.0
+368,Phillaur,East,Mohali,141101,30.984958,75.640612,,1752124000370.0
+369,Samrala,Central,Sangrur,141792,31.211084,75.253112,Fatehgarh Sahib,1750692976949.0
+370,Khanna,South,Firozpur,142624,31.003394,75.410322,Jagatjit Palace,1751181599972.0
+371,Morinda,South,Jalandhar,150494,31.199185,75.391849,Anandpur Sahib Gurudwara,1750407709978.0
+372,Fatehgarh Sahib,West,Pathankot,146371,30.80747,75.283378,Wagah Border,1750956490385.0
+373,Sirhind,North,Gurdaspur,148797,30.916976,75.350091,Durgiana Temple,1751357440679.0
+374,Bassi Pathana,East,Firozpur,150472,30.992842,75.387684,Rock Garden,1749971124956.0
+375,Mandi Gobindgarh,Central,Rupnagar,147502,31.175218,75.642743,Ram Tirath,1751115990897.0
+376,Rajpura,West,Ludhiana,151012,30.885169,75.225217,Qila Mubarak,1750080137351.0
+377,Dera Bassi,South,Firozpur,146365,31.055743,75.23722,Qila Mubarak,1750567032661.0
+378,Zirakpur,West,Kapurthala,150572,31.363217,75.258441,Ram Tirath,1749079369046.0
+379,Kharar,South,Mohali,147390,31.176446,75.673813,Muktsar Memorial,1749063212136.0
+380,Kurali,South,Rupnagar,146291,31.383097,75.457763,Muktsar Memorial,1750261919108.0
+381,Anandpur Sahib,East,Hoshiarpur,142741,30.854402,75.173016,Ram Tirath,1748617224329.0
+382,Ropar,Central,Patiala,148809,30.978002,75.622944,Muktsar Memorial,1750837855973.0
+383,Nabha,West,Ludhiana,149384,30.873324,75.619568,Hussainiwala Memorial,1750804858564.0
+384,Sanour,North,Gurdaspur,151780,31.06962,75.285625,Fatehgarh Sahib,1749755450124.0
+385,Ghanaur,North,Hoshiarpur,144306,31.013946,75.644537,Rock Garden,1751808112549.0
+386,Samana,South,Patiala,149633,31.21828,75.671129,Patiala Heritage Walk,1749189685628.0
+387,Patran,West,Jalandhar,143386,31.292918,75.637764,Durgiana Temple,1751040284242.0
+388,Rampura Phul,West,Jalandhar,145303,31.3922,75.330081,Faridkot Fort,1752342937504.0
+389,Malout,North,Jalandhar,146744,31.356061,75.749992,Sukhna Lake,1751489403993.0
+390,Abohar,South,Patiala,142397,31.231637,75.651589,Jagatjit Palace,1750579009245.0
+391,Jalalabad,South,Moga,150362,30.96603,75.403035,Wagah Border,1750207030896.0
+392,Zira,West,Kapurthala,144559,31.221622,75.68089,Muktsar Memorial,1749882496743.0
+393,Dharamkot,West,Amritsar,141527,31.243359,75.42957,Hussainiwala Memorial,1752127978503.0
+394,Nihal Singh Wala,North,Gurdaspur,148757,31.04343,75.735377,Muktsar Memorial,1749630156934.0
+395,Baghapurana,Central,Rupnagar,144647,31.007453,75.50126,Muktsar Memorial,1751862538429.0
+396,Faridkot,Central,Fazilka,151183,31.262152,75.182066,Ranjit Sagar Dam,1748546727882.0
+397,Kotkapura,North,Fazilka,142589,31.069572,75.154906,Anandpur Sahib Gurudwara,1751434279588.0
+398,Muktsar,South,Fazilka,150650,30.985919,75.679154,Wagah Border,1751288233912.0
+399,Giddarbaha,Central,Bathinda,141351,31.027906,75.69678,Jagatjit Palace,1751163749912.0
+400,Barnala,Central,Kapurthala,151460,31.257939,75.412039,,1748885610792.0
+401,Dhuri,North,Patiala,147813,30.851563,75.510708,Ranjit Sagar Dam,1748516687139.0
+402,Lehragaga,North,Kapurthala,145630,31.295065,75.747393,Sukhna Lake,1750528506927.0
+403,Sunam,North,Patiala,146277,30.858399,75.638074,,1750055465411.0
+404,Model Town Extension,Central,Jalandhar,146271,31.268876,75.606395,,1751385081627.0
+405,Civil Lines Extension,South,Ludhiana,148692,31.142775,75.520692,Hussainiwala Memorial,1751579621948.0
+406,Ranjit Avenue Extension,South,Sangrur,142481,31.356736,75.524146,Anandpur Sahib Gurudwara,1748849122246.0
+407,Guru Nanak Pura Extension,North,Jalandhar,142018,31.158544,75.384919,Tarn Taran Sahib,1751874448387.0
+408,Sultanwind Extension,South,Patiala,144538,31.191572,75.3034,Ram Tirath,1751822449167.0
+409,Majitha Road Extension,North,Rupnagar,150788,31.330296,75.277767,Anandpur Sahib Gurudwara,1751688763986.0
+410,Lawrence Road Extension,East,Bathinda,150587,30.837541,75.693248,Muktsar Memorial,1750134165938.0
+411,GT Road Area Extension,North,Patiala,148186,31.187649,75.197107,Golden Temple,1750027704983.0
+412,Sarabha Nagar Extension,Central,Jalandhar,146338,31.321288,75.495528,Qila Mubarak,1751752682971.0
+413,Dugri Extension,East,Gurdaspur,141196,30.814814,75.19502,Jallianwala Bagh,1748736511746.0
+414,Rajguru Nagar Extension,East,Firozpur,144694,31.181942,75.455129,Jagatjit Palace,1748830824760.0
+415,BRS Nagar Extension,West,Firozpur,150094,30.896408,75.204658,,1749349526570.0
+416,Gurdev Nagar Extension,South,Firozpur,145354,31.039239,75.535077,Wagah Border,1749808967822.0
+417,Shastri Nagar Extension,East,Kapurthala,143910,30.839544,75.206228,Ranjit Sagar Dam,1751106594700.0
+418,Haibowal Extension,West,Amritsar,145068,31.204448,75.549331,Golden Temple,1751517209964.0
+419,Focal Point Extension,South,Kapurthala,140186,30.9031,75.72631,Durgiana Temple,1749193900421.0
+420,Sherpur Extension,Central,Jalandhar,144404,31.244562,75.225334,Tarn Taran Sahib,1751943301821.0
+421,Jawahar Nagar Extension,East,Bathinda,148583,30.843123,75.581894,Wagah Border,1750607737594.0
+422,Basti Sheikh Extension,East,Firozpur,145901,30.838063,75.670116,Qila Mubarak,1749572515220.0
+423,Basti Danishmanda Extension,North,Fazilka,149403,31.209272,75.2237,Golden Temple,1748665941363.0
+424,Adarsh Nagar Extension,North,Patiala,140754,31.087859,75.384288,Jallianwala Bagh,1750851336171.0
+425,Lajpat Nagar Extension,East,Patiala,145273,30.953758,75.704013,Wagah Border,1750931528281.0
+426,Preet Nagar Extension,Central,Ludhiana,148226,31.208795,75.186103,Faridkot Fort,1748674061797.0
+427,New Quarters Extension,East,Ludhiana,147621,31.324419,75.618616,Wagah Border,1750852309447.0
+428,Prem Nagar Extension,East,Amritsar,146045,30.925203,75.492784,Fatehgarh Sahib,1750469349954.0
+429,Urban Estate Extension,Central,Moga,148084,31.403472,75.620032,Fatehgarh Sahib,1749123477686.0
+430,Tripuri Extension,North,Fazilka,146719,30.819146,75.479427,Golden Temple,1749915688667.0
+431,Kaka Pind Extension,North,Gurdaspur,150770,31.030565,75.59735,Anandpur Sahib Gurudwara,1750752335874.0
+432,Phagwara Road Area Extension,South,Pathankot,148062,31.381511,75.738036,,1749678640395.0
+433,Nakodar Road Area Extension,North,Amritsar,143793,31.343172,75.466356,Hussainiwala Memorial,1750445862219.0
+434,New Leela Bhawan Extension,North,Moga,141566,31.108057,75.536829,Jallianwala Bagh,1750345037222.0
+435,Sham Nagar Extension,South,Patiala,144779,30.961395,75.343505,Tarn Taran Sahib,1749842847498.0
+436,Kartarpur Extension,East,Bathinda,143828,30.849612,75.276128,Rock Garden,1749144283244.0
+437,Goraya Extension,North,Jalandhar,147366,31.084433,75.398408,Anandpur Sahib Gurudwara,1750417769078.0
+438,Phillaur Extension,Central,Hoshiarpur,144342,31.316289,75.208753,Ram Tirath,1752026103780.0
+439,Samrala Extension,West,Amritsar,143523,31.306355,75.351176,,1749542891571.0
+440,Khanna Extension,Central,Pathankot,148413,30.83417,75.333804,Qila Mubarak,1748610296549.0
+441,Morinda Extension,East,Rupnagar,147409,31.138372,75.484573,,1748914488716.0
+442,Fatehgarh Sahib Extension,South,Ludhiana,140196,30.841802,75.623076,Anandpur Sahib Gurudwara,1752014450376.0
+443,Sirhind Extension,East,Mohali,151245,31.182979,75.541311,Durgiana Temple,1751967522186.0
+444,Bassi Pathana Extension,North,Amritsar,141057,30.92345,75.542092,Wagah Border,1752364080261.0
+445,Mandi Gobindgarh Extension,Central,Ludhiana,140700,31.370168,75.184883,Patiala Heritage Walk,1752005911904.0
+446,Rajpura Extension,East,Hoshiarpur,140484,31.034438,75.410498,Qila Mubarak,1749657837719.0
+447,Dera Bassi Extension,Central,Hoshiarpur,142436,30.82559,75.526006,Ram Tirath,1750619523159.0
+448,Zirakpur Extension,East,Fazilka,149023,31.092219,75.207133,Patiala Heritage Walk,1749333464739.0
+449,Kharar Extension,West,Patiala,150335,31.401252,75.480694,,1750119616742.0
+450,Kurali Extension,Central,Hoshiarpur,148922,31.273661,75.36092,Tarn Taran Sahib,1750144884889.0
+451,Anandpur Sahib Extension,Central,Jalandhar,140428,30.996127,75.285912,Durgiana Temple,1748728447421.0
+452,Ropar Extension,East,Firozpur,145857,31.264905,75.754263,Rock Garden,1749541337936.0
+453,Nabha Extension,South,Bathinda,148744,31.294571,75.704856,,1749419165574.0
+454,Sanour Extension,West,Rupnagar,146364,31.017683,75.658033,Qila Mubarak,1749492779384.0
+455,Ghanaur Extension,West,Mohali,151430,31.02007,75.509437,Hussainiwala Memorial,1750914844056.0
+456,Samana Extension,West,Jalandhar,149226,31.373821,75.656518,Muktsar Memorial,1750805207443.0
+457,Patran Extension,Central,Jalandhar,148036,30.827578,75.188201,Golden Temple,1750737879164.0
+458,Rampura Phul Extension,East,Amritsar,145436,31.355538,75.275379,,1751556023686.0
+459,Malout Extension,South,Fazilka,145302,30.840534,75.243127,Sukhna Lake,1751802678813.0
+460,Abohar Extension,North,Rupnagar,148623,31.321202,75.730835,Jagatjit Palace,1750993722421.0
+461,Jalalabad Extension,North,Mohali,144945,30.998362,75.740016,Patiala Heritage Walk,1751877737735.0
+462,Zira Extension,East,Sangrur,145199,30.909322,75.735746,Hussainiwala Memorial,1749435596521.0
+463,Dharamkot Extension,West,Rupnagar,142873,31.03183,75.594897,Qila Mubarak,1751607105126.0
+464,Nihal Singh Wala Extension,North,Kapurthala,149386,31.039761,75.75107,Jallianwala Bagh,1749258835199.0
+465,Baghapurana Extension,West,Mohali,150017,30.937337,75.49383,Sukhna Lake,1749899157563.0
+466,Faridkot Extension,North,Patiala,145683,31.394228,75.255232,Wagah Border,1752005810576.0
+467,Kotkapura Extension,Central,Hoshiarpur,140187,30.963927,75.304225,,1749579137464.0
+468,Muktsar Extension,North,Kapurthala,140021,30.833688,75.417432,Qila Mubarak,1752275921913.0
+469,Giddarbaha Extension,East,Hoshiarpur,146205,31.015539,75.379709,Fatehgarh Sahib,1749175404397.0
+470,Barnala Extension,East,Ludhiana,140548,30.981745,75.34573,Wagah Border,1749944855063.0
+471,Dhuri Extension,South,Fazilka,146152,30.901343,75.199501,Wagah Border,1749928286688.0
+472,Lehragaga Extension,West,Moga,147910,31.227503,75.413294,Patiala Heritage Walk,1749151555608.0
+473,Sunam Extension,North,Ludhiana,145425,30.92813,75.268491,Durgiana Temple,1751314046354.0
+474,Model Town Layout,Central,Bathinda,143892,30.86235,75.390241,Muktsar Memorial,1749136463750.0
+475,Civil Lines Layout,North,Mohali,140063,31.061364,75.33123,Muktsar Memorial,1749334396764.0
+476,Ranjit Avenue Layout,North,Amritsar,143391,30.907299,75.329587,,1752100760580.0
+477,Guru Nanak Pura Layout,North,Bathinda,146513,31.087367,75.691426,Jagatjit Palace,1749270858803.0
+478,Sultanwind Layout,Central,Fazilka,146250,31.026441,75.421965,Ranjit Sagar Dam,1749608097865.0
+479,Majitha Road Layout,South,Rupnagar,144401,31.143348,75.245178,Rock Garden,1748844910105.0
+480,Lawrence Road Layout,Central,Gurdaspur,148872,31.053192,75.608374,Jallianwala Bagh,1752087996345.0
+481,GT Road Area Layout,East,Rupnagar,148562,31.055979,75.475809,Muktsar Memorial,1750936589133.0
+482,Sarabha Nagar Layout,South,Hoshiarpur,144897,30.852173,75.696166,Faridkot Fort,1750930170912.0
+483,Dugri Layout,West,Gurdaspur,149364,31.211321,75.526664,,1751728900938.0
+484,Rajguru Nagar Layout,East,Jalandhar,142739,31.388099,75.639576,,1750295181356.0
+485,BRS Nagar Layout,North,Sangrur,147134,30.925952,75.648038,,1751032510238.0
+486,Gurdev Nagar Layout,Central,Mohali,151913,31.353304,75.194707,Jagatjit Palace,1750847854709.0
+487,Shastri Nagar Layout,Central,Rupnagar,144526,31.116613,75.704797,,1751485047146.0
+488,Haibowal Layout,West,Moga,148562,31.273811,75.222011,,1750910302391.0
+489,Focal Point Layout,West,Moga,141642,31.359757,75.49211,,1749705559446.0
+490,Sherpur Layout,West,Fazilka,145634,31.331536,75.312982,Muktsar Memorial,1748637713827.0
+491,Jawahar Nagar Layout,South,Bathinda,146603,30.891112,75.519693,Jallianwala Bagh,1750176716883.0
+492,Basti Sheikh Layout,Central,Kapurthala,143893,30.834375,75.439631,Hussainiwala Memorial,1748563699610.0
+493,Basti Danishmanda Layout,Central,Rupnagar,144966,30.99137,75.660208,Rock Garden,1752208697202.0
+494,Adarsh Nagar Layout,South,Jalandhar,144924,31.389332,75.420366,Durgiana Temple,1751606969646.0
+495,Lajpat Nagar Layout,East,Moga,150577,30.858372,75.41953,Patiala Heritage Walk,1751659133695.0
+496,Preet Nagar Layout,East,Gurdaspur,148463,31.325113,75.64711,Qila Mubarak,1748758622724.0
+497,New Quarters Layout,Central,Kapurthala,148304,31.046831,75.62281,Golden Temple,1749222996273.0
+498,Prem Nagar Layout,South,Fazilka,143289,31.306986,75.304194,Hussainiwala Memorial,1751503179752.0
+499,Urban Estate Layout,South,Bathinda,146036,31.298904,75.457576,Rock Garden,1751402421610.0
+500,Tripuri Layout,North,Patiala,146103,31.098072,75.422162,Muktsar Memorial,1750997431487.0
+501,Kaka Pind Layout,West,Mohali,145641,30.902908,75.691195,Wagah Border,1749701163672.0
+502,Phagwara Road Area Layout,North,Pathankot,140814,30.902544,75.497855,Fatehgarh Sahib,1751257275472.0
+503,Nakodar Road Area Layout,South,Sangrur,143388,30.96625,75.400204,,1751828178715.0
+504,New Leela Bhawan Layout,North,Hoshiarpur,142168,31.193223,75.515185,,1749560808690.0
+505,Sham Nagar Layout,West,Gurdaspur,145005,31.232444,75.580121,Jagatjit Palace,1752134334761.0
+506,Kartarpur Layout,Central,Hoshiarpur,144129,30.935725,75.335787,Jagatjit Palace,1750987153238.0
+507,Goraya Layout,North,Amritsar,148381,31.404458,75.734391,Ram Tirath,1749758744343.0
+508,Phillaur Layout,North,Hoshiarpur,141046,31.00657,75.32039,Durgiana Temple,1749598417417.0
+509,Samrala Layout,Central,Patiala,142457,31.115176,75.298681,,1752158941408.0
+510,Khanna Layout,West,Pathankot,150823,30.996551,75.238458,,1750613000004.0
+511,Morinda Layout,Central,Bathinda,146858,31.047559,75.596539,Anandpur Sahib Gurudwara,1749950691248.0
+512,Fatehgarh Sahib Layout,South,Sangrur,148760,31.187788,75.439941,Hussainiwala Memorial,1750655700724.0
+513,Sirhind Layout,Central,Rupnagar,142786,31.309183,75.680397,Rock Garden,1750498788477.0
+514,Bassi Pathana Layout,South,Kapurthala,144238,31.239912,75.489919,Tarn Taran Sahib,1751287575408.0
+515,Mandi Gobindgarh Layout,North,Patiala,145821,30.938797,75.677359,Tarn Taran Sahib,1750073163878.0
+516,Rajpura Layout,Central,Moga,144818,31.083056,75.225169,,1751201513263.0
+517,Dera Bassi Layout,West,Moga,150169,30.847529,75.688156,Jagatjit Palace,1750752439056.0
+518,Zirakpur Layout,Central,Pathankot,140886,31.327309,75.244967,Tarn Taran Sahib,1750234265583.0
+519,Kharar Layout,West,Fazilka,147497,30.890734,75.671936,Wagah Border,1750570943791.0
+520,Kurali Layout,Central,Sangrur,142898,30.992848,75.189308,Anandpur Sahib Gurudwara,1751746100253.0
+521,Anandpur Sahib Layout,South,Moga,142596,31.098546,75.612642,,1751115970397.0
+522,Ropar Layout,East,Sangrur,147036,31.046836,75.733697,Jallianwala Bagh,1750769378829.0
+523,Nabha Layout,South,Kapurthala,146113,31.374841,75.689704,Faridkot Fort,1749295320766.0
+524,Sanour Layout,North,Sangrur,140068,31.180812,75.303794,Hussainiwala Memorial,1749817226053.0
+525,Ghanaur Layout,South,Ludhiana,146285,31.106802,75.338169,,1748673158835.0
+526,Samana Layout,Central,Bathinda,147470,31.241499,75.512322,Sukhna Lake,1749948826313.0
+527,Patran Layout,East,Mohali,143088,30.90373,75.698637,Golden Temple,1749457849082.0
+528,Rampura Phul Layout,South,Kapurthala,142150,30.931514,75.167648,Rock Garden,1750051298300.0
+529,Malout Layout,North,Pathankot,150492,30.958274,75.47534,,1748682788231.0
+530,Abohar Layout,North,Sangrur,140324,30.833741,75.223974,Rock Garden,1750827359943.0
+531,Jalalabad Layout,Central,Hoshiarpur,151500,30.896676,75.571615,Ram Tirath,1750284429146.0
+532,Zira Layout,North,Sangrur,148525,30.966786,75.517881,,1752044426270.0
+533,Dharamkot Layout,North,Firozpur,151777,31.175419,75.324124,Muktsar Memorial,1749329980912.0
+534,Nihal Singh Wala Layout,West,Patiala,144309,31.303699,75.738372,Patiala Heritage Walk,1749745323764.0
+535,Baghapurana Layout,South,Amritsar,148981,31.102613,75.279116,Tarn Taran Sahib,1749483992464.0
+536,Faridkot Layout,North,Amritsar,151005,30.858202,75.220759,Muktsar Memorial,1749117370713.0
+537,Kotkapura Layout,North,Gurdaspur,148384,30.849829,75.588646,Fatehgarh Sahib,1750438531598.0
+538,Muktsar Layout,Central,Bathinda,147607,30.834848,75.642407,Ram Tirath,1750023910201.0
+539,Giddarbaha Layout,Central,Pathankot,141899,30.861799,75.609422,,1752136106670.0
+540,Barnala Layout,South,Sangrur,150604,30.907107,75.369016,Durgiana Temple,1752249823694.0
+541,Dhuri Layout,North,Mohali,145616,30.914522,75.394967,Durgiana Temple,1752066140010.0
+542,Lehragaga Layout,East,Kapurthala,147836,31.284739,75.543808,Rock Garden,1749045932884.0
+543,Sunam Layout,North,Rupnagar,142612,30.867028,75.701236,Ranjit Sagar Dam,1749255308164.0
+544,Model Town Colony,West,Pathankot,145876,31.171615,75.672045,Sukhna Lake,1750551611306.0
+545,Civil Lines Colony,East,Ludhiana,146739,31.069213,75.192502,Golden Temple,1751502897251.0
+546,Ranjit Avenue Colony,West,Gurdaspur,149448,31.239064,75.288891,Tarn Taran Sahib,1750706316148.0
+547,Guru Nanak Pura Colony,West,Kapurthala,151479,31.175743,75.414209,Muktsar Memorial,1749961782750.0
+548,Sultanwind Colony,East,Jalandhar,149148,31.340037,75.522248,,1749150797936.0
+549,Majitha Road Colony,West,Rupnagar,147689,31.315923,75.676149,,1750588411923.0
+550,Lawrence Road Colony,Central,Patiala,145422,31.386887,75.18471,Jagatjit Palace,1750208861472.0
+551,GT Road Area Colony,South,Ludhiana,147522,31.071313,75.498321,,1750617652855.0
+552,Sarabha Nagar Colony,East,Mohali,141945,31.393202,75.601643,,1750209560138.0
+553,Dugri Colony,East,Amritsar,149129,31.134259,75.650045,Ram Tirath,1752299797184.0
+554,Rajguru Nagar Colony,West,Firozpur,143390,31.197558,75.428225,Jallianwala Bagh,1751984021724.0
+555,BRS Nagar Colony,South,Rupnagar,147446,31.003984,75.61495,Hussainiwala Memorial,1751551625074.0
+556,Gurdev Nagar Colony,East,Ludhiana,141597,31.260392,75.287548,Ram Tirath,1750829113121.0
+557,Shastri Nagar Colony,West,Mohali,151504,30.868593,75.692626,Patiala Heritage Walk,1748936196179.0
+558,Haibowal Colony,Central,Moga,143210,30.917326,75.71263,Ranjit Sagar Dam,1752018233082.0
+559,Focal Point Colony,South,Kapurthala,145537,30.869459,75.403182,Rock Garden,1751793138263.0
+560,Sherpur Colony,East,Hoshiarpur,150789,31.15839,75.457019,Golden Temple,1750754697510.0
+561,Jawahar Nagar Colony,North,Firozpur,147092,31.30809,75.444259,Qila Mubarak,1751448134438.0
+562,Basti Sheikh Colony,West,Jalandhar,151969,31.293946,75.216632,Tarn Taran Sahib,1750641936471.0
+563,Basti Danishmanda Colony,East,Pathankot,149978,31.354346,75.611925,Tarn Taran Sahib,1749740265731.0
+564,Adarsh Nagar Colony,East,Gurdaspur,142186,30.887708,75.516015,Faridkot Fort,1749760622131.0
+565,Lajpat Nagar Colony,West,Rupnagar,145144,31.231925,75.715807,Anandpur Sahib Gurudwara,1749377509165.0
+566,Preet Nagar Colony,West,Kapurthala,144761,31.216767,75.707215,,1751527929498.0
+567,New Quarters Colony,South,Firozpur,148889,31.221387,75.347929,,1749989649852.0
+568,Prem Nagar Colony,West,Hoshiarpur,149549,31.147183,75.554794,Ram Tirath,1752245536001.0
+569,Urban Estate Colony,East,Gurdaspur,140210,31.118438,75.169663,,1751355519791.0
+570,Tripuri Colony,North,Patiala,144375,31.254911,75.251061,Durgiana Temple,1749105705148.0
+571,Kaka Pind Colony,North,Kapurthala,144836,30.927201,75.479203,Ranjit Sagar Dam,1748916948273.0
+572,Phagwara Road Area Colony,West,Rupnagar,151068,31.248495,75.673405,Jagatjit Palace,1749497264793.0
+573,Nakodar Road Area Colony,West,Gurdaspur,151406,30.977383,75.553196,Jagatjit Palace,1750265938357.0
+574,New Leela Bhawan Colony,Central,Firozpur,140882,30.812579,75.305305,Ranjit Sagar Dam,1752041551926.0
+575,Sham Nagar Colony,South,Fazilka,150384,31.227577,75.543079,Anandpur Sahib Gurudwara,1751810324884.0
+576,Kartarpur Colony,South,Bathinda,147354,30.911256,75.564095,Qila Mubarak,1751633942361.0
+577,Goraya Colony,West,Ludhiana,146181,30.829181,75.321967,Qila Mubarak,1750985001018.0
+578,Phillaur Colony,Central,Amritsar,145416,31.084599,75.716997,,1749862485421.0
+579,Samrala Colony,West,Amritsar,150247,31.174165,75.551634,Hussainiwala Memorial,1748789820613.0
+580,Khanna Colony,Central,Firozpur,143604,31.378993,75.466864,Qila Mubarak,1750263211073.0
+581,Morinda Colony,West,Firozpur,146610,30.859967,75.287219,Tarn Taran Sahib,1749898719938.0
+582,Fatehgarh Sahib Colony,Central,Bathinda,143580,31.374985,75.525468,Golden Temple,1748969527022.0
+583,Sirhind Colony,Central,Hoshiarpur,143938,31.347498,75.522721,Jallianwala Bagh,1751408335772.0
+584,Bassi Pathana Colony,Central,Pathankot,141858,31.036326,75.478642,Faridkot Fort,1752007731523.0
+585,Mandi Gobindgarh Colony,Central,Firozpur,148336,31.072134,75.180811,Anandpur Sahib Gurudwara,1749852532811.0
+586,Rajpura Colony,West,Ludhiana,141573,30.905237,75.728266,Golden Temple,1751169457073.0
+587,Dera Bassi Colony,North,Patiala,150983,31.182509,75.282405,Rock Garden,1749359757524.0
+588,Zirakpur Colony,West,Rupnagar,151514,31.331982,75.599325,Wagah Border,1751684671655.0
+589,Kharar Colony,South,Amritsar,147524,31.234921,75.177232,,1749241270510.0
+590,Kurali Colony,Central,Firozpur,141155,31.149777,75.291087,Jagatjit Palace,1750414369973.0
+591,Anandpur Sahib Colony,East,Pathankot,145184,30.814935,75.558479,Wagah Border,1751723626017.0
+592,Ropar Colony,West,Amritsar,151484,31.313751,75.36912,Ram Tirath,1751856474961.0
+593,Nabha Colony,Central,Moga,141418,30.97371,75.710515,Golden Temple,1750512561595.0
+594,Sanour Colony,South,Firozpur,143603,30.886629,75.389096,Ram Tirath,1751200005427.0
+595,Ghanaur Colony,South,Bathinda,151097,31.336987,75.733719,Hussainiwala Memorial,1748524689782.0
+596,Samana Colony,West,Rupnagar,149095,30.889624,75.179564,Jagatjit Palace,1750783850488.0
+597,Patran Colony,West,Ludhiana,144993,30.930832,75.599358,Anandpur Sahib Gurudwara,1750249137553.0
+598,Rampura Phul Colony,West,Jalandhar,142638,30.915196,75.524631,Rock Garden,1749255726596.0
+599,Malout Colony,West,Rupnagar,140892,31.315633,75.713922,Ranjit Sagar Dam,1751245655958.0
+600,Abohar Colony,West,Ludhiana,144763,31.207811,75.304913,Muktsar Memorial,1749897793922.0
+601,Jalalabad Colony,Central,Jalandhar,150999,31.198084,75.214527,Anandpur Sahib Gurudwara,1749841680195.0
+602,Zira Colony,East,Hoshiarpur,145380,31.174605,75.337905,Hussainiwala Memorial,1751945844073.0
+603,Dharamkot Colony,Central,Pathankot,142763,30.807699,75.302205,Patiala Heritage Walk,1749665130817.0
+604,Nihal Singh Wala Colony,Central,Jalandhar,151135,31.244584,75.681231,Hussainiwala Memorial,1751804398766.0
+605,Baghapurana Colony,Central,Hoshiarpur,149039,30.8701,75.541831,,1749682036284.0
+606,Faridkot Colony,South,Fazilka,148825,30.922659,75.594627,Wagah Border,1752308362592.0
+607,Kotkapura Colony,North,Rupnagar,148310,31.183776,75.642085,Anandpur Sahib Gurudwara,1748634237641.0
+608,Muktsar Colony,West,Bathinda,148905,31.341192,75.478306,Sukhna Lake,1750047979066.0
+609,Giddarbaha Colony,East,Patiala,149661,31.244736,75.329099,Faridkot Fort,1748865726568.0
+610,Barnala Colony,East,Mohali,148228,30.811155,75.297828,Qila Mubarak,1751728975315.0
+611,Dhuri Colony,West,Jalandhar,147311,30.900333,75.494314,Sukhna Lake,1751637551508.0
+612,Lehragaga Colony,East,Mohali,140663,30.936091,75.447085,,1750063512032.0
+613,Sunam Colony,South,Amritsar,150955,30.928864,75.699136,Muktsar Memorial,1750429478750.0
+614,Model Town Nagar,North,Amritsar,150626,30.999243,75.576742,Durgiana Temple,1752062549068.0
+615,Civil Lines Nagar,Central,Moga,148919,31.146896,75.380496,Wagah Border,1750695850244.0
+616,Ranjit Avenue Nagar,Central,Pathankot,143652,31.114623,75.366239,Muktsar Memorial,1751881237849.0
+617,Guru Nanak Pura Nagar,East,Fazilka,149900,30.808759,75.683721,Fatehgarh Sahib,1748807891398.0
+618,Sultanwind Nagar,West,Sangrur,144601,30.93171,75.266643,Rock Garden,1751316244315.0
+619,Majitha Road Nagar,South,Pathankot,145411,31.236953,75.44341,Anandpur Sahib Gurudwara,1751014227612.0
+620,Lawrence Road Nagar,South,Sangrur,146733,30.818268,75.180387,Qila Mubarak,1749055435360.0
+621,GT Road Area Nagar,West,Amritsar,149377,30.892919,75.254305,Faridkot Fort,1750218221625.0
+622,Sarabha Nagar Nagar,West,Moga,150447,30.815972,75.586228,Ram Tirath,1748845087033.0
+623,Dugri Nagar,South,Hoshiarpur,149938,31.400465,75.674881,Patiala Heritage Walk,1751057382653.0
+624,Rajguru Nagar Nagar,South,Gurdaspur,149547,31.297072,75.26363,Durgiana Temple,1749197159227.0
+625,BRS Nagar Nagar,Central,Fazilka,147430,31.16272,75.195806,Sukhna Lake,1748943105100.0
+626,Gurdev Nagar Nagar,North,Patiala,148565,31.320555,75.457116,Sukhna Lake,1751077450037.0
+627,Shastri Nagar Nagar,North,Jalandhar,147797,31.345765,75.514388,Faridkot Fort,1751708261054.0
+628,Haibowal Nagar,North,Ludhiana,147902,31.200436,75.695691,Golden Temple,1752329252290.0
+629,Focal Point Nagar,East,Firozpur,146893,31.027026,75.180563,Fatehgarh Sahib,1751922653096.0
+630,Sherpur Nagar,East,Gurdaspur,146247,31.015111,75.637273,Rock Garden,1750304263042.0
+631,Jawahar Nagar Nagar,South,Bathinda,147818,31.264315,75.700551,,1751046446059.0
+632,Basti Sheikh Nagar,West,Pathankot,144224,30.918213,75.579989,Faridkot Fort,1748982870001.0
+633,Basti Danishmanda Nagar,West,Amritsar,146145,31.197528,75.56716,Hussainiwala Memorial,1748934571446.0
+634,Adarsh Nagar Nagar,South,Pathankot,150676,31.156022,75.311282,Hussainiwala Memorial,1751104807501.0
+635,Lajpat Nagar Nagar,Central,Sangrur,146512,31.257783,75.402437,Muktsar Memorial,1749244394840.0
+636,Preet Nagar Nagar,Central,Firozpur,149092,31.095056,75.747605,Jagatjit Palace,1751636961496.0
+637,New Quarters Nagar,South,Rupnagar,150802,30.876251,75.292363,Qila Mubarak,1748907493397.0
+638,Prem Nagar Nagar,South,Firozpur,146563,31.276449,75.635012,Jallianwala Bagh,1749167164509.0
+639,Urban Estate Nagar,East,Sangrur,140087,31.287422,75.648453,Patiala Heritage Walk,1748855361387.0
+640,Tripuri Nagar,North,Bathinda,143634,31.027301,75.519917,Jagatjit Palace,1751113762116.0
+641,Kaka Pind Nagar,West,Bathinda,151659,31.382918,75.188978,Qila Mubarak,1751226830242.0
+642,Phagwara Road Area Nagar,East,Hoshiarpur,140176,30.925824,75.548631,Ram Tirath,1749313229847.0
+643,Nakodar Road Area Nagar,North,Gurdaspur,149823,31.111129,75.57357,Jallianwala Bagh,1750021871541.0
+644,New Leela Bhawan Nagar,South,Sangrur,140005,31.390188,75.206606,Jagatjit Palace,1749993471766.0
+645,Sham Nagar Nagar,East,Pathankot,149603,30.924986,75.16372,Wagah Border,1750837282466.0
+646,Kartarpur Nagar,Central,Kapurthala,149161,31.353805,75.363357,Durgiana Temple,1749448731819.0
+647,Goraya Nagar,West,Patiala,147451,31.362628,75.499444,Patiala Heritage Walk,1750651076085.0
+648,Phillaur Nagar,North,Firozpur,141186,31.106701,75.35848,,1750681349513.0
+649,Samrala Nagar,Central,Fazilka,148814,31.292688,75.499436,Jagatjit Palace,1750895590740.0
+650,Khanna Nagar,East,Gurdaspur,143986,31.259284,75.731243,Ranjit Sagar Dam,1752327340508.0
+651,Morinda Nagar,West,Rupnagar,140449,31.093982,75.309192,Fatehgarh Sahib,1751384119100.0
+652,Fatehgarh Sahib Nagar,South,Gurdaspur,145173,31.052256,75.366358,Durgiana Temple,1749543058326.0
+653,Sirhind Nagar,Central,Ludhiana,146537,31.209019,75.647145,,1749243390443.0
+654,Bassi Pathana Nagar,East,Mohali,145793,30.93594,75.498728,Anandpur Sahib Gurudwara,1750619985843.0
+655,Mandi Gobindgarh Nagar,South,Patiala,143966,31.328445,75.278567,Fatehgarh Sahib,1752068830218.0
+656,Rajpura Nagar,West,Mohali,142556,31.272163,75.226427,,1751326184717.0
+657,Dera Bassi Nagar,East,Moga,140109,31.263347,75.479384,,1750548228721.0
+658,Zirakpur Nagar,Central,Moga,145168,31.100204,75.745717,Durgiana Temple,1750584792942.0
+659,Kharar Nagar,South,Gurdaspur,148375,30.97296,75.287756,Jallianwala Bagh,1750734816513.0
+660,Kurali Nagar,East,Hoshiarpur,148860,30.824338,75.362873,Qila Mubarak,1750440442008.0
+661,Anandpur Sahib Nagar,North,Kapurthala,148491,31.080842,75.568026,,1749381974602.0
+662,Ropar Nagar,East,Moga,141651,31.000062,75.522167,Durgiana Temple,1749495304919.0
+663,Nabha Nagar,Central,Hoshiarpur,150045,31.010658,75.264848,Patiala Heritage Walk,1751486337802.0
+664,Sanour Nagar,Central,Mohali,146564,30.972578,75.262434,,1750950240423.0
+665,Ghanaur Nagar,South,Rupnagar,141637,31.237289,75.636953,Jagatjit Palace,1749318885114.0
+666,Samana Nagar,South,Gurdaspur,142451,31.088592,75.160345,Sukhna Lake,1752313367195.0
+667,Bandra,West,Palghar,400093,18.965436,72.869672,Bandra-Worli Sea Link,1750187923163.0
+668,Andheri,North,Mumbai Suburban,400008,18.90528,72.730274,Juhu Beach,1750408911726.0
+669,Colaba,Central,Thane,400047,18.992184,72.912195,Nehru Planetarium,1748561992104.0
+670,Dadar,East,Mumbai City,400045,19.296421,73.15557,ISKCON Temple Juhu,1749226438562.0
+671,Borivali,Central,Thane,400042,19.179916,72.870196,Marine Drive,1750113487473.0
+672,Kurla,West,Thane,400060,19.155027,72.664609,Global Vipassana Pagoda,1750288488007.0
+673,Powai,West,Palghar,400052,19.28534,72.620506,Elephanta Caves,1749823195203.0
+674,Chembur,Central,Thane,400091,18.936483,72.964487,Phoenix Palladium,1751831057922.0
+675,Malad,Central,Palghar,400067,19.355316,72.826093,Gateway of India,1749013842335.0
+676,Worli,South,Thane,400096,19.196418,72.625739,Juhu Beach,1748887200118.0
+677,Juhu,North,Raigad,400071,18.808295,73.04026,Marine Drive,1748923169090.0
+678,Vikhroli,Central,Palghar,400020,18.826587,73.136654,Elephanta Caves,1749539359949.0
+679,Goregaon,Central,Raigad,400081,18.851847,72.893745,Bandra-Worli Sea Link,1751326721830.0
+680,Kandivali,Central,Thane,400061,19.056316,73.100239,ISKCON Temple Juhu,1750387394463.0
+681,Santacruz,South,Palghar,400023,19.130499,72.851626,Hiranandani Gardens,1750725042739.0
+682,Khar,West,Thane,400045,19.064991,72.713977,,1749799083789.0
+683,Vile Parle,Central,Raigad,400034,18.869431,72.584033,CST Railway Station,1749953774480.0
+684,Jogeshwari,Central,Raigad,400069,18.78099,73.130953,Inorbit Mall,1749763617379.0
+685,Ghatkopar,North,Raigad,400103,18.951754,72.716429,,1750081588242.0
+686,Mulund,South,Raigad,400072,19.038264,72.727638,Powai Lake,1752034866256.0
+687,Bhandup,East,Mumbai Suburban,400034,18.823526,72.952894,Sanjay Gandhi National Park,1749699477762.0
+688,Nahur,West,Thane,400053,18.8888,72.618778,,1748950776901.0
+689,Kanjurmarg,East,Palghar,400058,18.93928,72.951352,Gateway of India,1749130276296.0
+690,Dombivli,North,Palghar,400003,18.887563,72.639064,Phoenix Palladium,1751599701114.0
+691,Kalyan,North,Mumbai Suburban,400012,18.86641,72.873848,Film City,1751851464629.0
+692,Ulhasnagar,East,Thane,400060,19.194161,72.596742,,1751700471786.0
+693,Panvel,South,Mumbai City,400035,19.241392,72.620531,Haji Ali Dargah,1752323797817.0
+694,Kharghar,Central,Raigad,400002,18.849177,73.038587,Phoenix Palladium,1749538353531.0
+695,Belapur,North,Mumbai Suburban,400059,19.217194,72.634076,Haji Ali Dargah,1750507570268.0
+696,Vashi,East,Thane,400042,18.871167,73.014642,ISKCON Temple Juhu,1750714161243.0
+697,Airoli,North,Thane,400062,19.159112,72.696934,Haji Ali Dargah,1748961824047.0
+698,Ghansoli,South,Raigad,400042,18.785041,73.054334,Powai Lake,1751866146722.0
+699,Rabale,South,Mumbai City,400006,19.124646,72.992151,CST Railway Station,1750071945112.0
+700,Kopar Khairane,North,Mumbai Suburban,400021,19.075952,72.989267,Bandra-Worli Sea Link,1748733532224.0
+701,Nerul,Central,Mumbai Suburban,400090,19.097812,72.642135,Global Vipassana Pagoda,1750874896865.0
+702,Seawoods,Central,Raigad,400094,18.891779,72.99125,CST Railway Station,1749553532154.0
+703,Churchgate,North,Raigad,400091,19.0385,72.754529,Haji Ali Dargah,1750910765438.0
+704,Fort,South,Palghar,400045,18.970209,72.858737,ISKCON Temple Juhu,1749165469716.0
+705,Nariman Point,North,Palghar,400020,19.045631,73.069351,Phoenix Palladium,1748479891620.0
+706,Cuffe Parade,West,Raigad,400094,18.887321,72.588932,Elephanta Caves,1749854170646.0
+707,Prabhadevi,North,Palghar,400050,18.889922,72.987635,CST Railway Station,1751109783517.0
+708,Mahim,Central,Thane,400053,19.160542,72.643978,Marine Drive,1748664821892.0
+709,Dharavi,South,Mumbai Suburban,400005,18.897247,72.868922,,1750929278646.0
+710,Sion,East,Raigad,400068,19.150382,72.931881,,1749424797148.0
+711,Matunga,West,Mumbai City,400002,19.334127,72.702943,Marine Drive,1750487098703.0
+712,Wadala,North,Thane,400072,19.222086,73.111958,Bandra-Worli Sea Link,1752014319596.0
+713,Govandi,West,Thane,400068,18.800392,72.619933,Haji Ali Dargah,1750707972272.0
+714,Mankhurd,North,Mumbai City,400093,18.914611,72.808899,Elephanta Caves,1750925050186.0
+715,Trombay,South,Palghar,400096,19.110885,73.025365,Nehru Planetarium,1751373723497.0
+716,Tilaknagar,East,Raigad,400014,18.876086,72.685938,Global Vipassana Pagoda,1751300877950.0
+717,Versova,South,Palghar,400077,19.041807,72.789094,Global Vipassana Pagoda,1752105420372.0
+718,Lokhandwala,Central,Raigad,400098,19.155944,73.073393,Elephanta Caves,1750895488092.0
+719,Four Bungalows,West,Mumbai Suburban,400049,19.235425,73.133388,Phoenix Palladium,1750398796951.0
+720,DN Nagar,East,Mumbai City,400093,18.796798,72.748389,,1749056988682.0
+721,Oshiwara,Central,Mumbai City,400039,19.366637,72.706594,Sanjay Gandhi National Park,1750854765146.0
+722,Mira Road,West,Palghar,400074,19.331553,72.670529,,1750004329840.0
+723,Bhayander,South,Mumbai Suburban,400034,18.99625,72.926993,Film City,1748871529488.0
+724,Naigaon,West,Raigad,400073,19.326729,73.01826,Inorbit Mall,1749219410535.0
+725,Vasai,East,Palghar,400013,19.133139,72.757936,Powai Lake,1748813857834.0
+726,Virar,North,Thane,400045,19.303876,72.838283,Juhu Beach,1752212504638.0
+727,Dahisar,South,Palghar,400002,19.156332,72.957016,,1750729009366.0
+728,Lower Parel,North,Thane,400070,19.114948,72.773799,CST Railway Station,1748693780930.0
+729,Parel,East,Raigad,400097,19.133079,72.880538,Film City,1751854226131.0
+730,Lalbaug,East,Mumbai Suburban,400017,18.977701,72.863213,ISKCON Temple Juhu,1750191313575.0
+731,Byculla,Central,Mumbai City,400052,19.077094,73.041995,,1749056065528.0
+732,Bandra Extension,East,Palghar,400026,19.068717,72.969049,R City Mall,1749534417830.0
+733,Andheri Extension,South,Mumbai City,400035,19.242063,72.771747,Marine Drive,1748960112111.0
+734,Colaba Extension,East,Raigad,400047,18.984985,72.770143,Gateway of India,1751782555992.0
+735,Dadar Extension,Central,Mumbai Suburban,400045,19.145733,73.171796,CST Railway Station,1750368576000.0
+736,Borivali Extension,North,Mumbai Suburban,400026,19.187216,72.671295,Marine Drive,1748959432941.0
+737,Kurla Extension,North,Mumbai Suburban,400080,19.332038,73.098951,Gateway of India,1749951139313.0
+738,Powai Extension,North,Thane,400058,19.058714,72.776826,Haji Ali Dargah,1749352120136.0
+739,Chembur Extension,West,Palghar,400097,18.931195,72.867516,CST Railway Station,1751462107816.0
+740,Malad Extension,North,Raigad,400075,19.319624,72.893779,Bandra-Worli Sea Link,1749696628872.0
+741,Worli Extension,South,Palghar,400035,18.807851,72.970555,,1750146018196.0
+742,Juhu Extension,Central,Thane,400014,18.787447,73.098146,Elephanta Caves,1750111899223.0
+743,Vikhroli Extension,West,Mumbai City,400041,19.066797,72.935964,,1749330962477.0
+744,Goregaon Extension,West,Raigad,400072,19.33181,72.590593,R City Mall,1749786453729.0
+745,Kandivali Extension,Central,Raigad,400051,19.222634,72.588723,Nehru Planetarium,1751162146571.0
+746,Santacruz Extension,Central,Mumbai Suburban,400065,18.941527,72.614906,Powai Lake,1752301047814.0
+747,Khar Extension,North,Palghar,400036,18.91135,72.782772,CST Railway Station,1748853876704.0
+748,Vile Parle Extension,East,Palghar,400087,19.143469,72.953015,Elephanta Caves,1750937380557.0
+749,Jogeshwari Extension,South,Raigad,400040,19.321841,72.775271,Haji Ali Dargah,1751279148672.0
+750,Ghatkopar Extension,South,Palghar,400070,19.186429,72.699086,,1751434022810.0
+751,Mulund Extension,West,Mumbai Suburban,400056,19.373411,73.163166,,1750902787715.0
+752,Bhandup Extension,South,Thane,400009,19.110404,73.146861,,1749840871251.0
+753,Nahur Extension,South,Mumbai City,400098,18.967212,73.161438,Film City,1750379489772.0
+754,Kanjurmarg Extension,Central,Mumbai Suburban,400100,18.88876,72.656628,,1751105240956.0
+755,Dombivli Extension,West,Thane,400078,19.116226,72.716247,Gateway of India,1750019815709.0
+756,Kalyan Extension,North,Raigad,400018,19.077395,72.940527,Nehru Planetarium,1749266972950.0
+757,Ulhasnagar Extension,East,Raigad,400061,18.858508,72.693656,,1751760469369.0
+758,Panvel Extension,North,Thane,400053,18.909533,72.980503,Haji Ali Dargah,1748760853367.0
+759,Kharghar Extension,South,Raigad,400079,19.069966,72.772637,Elephanta Caves,1750313137675.0
+760,Belapur Extension,East,Mumbai City,400078,19.217199,72.805925,ISKCON Temple Juhu,1750732647950.0
+761,Vashi Extension,North,Palghar,400014,19.046966,73.073906,,1749532166449.0
+762,Airoli Extension,West,Palghar,400051,19.366298,72.601251,Bandra-Worli Sea Link,1749292201018.0
+763,Ghansoli Extension,Central,Raigad,400051,19.306639,73.041906,Siddhivinayak Temple,1750291261270.0
+764,Rabale Extension,Central,Palghar,400007,19.189972,73.119905,Phoenix Palladium,1748865240314.0
+765,Kopar Khairane Extension,West,Mumbai City,400024,19.243239,73.140405,CST Railway Station,1750165008703.0
+766,Nerul Extension,East,Thane,400058,18.790947,72.849908,Haji Ali Dargah,1752267316721.0
+767,Seawoods Extension,East,Mumbai City,400033,18.970445,72.966846,Siddhivinayak Temple,1751562195924.0
+768,Churchgate Extension,North,Mumbai City,400015,19.199736,72.958143,,1751514540700.0
+769,Fort Extension,East,Palghar,400079,19.345852,72.804907,Siddhivinayak Temple,1749916443578.0
+770,Nariman Point Extension,West,Mumbai Suburban,400021,19.297291,72.68502,Hiranandani Gardens,1749799917098.0
+771,Cuffe Parade Extension,Central,Raigad,400037,19.151872,72.648232,,1749348041447.0
+772,Prabhadevi Extension,North,Palghar,400098,18.927867,72.852886,ISKCON Temple Juhu,1751944790956.0
+773,Mahim Extension,North,Palghar,400064,18.918727,72.931017,Hiranandani Gardens,1750374640239.0
+774,Dharavi Extension,North,Palghar,400077,18.779944,73.107001,ISKCON Temple Juhu,1751999194545.0
+775,Sion Extension,South,Mumbai City,400024,18.864954,72.969666,,1752143968880.0
+776,Matunga Extension,North,Palghar,400078,18.955065,73.129931,,1750267616346.0
+777,Wadala Extension,South,Mumbai Suburban,400087,18.946628,72.974255,ISKCON Temple Juhu,1749238809939.0
+778,Govandi Extension,East,Palghar,400047,19.334888,72.633576,Nehru Planetarium,1752331661055.0
+779,Mankhurd Extension,East,Mumbai City,400098,19.032394,72.907983,CST Railway Station,1749000885789.0
+780,Trombay Extension,Central,Thane,400068,19.024255,72.703607,Bandra-Worli Sea Link,1748946249533.0
+781,Tilaknagar Extension,West,Palghar,400012,19.066198,72.990893,Film City,1750310981259.0
+782,Versova Extension,West,Thane,400034,19.091235,73.174715,CST Railway Station,1751115155374.0
+783,Lokhandwala Extension,West,Raigad,400067,19.213511,72.876345,Elephanta Caves,1751520158286.0
+784,Four Bungalows Extension,Central,Mumbai Suburban,400001,18.846924,72.856631,Haji Ali Dargah,1751910902725.0
+785,DN Nagar Extension,West,Raigad,400053,18.803295,72.78749,Haji Ali Dargah,1748525321386.0
+786,Oshiwara Extension,South,Thane,400033,19.250117,72.762364,Global Vipassana Pagoda,1751771179963.0
+787,Mira Road Extension,North,Mumbai City,400088,18.97597,72.81533,Gateway of India,1752050396487.0
+788,Bhayander Extension,South,Mumbai Suburban,400043,19.276295,73.131068,Inorbit Mall,1751900981518.0
+789,Naigaon Extension,North,Mumbai Suburban,400062,18.869232,72.854071,Global Vipassana Pagoda,1750463093827.0
+790,Vasai Extension,East,Mumbai City,400067,18.955606,73.012678,ISKCON Temple Juhu,1748557195064.0
+791,Virar Extension,South,Palghar,400088,18.975032,73.127412,Marine Drive,1749118059710.0
+792,Dahisar Extension,Central,Mumbai City,400044,19.366171,72.953607,Powai Lake,1749281586298.0
+793,Lower Parel Extension,West,Mumbai City,400101,19.226924,73.00086,Bandra-Worli Sea Link,1749642872514.0
+794,Parel Extension,East,Mumbai City,400064,19.302229,72.80065,Film City,1749405113711.0
+795,Lalbaug Extension,West,Thane,400023,18.843339,73.048666,Marine Drive,1750382795222.0
+796,Byculla Extension,West,Mumbai City,400103,19.065598,72.877733,Inorbit Mall,1751622610416.0
+797,Bandra Layout,West,Thane,400100,18.972403,73.039389,,1750693632856.0
+798,Andheri Layout,South,Mumbai Suburban,400093,18.797932,72.810253,Juhu Beach,1748494451775.0
+799,Colaba Layout,Central,Mumbai City,400088,19.284874,73.100825,Bandra-Worli Sea Link,1748919623293.0
+800,Dadar Layout,West,Thane,400003,19.122536,72.764986,Global Vipassana Pagoda,1749338179367.0
+801,Borivali Layout,South,Thane,400036,19.095365,73.041372,Sanjay Gandhi National Park,1749118127636.0
+802,Kurla Layout,South,Thane,400015,18.785154,72.951467,Haji Ali Dargah,1750806943102.0
+803,Powai Layout,Central,Palghar,400041,18.938631,73.143667,Elephanta Caves,1749212420429.0
+804,Chembur Layout,North,Thane,400079,19.311346,72.902046,,1748601322637.0
+805,Malad Layout,East,Mumbai City,400014,19.00616,72.629372,Phoenix Palladium,1751123854211.0
+806,Worli Layout,Central,Thane,400043,19.266465,73.005439,ISKCON Temple Juhu,1748814150808.0
+807,Juhu Layout,East,Palghar,400017,18.83175,73.05911,Juhu Beach,1750433519117.0
+808,Vikhroli Layout,Central,Raigad,400061,18.915017,72.711977,Sanjay Gandhi National Park,1750037803053.0
+809,Goregaon Layout,East,Mumbai Suburban,400090,19.326359,72.775897,Global Vipassana Pagoda,1750423635949.0
+810,Kandivali Layout,East,Mumbai City,400009,19.061201,72.788564,Siddhivinayak Temple,1749689086165.0
+811,Santacruz Layout,Central,Palghar,400074,18.852436,72.639459,Juhu Beach,1749876399824.0
+812,Khar Layout,West,Mumbai City,400102,18.957271,72.854285,Elephanta Caves,1751143437135.0
+813,Vile Parle Layout,South,Palghar,400021,19.360335,72.80799,Hiranandani Gardens,1751845402873.0
+814,Jogeshwari Layout,East,Palghar,400101,18.981321,72.99418,Marine Drive,1751652357253.0
+815,Ghatkopar Layout,West,Raigad,400015,19.131298,72.855445,Phoenix Palladium,1749233461586.0
+816,Mulund Layout,Central,Raigad,400009,19.134956,72.989005,Powai Lake,1749883007691.0
+817,Bhandup Layout,East,Mumbai City,400012,18.906567,72.66105,Gateway of India,1751728424056.0
+818,Nahur Layout,South,Mumbai Suburban,400058,19.094753,72.81169,Haji Ali Dargah,1749360110198.0
+819,Kanjurmarg Layout,Central,Thane,400073,19.252608,72.985435,Hiranandani Gardens,1751559689804.0
+820,Dombivli Layout,Central,Mumbai City,400075,18.780872,73.169553,CST Railway Station,1752138281856.0
+821,Kalyan Layout,Central,Mumbai City,400048,19.316645,73.15844,,1750882111630.0
+822,Ulhasnagar Layout,Central,Mumbai City,400037,19.295408,72.718845,Powai Lake,1751162074976.0
+823,Panvel Layout,Central,Raigad,400052,19.004939,72.904771,Inorbit Mall,1749074096237.0
+824,Kharghar Layout,South,Palghar,400050,19.281997,72.793873,Film City,1752225171263.0
+825,Belapur Layout,South,Mumbai Suburban,400002,18.819048,72.587125,Inorbit Mall,1751302573649.0
+826,Vashi Layout,East,Mumbai Suburban,400011,18.858332,73.061265,Hiranandani Gardens,1751153631869.0
+827,Airoli Layout,South,Raigad,400066,19.030475,73.069743,Elephanta Caves,1749274766424.0
+828,Ghansoli Layout,East,Palghar,400001,19.122763,73.085782,R City Mall,1749633221858.0
+829,Rabale Layout,East,Palghar,400074,18.996182,73.16464,Nehru Planetarium,1748962837259.0
+830,Kopar Khairane Layout,West,Raigad,400089,18.824038,73.015811,Sanjay Gandhi National Park,1750473686326.0
+831,Nerul Layout,West,Mumbai City,400067,19.309949,72.630768,Marine Drive,1751414875532.0
+832,Seawoods Layout,West,Palghar,400040,19.143823,73.119851,Gateway of India,1750490576199.0
+833,Churchgate Layout,East,Palghar,400061,19.120379,72.776608,Film City,1749718940808.0
+834,Fort Layout,South,Mumbai City,400089,19.329719,73.027355,Sanjay Gandhi National Park,1748740587271.0
+835,Nariman Point Layout,East,Palghar,400022,19.119716,72.971492,Gateway of India,1749708663866.0
+836,Cuffe Parade Layout,East,Mumbai City,400017,19.079358,73.088567,CST Railway Station,1751121631247.0
+837,Prabhadevi Layout,Central,Thane,400033,18.784522,72.64463,CST Railway Station,1751307851904.0
+838,Mahim Layout,East,Thane,400104,18.88124,73.047217,Siddhivinayak Temple,1751910076612.0
+839,Dharavi Layout,West,Mumbai City,400044,19.366443,73.158107,CST Railway Station,1752074325665.0
+840,Sion Layout,East,Raigad,400099,19.0059,72.9741,Siddhivinayak Temple,1749382422824.0
+841,Matunga Layout,West,Thane,400007,19.161357,73.03099,,1749196638233.0
+842,Wadala Layout,East,Raigad,400061,18.95682,73.02539,ISKCON Temple Juhu,1749480367683.0
+843,Govandi Layout,East,Raigad,400061,18.933575,72.895965,Film City,1751901216260.0
+844,Mankhurd Layout,East,Raigad,400087,18.965413,72.895852,Juhu Beach,1750758687562.0
+845,Trombay Layout,Central,Raigad,400079,19.326825,73.092713,Sanjay Gandhi National Park,1751922722559.0
+846,Tilaknagar Layout,North,Thane,400084,19.126506,72.854365,Elephanta Caves,1751630652268.0
+847,Versova Layout,West,Mumbai Suburban,400067,18.978444,72.991867,ISKCON Temple Juhu,1748522232125.0
+848,Lokhandwala Layout,North,Mumbai City,400002,19.022749,72.892859,Nehru Planetarium,1749419185937.0
+849,Four Bungalows Layout,Central,Thane,400025,18.796425,72.949338,,1751028605769.0
+850,DN Nagar Layout,South,Palghar,400082,18.849074,73.152377,,1751073905677.0
+851,Oshiwara Layout,South,Raigad,400085,19.234315,72.966444,Siddhivinayak Temple,1752325097723.0
+852,Mira Road Layout,North,Mumbai Suburban,400033,18.952741,72.973987,,1750424326113.0
+853,Bhayander Layout,Central,Raigad,400089,19.318035,73.039628,Siddhivinayak Temple,1751830015401.0
+854,Naigaon Layout,North,Thane,400100,18.813432,72.810854,Sanjay Gandhi National Park,1751967753123.0
+855,Vasai Layout,Central,Mumbai Suburban,400057,18.817639,73.165353,Powai Lake,1749243203264.0
+856,Virar Layout,East,Mumbai City,400019,19.100379,72.836452,Juhu Beach,1750373378985.0
+857,Dahisar Layout,Central,Mumbai City,400005,18.819752,72.920507,Phoenix Palladium,1748557394152.0
+858,Lower Parel Layout,East,Mumbai Suburban,400084,19.160201,73.137436,Sanjay Gandhi National Park,1749127949137.0
+859,Parel Layout,Central,Raigad,400074,18.778222,73.002263,Inorbit Mall,1750349653413.0
+860,Lalbaug Layout,East,Mumbai City,400070,18.911508,72.808354,Inorbit Mall,1748997365727.0
+861,Byculla Layout,West,Palghar,400046,18.976064,72.759397,,1751255963450.0
+862,Bandra Colony,North,Thane,400069,19.288005,72.781738,Film City,1751259047929.0
+863,Andheri Colony,South,Mumbai Suburban,400071,18.799599,72.808198,Powai Lake,1752327069395.0
+864,Colaba Colony,North,Thane,400063,18.826917,72.957375,CST Railway Station,1748630123006.0
+865,Dadar Colony,South,Mumbai City,400093,19.37383,72.720791,ISKCON Temple Juhu,1751240214778.0
+866,Borivali Colony,Central,Raigad,400069,19.354972,73.064767,Gateway of India,1748635897113.0
+867,Kurla Colony,Central,Mumbai City,400044,19.248667,72.603389,,1751943284009.0
+868,Powai Colony,West,Raigad,400087,19.29812,72.899637,Elephanta Caves,1748786181429.0
+869,Chembur Colony,North,Mumbai Suburban,400063,19.168299,72.860432,Bandra-Worli Sea Link,1749519113610.0
+870,Malad Colony,South,Mumbai City,400023,19.155597,73.120497,Juhu Beach,1750436097889.0
+871,Worli Colony,West,Mumbai Suburban,400076,18.814375,73.068182,,1751032208498.0
+872,Juhu Colony,West,Mumbai Suburban,400009,19.258672,72.833427,Powai Lake,1749869378489.0
+873,Vikhroli Colony,North,Palghar,400070,18.858398,73.079556,Bandra-Worli Sea Link,1751024081761.0
+874,Goregaon Colony,South,Thane,400009,18.848447,72.662442,Nehru Planetarium,1750853668109.0
+875,Kandivali Colony,South,Raigad,400032,19.331405,72.602119,,1752116212297.0
+876,Santacruz Colony,West,Raigad,400100,18.870652,73.105476,,1748507826838.0
+877,Khar Colony,South,Mumbai City,400091,19.167053,73.109849,Inorbit Mall,1751450456415.0
+878,Vile Parle Colony,South,Mumbai Suburban,400019,19.159895,72.891552,Siddhivinayak Temple,1751099040691.0
+879,Jogeshwari Colony,North,Palghar,400024,19.206319,72.94493,,1752026520007.0
+880,Ghatkopar Colony,Central,Thane,400054,18.778742,72.719083,,1750753987437.0
+881,Mulund Colony,North,Palghar,400047,19.293639,73.169769,Phoenix Palladium,1751785347649.0
+882,Bhandup Colony,South,Thane,400007,18.892231,73.055668,Inorbit Mall,1750613609970.0
+883,Nahur Colony,South,Mumbai Suburban,400086,19.329604,72.610117,Haji Ali Dargah,1750343700511.0
+884,Kanjurmarg Colony,Central,Thane,400079,19.259092,73.032745,,1751656866307.0
+885,Dombivli Colony,North,Palghar,400023,18.870827,72.595139,Marine Drive,1752321135785.0
+886,Kalyan Colony,South,Raigad,400076,19.123857,72.82914,Global Vipassana Pagoda,1749464914061.0
+887,Ulhasnagar Colony,North,Thane,400030,18.834838,73.020349,Powai Lake,1752305184170.0
+888,Panvel Colony,South,Mumbai City,400061,19.127055,72.610304,Haji Ali Dargah,1751094297180.0
+889,Kharghar Colony,East,Mumbai Suburban,400050,19.000091,72.852344,Nehru Planetarium,1749635129197.0
+890,Belapur Colony,South,Thane,400017,18.795257,72.918899,Juhu Beach,1752134614780.0
+891,Vashi Colony,East,Raigad,400054,18.878721,72.783846,Siddhivinayak Temple,1751867878386.0
+892,Airoli Colony,West,Mumbai Suburban,400074,19.358082,73.090702,,1752157474295.0
+893,Ghansoli Colony,West,Raigad,400028,19.130949,73.079893,Hiranandani Gardens,1751638664096.0
+894,Rabale Colony,South,Mumbai Suburban,400042,19.036549,72.711144,CST Railway Station,1750940826104.0
+895,Kopar Khairane Colony,North,Raigad,400006,18.800035,72.860092,Bandra-Worli Sea Link,1750305157471.0
+896,Nerul Colony,West,Raigad,400062,19.26183,72.995692,,1750604033070.0
+897,Seawoods Colony,South,Mumbai City,400072,19.227847,72.993596,Haji Ali Dargah,1749046793705.0
+898,Churchgate Colony,Central,Thane,400031,19.164584,72.632138,Film City,1749171737859.0
+899,Fort Colony,East,Palghar,400096,19.126196,73.163552,CST Railway Station,1752231456283.0
+900,Nariman Point Colony,East,Mumbai Suburban,400102,19.298931,72.953787,Gateway of India,1752172115328.0
+901,Cuffe Parade Colony,North,Raigad,400089,18.975744,72.597329,Sanjay Gandhi National Park,1751474923321.0
+902,Prabhadevi Colony,West,Palghar,400074,19.252687,73.050315,,1752260010125.0
+903,Mahim Colony,Central,Mumbai City,400066,19.343193,72.982492,Juhu Beach,1750121579176.0
+904,Dharavi Colony,Central,Raigad,400080,18.800525,72.79756,Marine Drive,1750885238165.0
+905,Sion Colony,South,Mumbai Suburban,400043,18.91918,72.645835,Haji Ali Dargah,1751711655539.0
+906,Matunga Colony,South,Thane,400046,19.31476,72.87984,Bandra-Worli Sea Link,1748748968566.0
+907,Wadala Colony,Central,Thane,400058,19.067736,72.89371,,1751525476388.0
+908,Govandi Colony,West,Palghar,400038,19.047187,72.798588,Marine Drive,1749285772471.0
+909,Mankhurd Colony,East,Mumbai City,400011,19.01041,72.684987,Marine Drive,1748946518772.0
+910,Trombay Colony,South,Thane,400015,19.194249,72.875497,R City Mall,1751170930765.0
+911,Tilaknagar Colony,North,Thane,400054,19.357745,72.902561,,1749965866210.0
+912,Versova Colony,East,Raigad,400095,19.162811,72.75261,,1752221125408.0
+913,Lokhandwala Colony,South,Palghar,400083,18.977526,72.924923,Global Vipassana Pagoda,1750564791445.0
+914,Four Bungalows Colony,West,Palghar,400071,19.043154,72.760149,,1751867024969.0
+915,DN Nagar Colony,Central,Mumbai Suburban,400102,18.932004,72.868246,Bandra-Worli Sea Link,1749113908294.0
+916,Oshiwara Colony,Central,Thane,400059,19.349728,72.948878,ISKCON Temple Juhu,1749701924755.0
+917,Mira Road Colony,South,Mumbai Suburban,400091,19.191716,72.977514,Elephanta Caves,1748978956141.0
+918,Bhayander Colony,North,Thane,400074,18.851884,72.733944,ISKCON Temple Juhu,1751513919053.0
+919,Naigaon Colony,North,Thane,400045,18.864767,72.846757,ISKCON Temple Juhu,1749771989353.0
+920,Vasai Colony,North,Mumbai City,400052,19.334641,73.038811,Global Vipassana Pagoda,1749147043704.0
+921,Virar Colony,North,Palghar,400065,18.974768,73.000971,Film City,1751715899646.0
+922,Dahisar Colony,West,Mumbai Suburban,400103,19.115139,73.121828,Juhu Beach,1751619172116.0
+923,Lower Parel Colony,East,Mumbai City,400018,19.182805,72.647826,,1751129036748.0
+924,Parel Colony,South,Raigad,400046,18.831489,72.61072,R City Mall,1749430900590.0
+925,Lalbaug Colony,Central,Mumbai Suburban,400003,18.826154,73.087371,Marine Drive,1750674910658.0
+926,Byculla Colony,East,Mumbai Suburban,400063,18.966655,72.940747,Nehru Planetarium,1750184298619.0
+927,Bandra Nagar,South,Raigad,400048,19.007668,72.585014,Film City,1750390534517.0
+928,Andheri Nagar,West,Mumbai City,400028,19.212712,72.844232,Phoenix Palladium,1749716473672.0
+929,Colaba Nagar,South,Raigad,400094,19.313857,72.661441,Marine Drive,1749093726023.0
+930,Dadar Nagar,South,Thane,400061,19.369029,72.892881,Powai Lake,1748856682490.0
+931,Borivali Nagar,North,Raigad,400082,19.324646,72.826408,CST Railway Station,1749332604722.0
+932,Kurla Nagar,South,Raigad,400038,19.10832,72.60304,Film City,1750598945416.0
+933,Powai Nagar,West,Raigad,400029,18.792104,72.579168,Inorbit Mall,1749010135830.0
+934,Chembur Nagar,Central,Raigad,400023,19.071132,72.990406,Juhu Beach,1751761240326.0
+935,Malad Nagar,Central,Raigad,400009,19.135335,72.794756,Hiranandani Gardens,1752206317330.0
+936,Worli Nagar,Central,Raigad,400089,19.266968,72.801621,Gateway of India,1752107250266.0
+937,Juhu Nagar,Central,Mumbai Suburban,400075,18.811106,72.769509,CST Railway Station,1750011758893.0
+938,Vikhroli Nagar,South,Mumbai City,400035,18.992698,72.959448,Bandra-Worli Sea Link,1749721722910.0
+939,Goregaon Nagar,Central,Palghar,400082,19.33779,72.88602,Siddhivinayak Temple,1751761115878.0
+940,Kandivali Nagar,North,Palghar,400097,18.876282,72.771264,Film City,1749642707403.0
+941,Santacruz Nagar,Central,Mumbai City,400069,19.124028,73.071689,,1750702326419.0
+942,Khar Nagar,Central,Thane,400100,19.066939,72.781888,Juhu Beach,1749412571229.0
+943,Vile Parle Nagar,South,Palghar,400029,19.274944,73.054764,R City Mall,1752110641917.0
+944,Jogeshwari Nagar,West,Palghar,400090,19.229784,72.64608,Marine Drive,1748977445663.0
+945,Ghatkopar Nagar,South,Mumbai City,400062,18.984926,72.99233,,1750374908832.0
+946,Mulund Nagar,West,Palghar,400098,19.358067,72.681024,Juhu Beach,1749431819690.0
+947,Bhandup Nagar,South,Mumbai Suburban,400089,18.911945,72.652907,,1748814405742.0
+948,Nahur Nagar,East,Mumbai City,400010,18.787284,72.868253,Haji Ali Dargah,1748939872131.0
+949,Kanjurmarg Nagar,North,Palghar,400076,18.811559,72.649053,Marine Drive,1749772358864.0
+950,Dombivli Nagar,North,Mumbai City,400101,18.850276,72.938775,Haji Ali Dargah,1749270431899.0
+951,Kalyan Nagar,Central,Mumbai City,400012,18.863334,73.025419,Nehru Planetarium,1749989501547.0
+952,Ulhasnagar Nagar,South,Palghar,400100,19.213132,72.722794,Juhu Beach,1751996897229.0
+953,Panvel Nagar,West,Mumbai City,400068,18.906199,72.692629,ISKCON Temple Juhu,1748495392584.0
+954,Kharghar Nagar,North,Mumbai Suburban,400065,19.286778,72.862529,Siddhivinayak Temple,1750365150356.0
+955,Belapur Nagar,North,Mumbai Suburban,400046,19.364781,72.832155,Hiranandani Gardens,1748961467629.0
+956,Vashi Nagar,Central,Mumbai City,400060,18.84219,72.659247,Film City,1750869664240.0
+957,Airoli Nagar,North,Mumbai City,400042,19.072228,72.808569,Film City,1751427642495.0
+958,Ghansoli Nagar,East,Mumbai Suburban,400071,19.020369,73.168677,Marine Drive,1752319741932.0
+959,Rabale Nagar,East,Thane,400023,18.783672,72.982195,Powai Lake,1750358246290.0
+960,Kopar Khairane Nagar,West,Mumbai City,400016,18.862021,72.818075,Juhu Beach,1751661226853.0
+961,Nerul Nagar,South,Mumbai City,400047,19.361124,72.780879,Powai Lake,1749004059496.0
+962,Seawoods Nagar,South,Raigad,400093,19.075466,73.03659,Sanjay Gandhi National Park,1751725096389.0
+963,Churchgate Nagar,East,Thane,400061,19.176006,73.147783,R City Mall,1749674626153.0
+964,Fort Nagar,South,Raigad,400014,18.849314,72.871305,CST Railway Station,1748604461542.0
+965,Nariman Point Nagar,North,Mumbai City,400009,19.074881,72.593749,Global Vipassana Pagoda,1749132798939.0
+966,Cuffe Parade Nagar,Central,Palghar,400080,18.8338,72.62361,Inorbit Mall,1751881555494.0
+967,Prabhadevi Nagar,East,Mumbai Suburban,400038,19.173256,72.87185,Global Vipassana Pagoda,1751953496973.0
+968,Mahim Nagar,West,Palghar,400003,19.347548,72.596659,Juhu Beach,1750124477764.0
+969,Dharavi Nagar,East,Thane,400049,19.041534,72.599289,Film City,1752276558532.0
+970,Sion Nagar,South,Raigad,400056,18.856693,73.007134,Juhu Beach,1750920014578.0
+971,Matunga Nagar,East,Palghar,400088,19.099635,72.859591,Siddhivinayak Temple,1750652995719.0
+972,Wadala Nagar,North,Raigad,400034,19.072815,73.160222,Nehru Planetarium,1751768766857.0
+973,Govandi Nagar,Central,Thane,400008,18.792888,72.604771,Nehru Planetarium,1751953805482.0
+974,Mankhurd Nagar,West,Mumbai City,400098,19.310806,72.782454,,1749959178007.0
+975,Trombay Nagar,Central,Raigad,400045,18.80987,72.724237,Film City,1751021704142.0
+976,Tilaknagar Nagar,North,Mumbai City,400040,18.844683,72.679568,Bandra-Worli Sea Link,1750456390743.0
+977,Versova Nagar,East,Palghar,400066,19.316846,72.737671,Gateway of India,1749836218693.0
+978,Lokhandwala Nagar,East,Palghar,400050,18.969453,72.636335,Haji Ali Dargah,1749919769253.0
+979,Four Bungalows Nagar,East,Palghar,400104,19.234942,72.781424,Nehru Planetarium,1750349367668.0
+980,DN Nagar Nagar,South,Raigad,400082,19.2844,73.04999,ISKCON Temple Juhu,1749396267055.0
+981,Oshiwara Nagar,Central,Thane,400007,18.954392,72.921812,Marine Drive,1751559327402.0
+982,Mira Road Nagar,West,Mumbai City,400076,18.978103,72.618062,Inorbit Mall,1750311205845.0
+983,Bhayander Nagar,South,Thane,400102,18.821997,73.071943,Film City,1750336136382.0
+984,Naigaon Nagar,West,Thane,400026,19.024589,72.728459,ISKCON Temple Juhu,1749252474729.0
+985,Vasai Nagar,North,Palghar,400024,19.122106,72.705472,Phoenix Palladium,1749627576141.0
+986,Virar Nagar,West,Palghar,400099,19.320101,73.138482,Bandra-Worli Sea Link,1750719930794.0
+987,Dahisar Nagar,South,Thane,400060,18.864646,72.667984,Film City,1752102276370.0
+988,Lower Parel Nagar,East,Raigad,400041,19.292112,73.124383,Hiranandani Gardens,1749623276046.0
+989,Parel Nagar,Central,Mumbai Suburban,400033,19.188113,72.719378,CST Railway Station,1749301072995.0
+990,Lalbaug Nagar,North,Mumbai Suburban,400103,19.272337,72.856196,Hiranandani Gardens,1750289358340.0
+991,Byculla Nagar,North,Mumbai Suburban,400021,18.939627,72.595185,Sanjay Gandhi National Park,1751305769183.0
+992,Bandra Road Area,West,Mumbai Suburban,400083,19.287513,73.155972,Gateway of India,1748714428826.0
+993,Andheri Road Area,North,Thane,400078,18.954788,72.615849,Nehru Planetarium,1751361609577.0
+994,Colaba Road Area,North,Raigad,400093,19.28165,72.719325,R City Mall,1748994956089.0
+995,Dadar Road Area,West,Palghar,400100,19.334933,72.728785,Elephanta Caves,1751053012952.0
+996,Borivali Road Area,North,Thane,400043,19.2754,73.020042,Elephanta Caves,1750293008531.0
+997,Kurla Road Area,South,Mumbai Suburban,400014,18.881093,73.159654,Sanjay Gandhi National Park,1752182926985.0
+998,Powai Road Area,West,Mumbai City,400063,19.096082,72.997471,,1750820757058.0
+999,Chembur Road Area,East,Raigad,400088,18.923808,72.74434,CST Railway Station,1750035864599.0
+1000,Koramangala,East,Ramanagara,560040,12.684245,77.874683,Lalbagh Botanical Garden,1751443258557.0
+1001,Whitefield,South,Ramanagara,560071,12.902414,77.677969,ISKCON Temple,1750774223915.0
+1002,Indiranagar,South,Chikkaballapur,560050,12.67632,77.871049,Bannerghatta National Park,1749769104779.0
+1003,Jayanagar,North,Bengaluru Rural,560039,12.797832,77.828748,Innovative Film City,1752254083058.0
+1004,Malleshwaram,East,Bengaluru Urban,560036,13.191467,77.788519,Manyata Tech Park,1751641941634.0
+1005,Electronic City,East,Ramanagara,560092,12.92502,77.845728,,1749165469432.0
+1006,Hebbal,Central,Bengaluru Urban,560046,12.924122,77.732139,Innovative Film City,1750423544390.0
+1007,Marathahalli,North,Bengaluru Urban,560083,13.056556,77.672694,Bangalore Palace,1748490010480.0
+1008,Rajajinagar,East,Bengaluru Rural,560081,12.854929,77.640086,,1749548839156.0
+1009,Bannerghatta,West,Bengaluru Rural,560077,13.083052,77.770185,Manyata Tech Park,1752228479013.0
+1010,HSR Layout,South,Ramanagara,560023,13.08408,77.790661,Bull Temple,1748839290731.0
+1011,Yelahanka,East,Ramanagara,560024,12.907697,77.520992,Bagmane Tech Park,1749440964911.0
+1012,Sarjapur,North,Bengaluru Urban,560072,13.059864,77.670576,Forum Mall,1749328346865.0
+1013,Vijayanagar,Central,Bengaluru Rural,560007,12.912221,77.551942,Cubbon Park,1750057005025.0
+1014,JP Nagar,South,Bengaluru Urban,560002,13.10275,77.555695,Forum Mall,1752029843688.0
+1015,Bellandur,East,Bengaluru Urban,560029,13.099738,77.408926,Bannerghatta National Park,1749713587255.0
+1016,Varthur,East,Chikkaballapur,560017,12.930385,77.418564,Nandi Hills,1751597987367.0
+1017,Brookefield,South,Chikkaballapur,560024,12.916714,77.382166,Bannerghatta National Park,1749488203062.0
+1018,Mahadevapura,West,Chikkaballapur,560032,12.893383,77.70516,Vidhana Soudha,1750490631172.0
+1019,Kadugodi,South,Ramanagara,560089,12.910133,77.421931,Orion Mall,1751638343043.0
+1020,Domlur,West,Ramanagara,560010,12.728768,77.329851,Ulsoor Lake,1750499439341.0
+1021,Halasuru,Central,Bengaluru Urban,560001,12.823794,77.666395,Phoenix Marketcity,1751359848433.0
+1022,Ulsoor,Central,Bengaluru Rural,560072,12.696275,77.402223,Manyata Tech Park,1749933552978.0
+1023,Shivajinagar,East,Bengaluru Rural,560012,12.86199,77.612854,,1748978632818.0
+1024,Frazer Town,Central,Bengaluru Urban,560017,12.971126,77.878623,UB City Mall,1750324005403.0
+1025,Cox Town,Central,Ramanagara,560079,13.169354,77.85063,Orion Mall,1752310796253.0
+1026,Richards Town,South,Ramanagara,560095,13.268339,77.752805,Forum Mall,1748705387581.0
+1027,Benson Town,South,Bengaluru Rural,560007,12.809516,77.316117,Forum Mall,1750351252023.0
+1028,Vasanth Nagar,North,Chikkaballapur,560006,12.936512,77.887891,Forum Mall,1750594169705.0
+1029,Sadashivanagar,North,Bengaluru Rural,560016,12.881363,77.41684,Tipu Sultan Summer Palace,1751697753403.0
+1030,Dollars Colony,West,Ramanagara,560073,13.206137,77.646006,Vidhana Soudha,1750736018970.0
+1031,RMV Extension,West,Bengaluru Rural,560054,13.223848,77.442294,ISKCON Temple,1752288015239.0
+1032,Sanjaynagar,Central,Bengaluru Urban,560037,13.080387,77.702984,Bagmane Tech Park,1748932366838.0
+1033,Mathikere,Central,Bengaluru Rural,560004,12.720238,77.79302,Forum Mall,1751175571618.0
+1034,Yeshwantpur,Central,Bengaluru Urban,560043,13.253462,77.688304,Innovative Film City,1751618762771.0
+1035,Peenya,West,Bengaluru Rural,560028,13.189567,77.775535,Lalbagh Botanical Garden,1751671396665.0
+1036,Nagasandra,North,Chikkaballapur,560012,12.910915,77.401406,Phoenix Marketcity,1748859860868.0
+1037,Jalahalli,North,Bengaluru Rural,560021,12.904702,77.536038,Bangalore Palace,1748994781598.0
+1038,BEL Layout,Central,Chikkaballapur,560056,13.113134,77.84762,Bangalore Palace,1750018883341.0
+1039,Kengeri,North,Ramanagara,560066,12.791523,77.561865,Bannerghatta National Park,1750895111717.0
+1040,Uttarahalli,West,Chikkaballapur,560012,13.125494,77.781197,Orion Mall,1751185576837.0
+1041,Banashankari,East,Bengaluru Urban,560006,12.979605,77.878563,Bangalore Palace,1750604192866.0
+1042,Basavanagudi,West,Bengaluru Urban,560038,12.952532,77.34211,Nandi Hills,1749115060192.0
+1043,Hanumanthanagar,South,Ramanagara,560032,12.985455,77.471889,,1748805504671.0
+1044,Wilson Garden,North,Bengaluru Urban,560066,12.926548,77.351291,Bagmane Tech Park,1751967855768.0
+1045,Langford Town,Central,Ramanagara,560033,13.022941,77.755788,,1751657292708.0
+1046,Richmond Town,East,Bengaluru Rural,560024,13.177346,77.321755,Nandi Hills,1749825189334.0
+1047,Shanthinagar,West,Chikkaballapur,560097,13.073756,77.668886,Tipu Sultan Summer Palace,1749383331762.0
+1048,BTM Layout,South,Bengaluru Urban,560096,13.260912,77.450191,Orion Mall,1750771927484.0
+1049,Bommanahalli,North,Bengaluru Urban,560051,12.741607,77.397641,Phoenix Marketcity,1752208183917.0
+1050,Hongasandra,West,Chikkaballapur,560039,13.0427,77.878953,Phoenix Marketcity,1751932705653.0
+1051,Hulimavu,Central,Bengaluru Urban,560017,12.752668,77.409081,Bull Temple,1752166228580.0
+1052,Chandapura,North,Bengaluru Rural,560062,13.060774,77.684444,Infosys Campus,1749296771340.0
+1053,Anekal,North,Ramanagara,560099,12.949655,77.578993,,1749190217649.0
+1054,Jigani,South,Chikkaballapur,560063,12.954494,77.810478,Bull Temple,1749743091262.0
+1055,Bommasandra,West,Chikkaballapur,560007,12.87191,77.356198,Orion Mall,1750262157355.0
+1056,Hebbagodi,East,Ramanagara,560005,12.964098,77.586261,Manyata Tech Park,1749472827749.0
+1057,KR Puram,North,Bengaluru Urban,560055,13.017442,77.626553,Orion Mall,1752295629762.0
+1058,Banaswadi,East,Bengaluru Urban,560064,13.045218,77.682308,Orion Mall,1748566165072.0
+1059,HBR Layout,South,Ramanagara,560093,12.786921,77.500908,Ulsoor Lake,1751000774937.0
+1060,Kalyan Nagar,Central,Chikkaballapur,560017,13.201504,77.728397,Orion Mall,1752054854555.0
+1061,Horamavu,Central,Chikkaballapur,560021,13.044705,77.464074,Manyata Tech Park,1749031265497.0
+1062,Ramamurthy Nagar,South,Bengaluru Rural,560021,13.035049,77.355142,Manyata Tech Park,1749780974972.0
+1063,Thanisandra,South,Bengaluru Rural,560072,12.69983,77.305478,UB City Mall,1751384183020.0
+1064,Sahakara Nagar,South,Bengaluru Rural,560065,12.690782,77.332799,Ulsoor Lake,1748995151152.0
+1065,Koramangala Extension,West,Bengaluru Rural,560063,12.826293,77.498795,Lalbagh Botanical Garden,1751784332359.0
+1066,Whitefield Extension,West,Ramanagara,560020,13.183645,77.818817,ISKCON Temple,1751510786022.0
+1067,Indiranagar Extension,North,Chikkaballapur,560059,13.249188,77.748059,ISKCON Temple,1752014178995.0
+1068,Jayanagar Extension,West,Bengaluru Urban,560065,12.734847,77.672556,UB City Mall,1749151249642.0
+1069,Malleshwaram Extension,Central,Chikkaballapur,560098,12.975138,77.734131,,1751256043136.0
+1070,Electronic City Extension,Central,Ramanagara,560018,12.74539,77.415734,Vidhana Soudha,1749530424456.0
+1071,Hebbal Extension,East,Ramanagara,560037,12.974614,77.34574,Orion Mall,1750025751618.0
+1072,Marathahalli Extension,South,Bengaluru Rural,560097,13.123704,77.547633,Orion Mall,1750252379927.0
+1073,Rajajinagar Extension,East,Chikkaballapur,560067,13.148364,77.511665,,1749102079820.0
+1074,Bannerghatta Extension,North,Bengaluru Urban,560011,12.874582,77.535591,Orion Mall,1748740804471.0
+1075,HSR Layout Extension,East,Bengaluru Urban,560085,13.225111,77.385171,ITPL,1749746926729.0
+1076,Yelahanka Extension,East,Chikkaballapur,560088,13.092074,77.818728,Innovative Film City,1749954944620.0
+1077,Sarjapur Extension,North,Ramanagara,560068,13.037841,77.382717,Bull Temple,1752288926034.0
+1078,Vijayanagar Extension,West,Chikkaballapur,560090,12.87875,77.781699,Bull Temple,1752260557459.0
+1079,JP Nagar Extension,Central,Bengaluru Urban,560005,12.99406,77.528596,Bangalore Palace,1750712200336.0
+1080,Bellandur Extension,West,Ramanagara,560028,12.727292,77.625672,Tipu Sultan Summer Palace,1748577395644.0
+1081,Varthur Extension,North,Ramanagara,560031,13.170937,77.476965,ITPL,1748951144355.0
+1082,Brookefield Extension,North,Ramanagara,560034,13.047794,77.507284,,1751272662282.0
+1083,Mahadevapura Extension,North,Chikkaballapur,560039,13.015061,77.297728,Ulsoor Lake,1751935913221.0
+1084,Kadugodi Extension,West,Bengaluru Rural,560045,12.851121,77.694753,Bagmane Tech Park,1751364881200.0
+1085,Domlur Extension,South,Chikkaballapur,560067,13.114107,77.357736,Bull Temple,1752010882582.0
+1086,Halasuru Extension,Central,Chikkaballapur,560013,12.759532,77.550015,Cubbon Park,1748743919789.0
+1087,Ulsoor Extension,East,Bengaluru Rural,560061,12.800471,77.341444,Phoenix Marketcity,1751003269228.0
+1088,Shivajinagar Extension,West,Chikkaballapur,560034,13.022182,77.676477,Manyata Tech Park,1751619500404.0
+1089,Frazer Town Extension,East,Bengaluru Rural,560019,12.975072,77.585459,ITPL,1752184523550.0
+1090,Cox Town Extension,West,Bengaluru Urban,560089,12.799186,77.578613,Infosys Campus,1750063069119.0
+1091,Richards Town Extension,North,Chikkaballapur,560015,12.74412,77.637659,,1749135237876.0
+1092,Benson Town Extension,North,Ramanagara,560040,13.266212,77.476556,Bangalore Palace,1749087285820.0
+1093,Vasanth Nagar Extension,West,Chikkaballapur,560007,13.233692,77.477698,Tipu Sultan Summer Palace,1751994915388.0
+1094,Sadashivanagar Extension,East,Bengaluru Urban,560016,13.000122,77.335139,,1750543437025.0
+1095,Dollars Colony Extension,West,Ramanagara,560073,12.943025,77.497294,Bangalore Palace,1751749355625.0
+1096,RMV Extension Extension,South,Chikkaballapur,560098,12.941558,77.564045,Innovative Film City,1748860404911.0
+1097,Sanjaynagar Extension,West,Chikkaballapur,560050,12.811293,77.531838,Forum Mall,1751637521385.0
+1098,Mathikere Extension,Central,Bengaluru Urban,560022,13.095925,77.637797,Nandi Hills,1750886467148.0
+1099,Yeshwantpur Extension,North,Bengaluru Urban,560025,13.244701,77.619701,Bagmane Tech Park,1750717715480.0
+1100,Peenya Extension,South,Chikkaballapur,560065,13.209719,77.36677,Tipu Sultan Summer Palace,1748558290931.0
+1101,Nagasandra Extension,Central,Bengaluru Rural,560032,13.169414,77.79795,Cubbon Park,1751942499417.0
+1102,Jalahalli Extension,West,Ramanagara,560052,13.024936,77.589484,Innovative Film City,1750353775522.0
+1103,BEL Layout Extension,South,Chikkaballapur,560004,13.187389,77.485029,ISKCON Temple,1748903434688.0
+1104,Kengeri Extension,West,Bengaluru Rural,560037,12.758021,77.447933,,1749794471115.0
+1105,Uttarahalli Extension,East,Bengaluru Rural,560008,13.040285,77.489774,,1748728063235.0
+1106,Banashankari Extension,Central,Chikkaballapur,560013,12.863625,77.542294,Phoenix Marketcity,1752031922209.0
+1107,Basavanagudi Extension,North,Bengaluru Urban,560026,12.815374,77.652803,ITPL,1751708290354.0
+1108,Hanumanthanagar Extension,West,Chikkaballapur,560015,12.833173,77.485602,Cubbon Park,1750556300806.0
+1109,Wilson Garden Extension,North,Chikkaballapur,560082,12.811844,77.826294,Bagmane Tech Park,1751376321378.0
+1110,Langford Town Extension,North,Bengaluru Rural,560098,13.004424,77.765729,Orion Mall,1750392279210.0
+1111,Richmond Town Extension,North,Bengaluru Rural,560019,12.895583,77.885785,Infosys Campus,1750296802935.0
+1112,Shanthinagar Extension,West,Chikkaballapur,560006,12.672201,77.573391,Nandi Hills,1751281666399.0
+1113,BTM Layout Extension,South,Bengaluru Urban,560008,13.231704,77.583912,Phoenix Marketcity,1749986128461.0
+1114,Bommanahalli Extension,South,Ramanagara,560006,12.76845,77.615054,,1748862123436.0
+1115,Hongasandra Extension,East,Bengaluru Urban,560018,13.106644,77.893893,Bull Temple,1751098642643.0
+1116,Hulimavu Extension,West,Ramanagara,560088,13.238845,77.675702,Forum Mall,1749649382522.0
+1117,Chandapura Extension,South,Ramanagara,560044,12.797974,77.869996,Bangalore Palace,1751253252788.0
+1118,Anekal Extension,North,Chikkaballapur,560001,13.212467,77.698224,Manyata Tech Park,1751751563284.0
+1119,Jigani Extension,East,Bengaluru Urban,560084,13.06236,77.61779,Forum Mall,1751364074233.0
+1120,Bommasandra Extension,North,Ramanagara,560049,13.16808,77.509379,Vidhana Soudha,1749012656716.0
+1121,Hebbagodi Extension,East,Ramanagara,560025,12.938347,77.427512,,1749684263396.0
+1122,KR Puram Extension,Central,Bengaluru Rural,560012,13.161368,77.669742,Ulsoor Lake,1749482930182.0
+1123,Banaswadi Extension,East,Ramanagara,560005,12.840054,77.837305,Bull Temple,1748507446323.0
+1124,HBR Layout Extension,South,Chikkaballapur,560015,13.19355,77.636061,Infosys Campus,1749309036906.0
+1125,Kalyan Nagar Extension,West,Bengaluru Rural,560009,13.024499,77.742184,,1750924515974.0
+1126,Horamavu Extension,South,Ramanagara,560025,13.1802,77.308471,Infosys Campus,1751115870808.0
+1127,Ramamurthy Nagar Extension,Central,Chikkaballapur,560001,13.234334,77.67918,Lalbagh Botanical Garden,1752144099965.0
+1128,Thanisandra Extension,Central,Chikkaballapur,560053,12.836021,77.702704,UB City Mall,1750698401510.0
+1129,Sahakara Nagar Extension,North,Bengaluru Rural,560007,12.83836,77.546637,Vidhana Soudha,1750159821116.0
+1130,Koramangala Layout,South,Ramanagara,560011,13.199659,77.779204,Ulsoor Lake,1751438390241.0
+1131,Whitefield Layout,East,Bengaluru Urban,560032,12.789726,77.492135,,1751162420292.0
+1132,Indiranagar Layout,North,Bengaluru Urban,560062,12.930769,77.309014,Innovative Film City,1752086752596.0
+1133,Jayanagar Layout,Central,Bengaluru Rural,560014,12.955746,77.869882,Innovative Film City,1750708787320.0
+1134,Malleshwaram Layout,South,Bengaluru Urban,560100,13.031579,77.557718,,1750394314747.0
+1135,Electronic City Layout,West,Bengaluru Urban,560011,13.256315,77.844629,Cubbon Park,1751838240027.0
+1136,Hebbal Layout,South,Bengaluru Urban,560057,12.704473,77.661043,ISKCON Temple,1751386917187.0
+1137,Marathahalli Layout,North,Bengaluru Urban,560038,13.181558,77.53561,Orion Mall,1749478008333.0
+1138,Rajajinagar Layout,West,Bengaluru Urban,560059,12.901952,77.771699,ISKCON Temple,1749935441659.0
+1139,Bannerghatta Layout,North,Chikkaballapur,560067,12.868516,77.410089,,1751033057611.0
+1140,HSR Layout Layout,North,Bengaluru Rural,560074,12.747189,77.599939,Manyata Tech Park,1751589032225.0
+1141,Yelahanka Layout,West,Chikkaballapur,560024,12.817491,77.772815,,1749815398975.0
+1142,Sarjapur Layout,West,Chikkaballapur,560066,13.247445,77.747224,Infosys Campus,1751807528529.0
+1143,Vijayanagar Layout,South,Bengaluru Rural,560061,12.856805,77.50034,Vidhana Soudha,1750700221188.0
+1144,JP Nagar Layout,West,Bengaluru Rural,560008,12.814032,77.78611,Lalbagh Botanical Garden,1750289538809.0
+1145,Bellandur Layout,Central,Bengaluru Rural,560026,13.055933,77.415357,,1749290075990.0
+1146,Varthur Layout,East,Chikkaballapur,560077,13.087048,77.805805,Innovative Film City,1751122942846.0
+1147,Brookefield Layout,Central,Chikkaballapur,560043,12.768968,77.567181,Lalbagh Botanical Garden,1750606806033.0
+1148,Mahadevapura Layout,South,Bengaluru Urban,560082,12.805415,77.432764,Ulsoor Lake,1750541589221.0
+1149,Kadugodi Layout,Central,Chikkaballapur,560027,12.911788,77.790251,,1748519286233.0
+1150,Domlur Layout,North,Ramanagara,560004,13.004415,77.380041,Bagmane Tech Park,1751764738057.0
+1151,Halasuru Layout,Central,Bengaluru Urban,560004,12.791074,77.465061,Bannerghatta National Park,1751564180028.0
+1152,Ulsoor Layout,South,Ramanagara,560071,12.819179,77.412193,Bannerghatta National Park,1748911408701.0
+1153,Shivajinagar Layout,North,Bengaluru Rural,560049,13.064522,77.825607,Bull Temple,1749787075883.0
+1154,Frazer Town Layout,East,Bengaluru Rural,560048,13.157293,77.691145,Orion Mall,1752249447030.0
+1155,Cox Town Layout,North,Bengaluru Urban,560019,13.201234,77.373077,Infosys Campus,1750101137430.0
+1156,Richards Town Layout,Central,Ramanagara,560077,12.929324,77.676286,Bagmane Tech Park,1749288987613.0
+1157,Benson Town Layout,West,Ramanagara,560020,12.868208,77.326555,Bangalore Palace,1752133975992.0
+1158,Vasanth Nagar Layout,West,Chikkaballapur,560027,13.107979,77.765399,Cubbon Park,1749195921589.0
+1159,Sadashivanagar Layout,West,Chikkaballapur,560097,13.201053,77.745282,ITPL,1750470812789.0
+1160,Dollars Colony Layout,South,Ramanagara,560092,12.895927,77.711306,Manyata Tech Park,1750511575794.0
+1161,RMV Extension Layout,Central,Chikkaballapur,560082,13.224311,77.64499,,1749419658177.0
+1162,Sanjaynagar Layout,South,Chikkaballapur,560031,12.90914,77.478199,Bagmane Tech Park,1749152008940.0
+1163,Mathikere Layout,Central,Ramanagara,560071,12.722455,77.745574,ITPL,1749986802930.0
+1164,Yeshwantpur Layout,South,Bengaluru Urban,560060,12.978957,77.496424,Orion Mall,1750233238810.0
+1165,Peenya Layout,Central,Chikkaballapur,560041,12.835412,77.309431,Bannerghatta National Park,1751248578007.0
+1166,Nagasandra Layout,North,Ramanagara,560011,12.848311,77.595659,Cubbon Park,1751852100097.0
+1167,Jalahalli Layout,Central,Bengaluru Rural,560013,12.742753,77.510742,Innovative Film City,1749321389517.0
+1168,BEL Layout Layout,Central,Ramanagara,560039,13.118727,77.75569,Bull Temple,1751507512046.0
+1169,Kengeri Layout,West,Bengaluru Rural,560097,13.101311,77.620475,Nandi Hills,1749687316208.0
+1170,Uttarahalli Layout,Central,Chikkaballapur,560052,13.164717,77.749284,,1751286099600.0
+1171,Banashankari Layout,West,Bengaluru Rural,560051,12.808147,77.728602,Ulsoor Lake,1750692253003.0
+1172,Basavanagudi Layout,West,Chikkaballapur,560093,13.160239,77.498996,,1752109490501.0
+1173,Hanumanthanagar Layout,South,Chikkaballapur,560099,13.236758,77.545213,Infosys Campus,1748606096004.0
+1174,Wilson Garden Layout,Central,Bengaluru Rural,560074,13.19585,77.477943,Manyata Tech Park,1751957447434.0
+1175,Langford Town Layout,Central,Ramanagara,560029,12.923088,77.706058,Infosys Campus,1749763732005.0
+1176,Richmond Town Layout,Central,Bengaluru Urban,560073,13.142815,77.847887,Innovative Film City,1750917161275.0
+1177,Shanthinagar Layout,West,Chikkaballapur,560049,12.794123,77.528982,Bull Temple,1750515954519.0
+1178,BTM Layout Layout,North,Ramanagara,560073,13.248763,77.678002,Tipu Sultan Summer Palace,1748924821671.0
+1179,Bommanahalli Layout,West,Bengaluru Rural,560005,13.167485,77.656618,,1749331493080.0
+1180,Hongasandra Layout,North,Chikkaballapur,560037,12.795135,77.469263,Forum Mall,1748723559544.0
+1181,Hulimavu Layout,Central,Bengaluru Urban,560022,12.867663,77.840487,ISKCON Temple,1749031442058.0
+1182,Chandapura Layout,West,Chikkaballapur,560062,13.117486,77.527996,Bull Temple,1749034854908.0
+1183,Anekal Layout,South,Ramanagara,560056,13.162338,77.693476,Bagmane Tech Park,1749809587339.0
+1184,Jigani Layout,West,Bengaluru Rural,560065,13.101663,77.569974,Bangalore Palace,1750391202567.0
+1185,Bommasandra Layout,North,Chikkaballapur,560078,13.156139,77.610114,Manyata Tech Park,1750453363541.0
+1186,Hebbagodi Layout,East,Bengaluru Urban,560095,12.726262,77.682379,UB City Mall,1751484636628.0
+1187,KR Puram Layout,Central,Chikkaballapur,560079,13.165658,77.804506,Tipu Sultan Summer Palace,1752342118619.0
+1188,Banaswadi Layout,West,Chikkaballapur,560059,12.902399,77.690048,ISKCON Temple,1750167090029.0
+1189,HBR Layout Layout,North,Bengaluru Rural,560021,12.835866,77.67145,Cubbon Park,1751474876115.0
+1190,Kalyan Nagar Layout,South,Chikkaballapur,560053,13.267034,77.626294,Cubbon Park,1751721204844.0
+1191,Horamavu Layout,North,Ramanagara,560053,12.942162,77.44626,Forum Mall,1748591552423.0
+1192,Ramamurthy Nagar Layout,North,Chikkaballapur,560049,12.877795,77.534205,Lalbagh Botanical Garden,1748522916636.0
+1193,Thanisandra Layout,Central,Bengaluru Urban,560091,13.221882,77.490866,Manyata Tech Park,1750458313233.0
+1194,Sahakara Nagar Layout,North,Bengaluru Urban,560071,13.065814,77.722749,Manyata Tech Park,1752000505796.0
+1195,Koramangala Colony,Central,Bengaluru Rural,560022,13.174698,77.658793,ISKCON Temple,1750773120705.0
+1196,Whitefield Colony,East,Bengaluru Rural,560010,13.074435,77.301326,Forum Mall,1750014771916.0
+1197,Indiranagar Colony,South,Bengaluru Rural,560092,12.692267,77.699626,Lalbagh Botanical Garden,1752069545045.0
+1198,Jayanagar Colony,West,Bengaluru Urban,560050,13.085808,77.560992,Lalbagh Botanical Garden,1751794274377.0
+1199,Malleshwaram Colony,East,Bengaluru Rural,560032,12.896387,77.437724,,1750287913558.0
+1200,Electronic City Colony,North,Bengaluru Urban,560044,13.163916,77.702576,,1752266189791.0
+1201,Hebbal Colony,North,Bengaluru Rural,560093,12.771828,77.544008,,1749881861904.0
+1202,Marathahalli Colony,Central,Bengaluru Rural,560080,12.795872,77.619622,ISKCON Temple,1749474985368.0
+1203,Rajajinagar Colony,South,Bengaluru Urban,560046,12.865621,77.303597,Vidhana Soudha,1750148343978.0
+1204,Bannerghatta Colony,South,Chikkaballapur,560029,12.71121,77.783651,UB City Mall,1748665516346.0
+1205,HSR Layout Colony,North,Bengaluru Rural,560053,12.852521,77.653921,ISKCON Temple,1751537097821.0
+1206,Yelahanka Colony,West,Bengaluru Rural,560033,13.247021,77.65452,Phoenix Marketcity,1751388360548.0
+1207,Sarjapur Colony,South,Ramanagara,560023,13.052812,77.82498,Manyata Tech Park,1748766768212.0
+1208,Vijayanagar Colony,Central,Bengaluru Urban,560078,13.218862,77.563947,Ulsoor Lake,1750638972616.0
+1209,JP Nagar Colony,West,Bengaluru Urban,560030,12.684328,77.749965,,1749492114465.0
+1210,Bellandur Colony,East,Bengaluru Rural,560080,12.719234,77.377133,Bull Temple,1749128220194.0
+1211,Varthur Colony,East,Bengaluru Rural,560083,12.694344,77.848645,Forum Mall,1751651878754.0
+1212,Brookefield Colony,Central,Bengaluru Rural,560036,12.862123,77.766783,,1751877468216.0
+1213,Mahadevapura Colony,East,Ramanagara,560097,12.685816,77.802761,Ulsoor Lake,1749360779150.0
+1214,Kadugodi Colony,West,Bengaluru Urban,560086,13.264626,77.775471,Ulsoor Lake,1751088411525.0
+1215,Domlur Colony,East,Ramanagara,560024,12.937017,77.298226,Cubbon Park,1749303432812.0
+1216,Halasuru Colony,North,Bengaluru Rural,560027,12.746937,77.398805,Bull Temple,1749491744264.0
+1217,Ulsoor Colony,West,Bengaluru Urban,560055,13.106593,77.481478,Ulsoor Lake,1750297938190.0
+1218,Shivajinagar Colony,South,Bengaluru Rural,560039,12.842812,77.563563,Bannerghatta National Park,1752180889425.0
+1219,Frazer Town Colony,East,Bengaluru Urban,560047,12.910547,77.39526,ITPL,1751094128226.0
+1220,Cox Town Colony,East,Bengaluru Rural,560062,12.683487,77.523452,Nandi Hills,1751033093060.0
+1221,Richards Town Colony,West,Bengaluru Rural,560071,13.107589,77.448975,Forum Mall,1749693245336.0
+1222,Benson Town Colony,East,Chikkaballapur,560010,12.87154,77.723518,Bull Temple,1748494755333.0
+1223,Vasanth Nagar Colony,North,Ramanagara,560063,12.914333,77.544092,UB City Mall,1750126228160.0
+1224,Sadashivanagar Colony,East,Ramanagara,560083,13.264113,77.337341,ISKCON Temple,1750129615119.0
+1225,Dollars Colony Colony,West,Bengaluru Rural,560025,13.129371,77.868858,UB City Mall,1750665551242.0
+1226,RMV Extension Colony,East,Ramanagara,560090,12.706223,77.5258,Ulsoor Lake,1749517697645.0
+1227,Sanjaynagar Colony,East,Bengaluru Urban,560047,13.050172,77.700455,Bangalore Palace,1749599206796.0
+1228,Mathikere Colony,West,Chikkaballapur,560088,12.76002,77.443049,Tipu Sultan Summer Palace,1748529788672.0
+1229,Yeshwantpur Colony,North,Bengaluru Urban,560083,13.098566,77.525209,Cubbon Park,1750703899629.0
+1230,Peenya Colony,South,Chikkaballapur,560022,13.16945,77.446323,Infosys Campus,1751304976084.0
+1231,Nagasandra Colony,East,Ramanagara,560094,12.918565,77.82044,Cubbon Park,1748946128549.0
+1232,Jalahalli Colony,West,Ramanagara,560019,12.833013,77.420315,Nandi Hills,1748504374993.0
+1233,BEL Layout Colony,South,Chikkaballapur,560001,12.729722,77.758846,Orion Mall,1751287947132.0
+1234,Kengeri Colony,Central,Chikkaballapur,560022,12.777441,77.40644,,1750566178173.0
+1235,Uttarahalli Colony,South,Bengaluru Urban,560058,13.011855,77.422144,Tipu Sultan Summer Palace,1751952195721.0
+1236,Banashankari Colony,South,Ramanagara,560053,12.936038,77.842383,,1751210261689.0
+1237,Basavanagudi Colony,South,Bengaluru Urban,560038,12.723024,77.369409,,1748604217280.0
+1238,Hanumanthanagar Colony,West,Bengaluru Rural,560062,12.962717,77.75092,,1749619608115.0
+1239,Wilson Garden Colony,North,Bengaluru Urban,560013,12.798241,77.769672,ITPL,1751746833346.0
+1240,Langford Town Colony,Central,Chikkaballapur,560061,13.125747,77.657223,Innovative Film City,1749830675904.0
+1241,Richmond Town Colony,South,Ramanagara,560086,12.910683,77.661085,Innovative Film City,1751939704162.0
+1242,Shanthinagar Colony,North,Bengaluru Urban,560059,13.193925,77.535685,Bangalore Palace,1748587096578.0
+1243,BTM Layout Colony,West,Bengaluru Urban,560068,12.839281,77.714159,UB City Mall,1750417773373.0
+1244,Bommanahalli Colony,West,Chikkaballapur,560066,12.919476,77.407361,Innovative Film City,1748548226604.0
+1245,Hongasandra Colony,Central,Bengaluru Urban,560095,12.866915,77.561184,Phoenix Marketcity,1751651659715.0
+1246,Hulimavu Colony,West,Bengaluru Urban,560045,12.92835,77.85349,ISKCON Temple,1751630498891.0
+1247,Chandapura Colony,East,Ramanagara,560078,12.788646,77.380497,Bagmane Tech Park,1751847756353.0
+1248,Anekal Colony,West,Bengaluru Urban,560017,12.970355,77.346854,Infosys Campus,1752233976291.0
+1249,Jigani Colony,East,Bengaluru Rural,560058,13.244631,77.583901,Ulsoor Lake,1749385790420.0
+1250,Bommasandra Colony,South,Bengaluru Urban,560014,12.932536,77.724059,Innovative Film City,1752353645872.0
+1251,Hebbagodi Colony,East,Ramanagara,560029,13.103105,77.69416,ISKCON Temple,1751334999245.0
+1252,KR Puram Colony,South,Chikkaballapur,560012,13.148924,77.494281,Bagmane Tech Park,1751768193992.0
+1253,Banaswadi Colony,West,Bengaluru Urban,560083,12.877535,77.8407,Phoenix Marketcity,1751285363494.0
+1254,HBR Layout Colony,West,Chikkaballapur,560030,12.805731,77.364014,,1748859650920.0
+1255,Kalyan Nagar Colony,Central,Bengaluru Rural,560096,13.236805,77.638303,,1749822723724.0
+1256,Horamavu Colony,East,Bengaluru Urban,560040,12.708731,77.615962,Orion Mall,1749849656178.0
+1257,Ramamurthy Nagar Colony,Central,Bengaluru Rural,560067,13.069846,77.649066,,1748516264404.0
+1258,Thanisandra Colony,West,Chikkaballapur,560041,12.75842,77.860334,Manyata Tech Park,1751397295836.0
+1259,Sahakara Nagar Colony,East,Bengaluru Rural,560077,12.841636,77.742836,Lalbagh Botanical Garden,1751048971352.0
+1260,Koramangala Nagar,Central,Ramanagara,560065,13.265801,77.368678,Bagmane Tech Park,1750531008760.0
+1261,Whitefield Nagar,South,Chikkaballapur,560038,13.094084,77.520625,Innovative Film City,1749132651097.0
+1262,Indiranagar Nagar,South,Bengaluru Rural,560090,13.113035,77.848495,Manyata Tech Park,1751600939724.0
+1263,Jayanagar Nagar,East,Ramanagara,560085,13.219026,77.390116,,1750161653697.0
+1264,Malleshwaram Nagar,Central,Chikkaballapur,560087,12.955653,77.503584,Cubbon Park,1750743874575.0
+1265,Electronic City Nagar,Central,Ramanagara,560090,13.225438,77.715265,ISKCON Temple,1749039014168.0
+1266,Hebbal Nagar,Central,Bengaluru Urban,560091,12.854044,77.68738,Forum Mall,1751465906216.0
+1267,Marathahalli Nagar,East,Ramanagara,560019,12.79746,77.777215,Vidhana Soudha,1750032547856.0
+1268,Rajajinagar Nagar,West,Bengaluru Urban,560087,13.1429,77.809658,Orion Mall,1751394995168.0
+1269,Bannerghatta Nagar,South,Bengaluru Urban,560013,12.88495,77.578925,ISKCON Temple,1750690577230.0
+1270,HSR Layout Nagar,Central,Chikkaballapur,560020,13.047784,77.536996,,1749511266170.0
+1271,Yelahanka Nagar,East,Chikkaballapur,560039,13.08439,77.867333,Phoenix Marketcity,1751809049545.0
+1272,Sarjapur Nagar,North,Chikkaballapur,560084,12.900861,77.674,Vidhana Soudha,1748992197731.0
+1273,Vijayanagar Nagar,North,Bengaluru Urban,560016,12.965131,77.695875,Vidhana Soudha,1750997303652.0
+1274,JP Nagar Nagar,West,Chikkaballapur,560036,13.087836,77.351332,Phoenix Marketcity,1750556386549.0
+1275,Bellandur Nagar,East,Ramanagara,560074,12.746742,77.489737,Infosys Campus,1749270895845.0
+1276,Varthur Nagar,East,Bengaluru Urban,560051,13.005236,77.61645,Manyata Tech Park,1748751384412.0
+1277,Brookefield Nagar,West,Bengaluru Urban,560097,13.123393,77.874009,Tipu Sultan Summer Palace,1752179076600.0
+1278,Mahadevapura Nagar,West,Bengaluru Rural,560001,13.004433,77.774908,,1749030060471.0
+1279,Kadugodi Nagar,West,Bengaluru Rural,560084,12.768326,77.632098,Lalbagh Botanical Garden,1748840198580.0
+1280,Domlur Nagar,North,Ramanagara,560047,13.251366,77.397562,Vidhana Soudha,1749543399674.0
+1281,Halasuru Nagar,Central,Bengaluru Urban,560067,13.214372,77.470638,Bangalore Palace,1750955303075.0
+1282,Ulsoor Nagar,East,Ramanagara,560067,13.21807,77.892678,ITPL,1749378053806.0
+1283,Shivajinagar Nagar,North,Bengaluru Urban,560031,12.69364,77.3796,Bull Temple,1749053218989.0
+1284,Frazer Town Nagar,West,Bengaluru Rural,560076,12.887039,77.371695,Cubbon Park,1750838381808.0
+1285,Cox Town Nagar,Central,Ramanagara,560049,13.061461,77.392592,Bannerghatta National Park,1751382455627.0
+1286,Richards Town Nagar,East,Bengaluru Rural,560069,12.793858,77.672341,Bull Temple,1751545317786.0
+1287,Benson Town Nagar,Central,Bengaluru Rural,560054,13.164541,77.484416,Phoenix Marketcity,1748588081996.0
+1288,Vasanth Nagar Nagar,West,Bengaluru Rural,560010,12.833675,77.613482,Orion Mall,1748760093302.0
+1289,Sadashivanagar Nagar,Central,Bengaluru Urban,560047,13.217147,77.761443,,1751904602090.0
+1290,Dollars Colony Nagar,South,Ramanagara,560002,12.730368,77.882291,ISKCON Temple,1751838615290.0
+1291,RMV Extension Nagar,North,Bengaluru Rural,560068,13.108596,77.47853,Manyata Tech Park,1748887143578.0
+1292,Sanjaynagar Nagar,West,Ramanagara,560090,13.014895,77.463798,ISKCON Temple,1752327539877.0
+1293,Mathikere Nagar,North,Bengaluru Rural,560041,13.239506,77.528338,Infosys Campus,1750846211885.0
+1294,Yeshwantpur Nagar,West,Chikkaballapur,560062,13.026986,77.450037,Bangalore Palace,1751301011316.0
+1295,Peenya Nagar,South,Bengaluru Rural,560049,13.012136,77.455022,UB City Mall,1751515499741.0
+1296,Nagasandra Nagar,South,Chikkaballapur,560091,12.946272,77.557976,Forum Mall,1750633858203.0
+1297,Jalahalli Nagar,Central,Ramanagara,560055,12.983957,77.72568,Ulsoor Lake,1749787570039.0
+1298,BEL Layout Nagar,North,Ramanagara,560053,13.133947,77.801747,Cubbon Park,1751611924384.0
+1299,Kengeri Nagar,South,Bengaluru Urban,560022,13.01679,77.345351,Manyata Tech Park,1751948623561.0
+1300,Uttarahalli Nagar,North,Chikkaballapur,560087,12.976809,77.733078,ITPL,1751419375986.0
+1301,Banashankari Nagar,West,Bengaluru Urban,560052,12.67994,77.40871,Vidhana Soudha,1751544094154.0
+1302,Basavanagudi Nagar,East,Ramanagara,560032,13.268133,77.691304,ITPL,1751414893078.0
+1303,Hanumanthanagar Nagar,West,Bengaluru Urban,560078,12.940791,77.395719,ITPL,1752358585530.0
+1304,Wilson Garden Nagar,South,Bengaluru Rural,560010,12.891831,77.374591,Lalbagh Botanical Garden,1750292378306.0
+1305,Langford Town Nagar,East,Chikkaballapur,560022,12.89557,77.36254,Ulsoor Lake,1752049037717.0
+1306,Richmond Town Nagar,West,Bengaluru Urban,560038,12.851107,77.470727,Bagmane Tech Park,1750167391366.0
+1307,Shanthinagar Nagar,South,Ramanagara,560083,12.980917,77.830651,Manyata Tech Park,1748723746583.0
+1308,BTM Layout Nagar,Central,Bengaluru Urban,560079,12.947812,77.47361,,1749978843261.0
+1309,Bommanahalli Nagar,South,Chikkaballapur,560046,12.676918,77.553082,ITPL,1750685781551.0
+1310,Hongasandra Nagar,South,Chikkaballapur,560016,13.219465,77.298746,Bannerghatta National Park,1749447871645.0
+1311,Hulimavu Nagar,East,Chikkaballapur,560048,12.851171,77.551605,Bannerghatta National Park,1748943641409.0
+1312,Chandapura Nagar,East,Chikkaballapur,560021,12.755525,77.742855,,1752271731145.0
+1313,Anekal Nagar,South,Bengaluru Urban,560025,12.84254,77.374808,Innovative Film City,1752346556151.0
+1314,Jigani Nagar,North,Bengaluru Rural,560086,12.790995,77.582177,Bannerghatta National Park,1748987009087.0
+1315,Bommasandra Nagar,East,Chikkaballapur,560071,12.968941,77.703642,,1751702706560.0
+1316,Hebbagodi Nagar,East,Chikkaballapur,560017,12.73744,77.359328,,1749144847760.0
+1317,KR Puram Nagar,Central,Bengaluru Urban,560099,13.082263,77.325824,Orion Mall,1751041268364.0
+1318,Banaswadi Nagar,North,Chikkaballapur,560062,12.84528,77.586158,Ulsoor Lake,1751129428333.0
+1319,HBR Layout Nagar,South,Bengaluru Rural,560032,12.840283,77.363612,Ulsoor Lake,1751338667476.0
+1320,Kalyan Nagar Nagar,East,Bengaluru Rural,560061,13.095477,77.780571,ITPL,1751101456441.0
+1321,Horamavu Nagar,South,Bengaluru Rural,560076,13.048945,77.383836,,1750200298065.0
+1322,Ramamurthy Nagar Nagar,North,Ramanagara,560025,13.229059,77.550382,Cubbon Park,1752189155473.0
+1323,Thanisandra Nagar,North,Chikkaballapur,560053,12.986583,77.714695,Ulsoor Lake,1749920672881.0
+1324,Sahakara Nagar Nagar,East,Chikkaballapur,560008,12.977518,77.680924,Bannerghatta National Park,1750038347676.0
+1325,Koramangala Road Area,Central,Ramanagara,560092,12.922445,77.486505,,1748652417484.0
+1326,Whitefield Road Area,North,Bengaluru Urban,560085,13.118453,77.421787,ISKCON Temple,1750327533732.0
+1327,Indiranagar Road Area,South,Ramanagara,560063,12.889749,77.477214,,1748535476039.0
+1328,Jayanagar Road Area,West,Bengaluru Rural,560043,12.887941,77.780621,Bagmane Tech Park,1750748245252.0
+1329,Malleshwaram Road Area,West,Ramanagara,560031,13.061749,77.42062,ISKCON Temple,1749037230538.0
+1330,Electronic City Road Area,West,Bengaluru Urban,560006,13.023537,77.841906,Bull Temple,1749305417332.0
+1331,Hebbal Road Area,East,Bengaluru Urban,560010,13.236691,77.666006,Manyata Tech Park,1751745218626.0
+1332,Marathahalli Road Area,South,Bengaluru Rural,560006,12.748299,77.545528,Infosys Campus,1749968611929.0
+1333,Thiruvananthapuram,Central,Palakkad,690640,10.980896,76.51761,,1750276409152.0
+1334,Kochi,West,Malappuram,670717,10.650661,76.135589,Kumarakom Bird Sanctuary,1748671985743.0
+1335,Kozhikode,West,Thiruvananthapuram,692735,10.664615,76.45982,Athirapally Falls,1752214519864.0
+1336,Thrissur,West,Ernakulam,675424,10.813147,76.276667,Sabarimala Temple,1750198433165.0
+1337,Kannur,West,Kannur,676781,10.66094,76.067102,Padmanabhaswamy Temple,1752252742033.0
+1338,Kollam,West,Palakkad,686510,10.975152,76.286144,Palakkad Fort,1749749672328.0
+1339,Alappuzha,Central,Malappuram,673903,10.653165,75.998467,Marine Drive Kochi,1751223926998.0
+1340,Palakkad,South,Kannur,674358,10.712761,76.445473,Palakkad Fort,1752013320171.0
+1341,Malappuram,South,Malappuram,673808,10.55134,76.179577,Chembra Peak,1749870782645.0
+1342,Kottayam,North,Wayanad,687999,10.708923,76.051267,Kumarakom Bird Sanctuary,1749871097304.0
+1343,Munnar,North,Idukki,670342,11.044859,76.102668,Ashtamudi Lake,1749576256697.0
+1344,Wayanad,North,Malappuram,691539,11.137757,76.438012,Thrissur Pooram Ground,1751580352787.0
+1345,Pathanamthitta,East,Idukki,678433,11.072515,76.351683,Idukki Arch Dam,1749424437466.0
+1346,Kasaragod,Central,Kannur,676683,10.899498,76.45574,St. Angelo Fort,1750392595547.0
+1347,Attingal,South,Wayanad,693799,10.810842,76.060101,Varkala Cliff,1749256394723.0
+1348,Neyyattinkara,East,Kozhikode,675771,10.663816,76.265411,Kumarakom Bird Sanctuary,1748567197488.0
+1349,Nedumangad,Central,Kozhikode,675824,11.041,76.38352,St. Angelo Fort,1748786246771.0
+1350,Varkala,East,Thrissur,684911,11.095979,76.553331,,1750739296662.0
+1351,Kovalam,South,Wayanad,694591,11.035296,76.333076,Padmanabhaswamy Temple,1748949398927.0
+1352,Kazhakkoottam,North,Pathanamthitta,691119,11.111307,76.050407,Kottakkunnu Park,1749089415256.0
+1353,Technopark,West,Thiruvananthapuram,670308,11.125071,76.034903,Eravikulam National Park,1752139205421.0
+1354,Peroorkada,North,Thrissur,674563,10.838755,76.308811,Ashtamudi Lake,1749797008486.0
+1355,Kowdiar,Central,Palakkad,675064,10.696785,76.297216,Athirapally Falls,1749005405335.0
+1356,Sasthamangalam,North,Kasaragod,671460,10.612189,76.149143,Bekal Fort,1749085976803.0
+1357,Palarivattom,North,Thrissur,670787,10.686505,76.20233,Kumarakom Bird Sanctuary,1749446966059.0
+1358,Edapally,East,Idukki,693425,11.044171,76.038545,Thrissur Pooram Ground,1749441116616.0
+1359,Kakkanad,North,Kannur,681709,10.596274,76.171335,Kozhikode Beach,1752323314715.0
+1360,Aluva,North,Kottayam,674952,10.657341,76.289388,Bekal Fort,1749121990143.0
+1361,Kalamassery,Central,Kottayam,679405,10.759531,76.033454,Chembra Peak,1749616688502.0
+1362,Muvattupuzha,North,Pathanamthitta,670072,11.067528,76.55793,St. Angelo Fort,1749852289059.0
+1363,Angamaly,South,Alappuzha,684638,10.983306,76.442428,Kozhikode Beach,1748962835812.0
+1364,Perumbavoor,West,Alappuzha,693813,10.717586,76.025368,Ashtamudi Lake,1751773339503.0
+1365,Kothamangalam,East,Kollam,680464,10.847024,76.259873,Eravikulam National Park,1749070455861.0
+1366,Thodupuzha,South,Alappuzha,683719,10.880104,76.294348,Athirapally Falls,1752004704178.0
+1367,Manjeri,South,Alappuzha,672740,10.899078,76.224204,Palakkad Fort,1751496562806.0
+1368,Tirur,North,Thrissur,681853,10.55222,76.567443,,1750875000084.0
+1369,Kondotty,East,Kozhikode,673610,10.586246,76.180709,St. Angelo Fort,1749742515231.0
+1370,Perinthalmanna,East,Kozhikode,688072,11.133592,76.518872,Palakkad Fort,1748716741198.0
+1371,Nilambur,South,Ernakulam,692800,10.972878,76.197576,,1750300910165.0
+1372,Irinjalakuda,Central,Thiruvananthapuram,692984,10.614106,76.320064,Ashtamudi Lake,1748606446731.0
+1373,Chalakudy,South,Kollam,674630,10.597896,76.017339,Bekal Fort,1749119830571.0
+1374,Kodungallur,South,Palakkad,694365,10.634567,76.28757,Varkala Cliff,1750244275587.0
+1375,Guruvayur,Central,Palakkad,691131,10.967648,76.143161,Marine Drive Kochi,1751071705851.0
+1376,Kunnamkulam,South,Malappuram,675255,10.557021,76.470708,Idukki Arch Dam,1750856881556.0
+1377,Thalassery,Central,Kottayam,686446,10.73412,76.107489,Kottakkunnu Park,1748871664371.0
+1378,Payyannur,West,Alappuzha,674101,10.996381,76.211341,,1750161676851.0
+1379,Mattannur,South,Kasaragod,694445,11.136092,76.33415,,1751450749575.0
+1380,Kuthuparamba,East,Palakkad,680263,10.94212,76.21416,Marine Drive Kochi,1751927115857.0
+1381,Iritty,Central,Idukki,683901,10.667338,76.036141,,1751067482033.0
+1382,Kanhangad,Central,Thiruvananthapuram,677849,10.719824,76.296041,,1751041371185.0
+1383,Hosdurg,North,Pathanamthitta,680130,10.663146,76.092136,Palakkad Fort,1749632867809.0
+1384,Nileshwar,North,Kottayam,688508,10.577425,76.562996,Marine Drive Kochi,1749827912065.0
+1385,Kayamkulam,North,Kannur,670278,11.138825,76.422108,Kovalam Beach,1749313819144.0
+1386,Mavelikkara,Central,Pathanamthitta,682801,10.985913,76.55541,Thrissur Pooram Ground,1749899800789.0
+1387,Chengannur,East,Wayanad,686502,10.611102,76.455597,Periyar Wildlife Sanctuary,1751895891603.0
+1388,Tiruvalla,East,Palakkad,689214,11.071787,75.993545,Idukki Arch Dam,1748815040928.0
+1389,Adoor,North,Wayanad,677589,11.081141,76.455586,Ashtamudi Lake,1750631241133.0
+1390,Pala,West,Wayanad,689948,10.941337,76.529236,St. Angelo Fort,1749932882867.0
+1391,Changanacherry,Central,Kollam,690430,11.064072,76.229641,Sabarimala Temple,1749503772351.0
+1392,Ettumanoor,South,Kottayam,689887,10.595499,76.062541,Varkala Cliff,1748895155752.0
+1393,Vaikom,North,Kozhikode,680144,10.878782,76.552468,Kozhikode Beach,1750619611846.0
+1394,Erattupetta,North,Palakkad,680280,10.652331,76.148465,,1750952898565.0
+1395,Kalpetta,Central,Kollam,672924,10.59318,76.397493,Varkala Cliff,1749576424585.0
+1396,Mananthavady,East,Idukki,674603,11.114398,76.554108,Chembra Peak,1752166190899.0
+1397,Sulthan Bathery,Central,Alappuzha,683404,11.064701,76.521384,,1750051903101.0
+1398,Thiruvananthapuram Extension,West,Kasaragod,690468,11.121727,76.19531,Kovalam Beach,1750409931613.0
+1399,Kochi Extension,Central,Idukki,671399,10.922868,76.35742,Palakkad Fort,1751482183155.0
+1400,Kozhikode Extension,West,Thiruvananthapuram,675065,11.062336,76.145496,Sabarimala Temple,1752143968479.0
+1401,Thrissur Extension,North,Thrissur,682722,11.074995,76.37259,Idukki Arch Dam,1751236249826.0
+1402,Kannur Extension,West,Kasaragod,685233,10.615971,76.079264,,1750181665259.0
+1403,Kollam Extension,East,Thrissur,683158,10.747732,76.161471,Varkala Cliff,1749390061160.0
+1404,Alappuzha Extension,East,Ernakulam,679122,10.823247,76.298149,St. Angelo Fort,1751226508434.0
+1405,Palakkad Extension,South,Kollam,688619,10.569294,76.331746,Chembra Peak,1751867930631.0
+1406,Malappuram Extension,East,Palakkad,676994,10.582947,76.491912,Bekal Fort,1749635788822.0
+1407,Kottayam Extension,Central,Idukki,675771,10.600655,76.012655,Kumarakom Bird Sanctuary,1752229638863.0
+1408,Munnar Extension,East,Kasaragod,683754,10.865367,76.372887,Marine Drive Kochi,1748873832174.0
+1409,Wayanad Extension,East,Kollam,694681,10.728643,76.090263,Varkala Cliff,1750519054462.0
+1410,Pathanamthitta Extension,West,Wayanad,675266,11.129854,76.23317,Periyar Wildlife Sanctuary,1750148134844.0
+1411,Kasaragod Extension,North,Malappuram,689567,10.669636,76.404734,St. Angelo Fort,1749867220814.0
+1412,Attingal Extension,Central,Thiruvananthapuram,674932,11.088401,76.531392,Eravikulam National Park,1748964737820.0
+1413,Neyyattinkara Extension,East,Kannur,687063,10.983872,76.564043,St. Angelo Fort,1751201067917.0
+1414,Nedumangad Extension,East,Idukki,688953,10.608968,76.102274,Bekal Fort,1751468013165.0
+1415,Varkala Extension,West,Pathanamthitta,675443,10.911066,76.100782,Alappuzha Beach,1751395781060.0
+1416,Kovalam Extension,West,Thiruvananthapuram,682133,11.038768,75.980815,Kovalam Beach,1751994599458.0
+1417,Kazhakkoottam Extension,North,Wayanad,686356,10.939847,76.244698,Chembra Peak,1752033831170.0
+1418,Technopark Extension,West,Alappuzha,687144,11.134942,76.172596,Idukki Arch Dam,1750316693630.0
+1419,Peroorkada Extension,Central,Kozhikode,688113,10.907435,76.296758,Bekal Fort,1751200269842.0
+1420,Kowdiar Extension,Central,Wayanad,690329,11.113241,76.51463,,1748853125806.0
+1421,Sasthamangalam Extension,North,Ernakulam,691287,10.560356,76.530598,,1751697783561.0
+1422,Palarivattom Extension,West,Malappuram,673268,10.930615,76.273117,Kumarakom Bird Sanctuary,1752134846220.0
+1423,Edapally Extension,East,Thrissur,677304,11.016628,76.302053,,1752154763600.0
+1424,Kakkanad Extension,East,Ernakulam,681489,11.13107,76.519518,Sabarimala Temple,1748509463797.0
+1425,Aluva Extension,Central,Pathanamthitta,677338,10.855036,76.131665,Kumarakom Bird Sanctuary,1752078062104.0
+1426,Kalamassery Extension,East,Idukki,677916,10.552995,76.516535,,1748589529226.0
+1427,Muvattupuzha Extension,South,Pathanamthitta,682269,11.054962,76.282478,Eravikulam National Park,1749916000321.0
+1428,Angamaly Extension,South,Kottayam,684091,10.695599,76.555194,Sabarimala Temple,1752035394751.0
+1429,Perumbavoor Extension,North,Pathanamthitta,688936,10.807961,76.534735,Ashtamudi Lake,1750208182986.0
+1430,Kothamangalam Extension,Central,Malappuram,675192,10.812941,76.030847,Kovalam Beach,1748985206998.0
+1431,Thodupuzha Extension,West,Pathanamthitta,682846,11.056318,76.347491,Athirapally Falls,1749159928129.0
+1432,Manjeri Extension,Central,Thrissur,673056,10.606459,76.233553,Periyar Wildlife Sanctuary,1749134138801.0
+1433,Tirur Extension,North,Kottayam,693186,10.876703,76.55454,Padmanabhaswamy Temple,1751665124405.0
+1434,Kondotty Extension,South,Palakkad,690791,10.929401,76.185973,Palakkad Fort,1749752072470.0
+1435,Perinthalmanna Extension,South,Malappuram,678037,10.986288,76.455358,Kottakkunnu Park,1751308290250.0
+1436,Nilambur Extension,North,Kannur,672719,11.111486,76.347563,Periyar Wildlife Sanctuary,1752200274875.0
+1437,Irinjalakuda Extension,North,Ernakulam,685045,11.106819,76.044711,,1749602058557.0
+1438,Chalakudy Extension,South,Ernakulam,672536,10.847047,76.187938,Sabarimala Temple,1748909181741.0
+1439,Kodungallur Extension,East,Pathanamthitta,670720,10.798747,76.26301,Alappuzha Beach,1751428887412.0
+1440,Guruvayur Extension,East,Alappuzha,680276,10.930631,76.241627,Kumarakom Bird Sanctuary,1748520352210.0
+1441,Kunnamkulam Extension,South,Idukki,688590,10.929228,76.483985,,1749949159677.0
+1442,Thalassery Extension,Central,Palakkad,690120,10.910496,75.974109,Kottakkunnu Park,1748999040599.0
+1443,Payyannur Extension,South,Kottayam,670969,10.872073,76.281897,Alappuzha Beach,1752199996580.0
+1444,Mattannur Extension,Central,Ernakulam,677110,10.568199,76.054239,,1751447206775.0
+1445,Kuthuparamba Extension,South,Kannur,678968,10.839445,76.543038,Athirapally Falls,1751276794559.0
+1446,Iritty Extension,Central,Palakkad,694419,11.035907,76.232737,Alappuzha Beach,1749550941917.0
+1447,Kanhangad Extension,South,Thrissur,692514,11.058121,76.401538,Thrissur Pooram Ground,1750983550155.0
+1448,Hosdurg Extension,West,Kannur,675429,11.02696,76.543357,Idukki Arch Dam,1750296737949.0
+1449,Nileshwar Extension,West,Wayanad,678903,11.040035,76.344847,Bekal Fort,1749334594191.0
+1450,Kayamkulam Extension,West,Kollam,682254,11.089237,76.462705,Marine Drive Kochi,1750673060782.0
+1451,Mavelikkara Extension,Central,Kottayam,683429,10.726584,76.467112,Kovalam Beach,1749989716571.0
+1452,Chengannur Extension,East,Thiruvananthapuram,673757,10.658443,76.164709,Chembra Peak,1749530433420.0
+1453,Tiruvalla Extension,North,Thrissur,691528,10.773496,76.058124,Padmanabhaswamy Temple,1749845129940.0
+1454,Adoor Extension,North,Wayanad,680777,10.678763,76.311582,Palakkad Fort,1750889027961.0
+1455,Pala Extension,North,Alappuzha,679294,10.911581,76.287457,,1749671009083.0
+1456,Changanacherry Extension,West,Pathanamthitta,691999,10.595395,76.506698,Bekal Fort,1749841668842.0
+1457,Ettumanoor Extension,Central,Thrissur,676460,10.580296,76.267461,,1749655405399.0
+1458,Vaikom Extension,East,Ernakulam,674067,10.822171,76.331958,Palakkad Fort,1750952478519.0
+1459,Erattupetta Extension,North,Kannur,670585,10.9367,76.484762,Idukki Arch Dam,1749698141894.0
+1460,Kalpetta Extension,South,Kasaragod,683200,10.572705,76.29118,Eravikulam National Park,1751246090424.0
+1461,Mananthavady Extension,North,Ernakulam,685398,10.607572,76.452608,Kottakkunnu Park,1749839119227.0
+1462,Sulthan Bathery Extension,Central,Alappuzha,672614,10.88437,76.159005,Sabarimala Temple,1749758606415.0
+1463,Thiruvananthapuram Layout,East,Palakkad,691008,11.130792,76.043948,Thrissur Pooram Ground,1748602591798.0
+1464,Kochi Layout,South,Thiruvananthapuram,670341,10.633741,76.567224,Bekal Fort,1749448928295.0
+1465,Kozhikode Layout,South,Ernakulam,676264,10.984965,76.458469,Athirapally Falls,1748498022966.0
+1466,Thrissur Layout,North,Kannur,671412,10.616982,76.539387,,1749891257155.0
+1467,Kannur Layout,West,Pathanamthitta,682438,10.712447,76.073303,,1750455464640.0
+1468,Kollam Layout,North,Kozhikode,680464,11.067637,76.422921,Bekal Fort,1751212280334.0
+1469,Alappuzha Layout,East,Idukki,674010,10.863558,76.115414,Varkala Cliff,1749681717020.0
+1470,Palakkad Layout,Central,Pathanamthitta,693949,10.840124,76.02618,Kozhikode Beach,1749992965099.0
+1471,Malappuram Layout,West,Kasaragod,677943,10.946188,76.412261,Kozhikode Beach,1748799542735.0
+1472,Kottayam Layout,East,Thiruvananthapuram,676963,10.558377,76.100781,Alappuzha Beach,1750571221807.0
+1473,Munnar Layout,North,Kollam,676838,11.038897,76.428062,Eravikulam National Park,1751743070886.0
+1474,Wayanad Layout,Central,Wayanad,684878,10.943674,76.479784,,1749035405632.0
+1475,Pathanamthitta Layout,South,Kollam,682635,11.135539,76.491815,Sabarimala Temple,1749284054039.0
+1476,Kasaragod Layout,North,Kannur,683864,10.649018,76.155388,Thrissur Pooram Ground,1749109404586.0
+1477,Attingal Layout,East,Ernakulam,694414,10.61662,75.981053,Kottakkunnu Park,1748599577002.0
+1478,Neyyattinkara Layout,East,Idukki,687397,10.822085,76.130447,Kozhikode Beach,1749999051663.0
+1479,Nedumangad Layout,East,Thrissur,674936,10.788657,76.229609,Idukki Arch Dam,1749647560265.0
+1480,Varkala Layout,Central,Ernakulam,671611,10.939673,76.410301,Kumarakom Bird Sanctuary,1749290479990.0
+1481,Kovalam Layout,East,Kozhikode,689466,10.716055,76.335569,Thrissur Pooram Ground,1751402362184.0
+1482,Kazhakkoottam Layout,North,Idukki,678158,11.125883,76.102848,,1748630078605.0
+1483,Technopark Layout,West,Kannur,677824,10.590008,76.031719,Sabarimala Temple,1750160032446.0
+1484,Peroorkada Layout,East,Ernakulam,677206,10.990855,76.498817,Alappuzha Beach,1749211364463.0
+1485,Kowdiar Layout,South,Kollam,690870,10.723296,76.328888,Thrissur Pooram Ground,1749271707488.0
+1486,Sasthamangalam Layout,West,Wayanad,690386,10.836555,76.154295,Palakkad Fort,1749207943355.0
+1487,Palarivattom Layout,Central,Idukki,672276,10.650487,76.170393,Padmanabhaswamy Temple,1751337382992.0
+1488,Edapally Layout,East,Alappuzha,680947,10.562996,76.555723,Ashtamudi Lake,1751393954412.0
+1489,Kakkanad Layout,North,Kottayam,681540,11.132225,76.320995,Palakkad Fort,1750506465156.0
+1490,Aluva Layout,North,Thiruvananthapuram,670570,10.89086,76.565348,Kovalam Beach,1750637797637.0
+1491,Kalamassery Layout,South,Pathanamthitta,674804,11.015654,76.031095,Eravikulam National Park,1750420772438.0
+1492,Muvattupuzha Layout,East,Wayanad,681495,11.144376,76.125504,Chembra Peak,1750447119532.0
+1493,Angamaly Layout,North,Kasaragod,681555,10.73118,76.171343,Varkala Cliff,1748961105098.0
+1494,Perumbavoor Layout,Central,Idukki,687017,10.987429,75.983536,Palakkad Fort,1751308759317.0
+1495,Kothamangalam Layout,South,Kollam,686313,10.569043,76.317651,Bekal Fort,1750020496858.0
+1496,Thodupuzha Layout,South,Wayanad,672926,10.666805,76.543989,Kottakkunnu Park,1752244104938.0
+1497,Manjeri Layout,West,Palakkad,687266,10.655471,76.517296,Eravikulam National Park,1750156244852.0
+1498,Tirur Layout,West,Alappuzha,679053,10.736094,75.99576,Eravikulam National Park,1752059539614.0
+1499,Kondotty Layout,West,Ernakulam,684204,11.0277,76.311097,Chembra Peak,1749715505235.0
+1500,Perinthalmanna Layout,North,Thiruvananthapuram,686349,11.10684,76.059379,Kovalam Beach,1749721403251.0
+1501,Nilambur Layout,West,Malappuram,691769,10.648064,76.263195,,1749742641695.0
+1502,Irinjalakuda Layout,North,Palakkad,671342,10.680895,76.466382,,1750574317915.0
+1503,Chalakudy Layout,Central,Thiruvananthapuram,684101,10.761853,76.471566,,1749068297669.0
+1504,Kodungallur Layout,Central,Kannur,686450,10.949696,76.432431,Kozhikode Beach,1751539958215.0
+1505,Guruvayur Layout,Central,Kozhikode,694021,10.668536,76.322235,,1749416786969.0
+1506,Kunnamkulam Layout,North,Palakkad,681621,10.699737,76.3782,Sabarimala Temple,1752360149761.0
+1507,Thalassery Layout,North,Kannur,679897,10.908723,76.075081,Eravikulam National Park,1751931586876.0
+1508,Payyannur Layout,West,Kozhikode,692392,11.011096,76.121112,Alappuzha Beach,1749769852593.0
+1509,Mattannur Layout,Central,Ernakulam,679744,10.890499,76.348091,Sabarimala Temple,1751837207029.0
+1510,Kuthuparamba Layout,East,Ernakulam,674542,10.866443,76.38758,Chembra Peak,1750488471937.0
+1511,Iritty Layout,Central,Alappuzha,685288,10.802803,76.217255,,1750877296327.0
+1512,Kanhangad Layout,North,Pathanamthitta,683793,10.603557,76.055451,Palakkad Fort,1750969265821.0
+1513,Hosdurg Layout,West,Kollam,674171,10.923034,76.511047,Marine Drive Kochi,1751720939847.0
+1514,Nileshwar Layout,East,Kozhikode,683204,10.952548,76.248785,Kovalam Beach,1750453433074.0
+1515,Kayamkulam Layout,North,Ernakulam,671793,10.712605,76.562804,,1751029469535.0
+1516,Mavelikkara Layout,North,Kasaragod,679522,10.889766,76.385456,Thrissur Pooram Ground,1751657107055.0
+1517,Chengannur Layout,West,Idukki,686739,10.994118,76.002912,St. Angelo Fort,1750890783153.0
+1518,Tiruvalla Layout,East,Kozhikode,677326,11.087531,76.354901,Kumarakom Bird Sanctuary,1751565491549.0
+1519,Adoor Layout,North,Pathanamthitta,685892,10.924698,76.09152,,1749134024834.0
+1520,Pala Layout,West,Ernakulam,687034,10.608618,76.093676,Kovalam Beach,1750382974685.0
+1521,Changanacherry Layout,East,Thiruvananthapuram,673992,10.730454,76.261332,Palakkad Fort,1752091963315.0
+1522,Ettumanoor Layout,West,Kannur,690079,10.959292,76.486688,Bekal Fort,1749104923368.0
+1523,Vaikom Layout,North,Kozhikode,674643,11.04163,76.365579,Athirapally Falls,1749337301160.0
+1524,Erattupetta Layout,East,Palakkad,679504,10.724169,76.031112,Chembra Peak,1751344548200.0
+1525,Kalpetta Layout,Central,Alappuzha,682643,10.969092,76.035502,Bekal Fort,1749113170429.0
+1526,Mananthavady Layout,North,Kannur,684978,10.622576,76.204758,Marine Drive Kochi,1751247522000.0
+1527,Sulthan Bathery Layout,West,Palakkad,671397,11.095365,76.183936,,1752266783029.0
+1528,Thiruvananthapuram Colony,East,Kannur,670299,11.139552,76.185749,Kovalam Beach,1749382093802.0
+1529,Kochi Colony,Central,Wayanad,687206,10.784875,76.008759,Chembra Peak,1751294012424.0
+1530,Kozhikode Colony,West,Kollam,685057,10.979609,76.443118,Kumarakom Bird Sanctuary,1750168711008.0
+1531,Thrissur Colony,North,Kasaragod,691140,10.840747,76.548633,Ashtamudi Lake,1750950868470.0
+1532,Kannur Colony,West,Pathanamthitta,691592,10.86576,76.048753,Periyar Wildlife Sanctuary,1749971857590.0
+1533,Kollam Colony,West,Kottayam,683231,10.591042,75.988813,Palakkad Fort,1748891438023.0
+1534,Alappuzha Colony,North,Palakkad,692261,10.836348,76.427046,Palakkad Fort,1748929626172.0
+1535,Palakkad Colony,South,Wayanad,682586,11.003988,76.223134,,1751104906063.0
+1536,Malappuram Colony,Central,Ernakulam,671227,11.058581,76.014829,Padmanabhaswamy Temple,1749224413116.0
+1537,Kottayam Colony,Central,Ernakulam,692896,10.820206,76.05103,Athirapally Falls,1749334652848.0
+1538,Munnar Colony,South,Kannur,686093,10.813009,76.142754,Ashtamudi Lake,1750341086430.0
+1539,Wayanad Colony,West,Pathanamthitta,676302,10.602111,75.985646,Thrissur Pooram Ground,1749350995977.0
+1540,Pathanamthitta Colony,North,Pathanamthitta,674606,11.086475,76.186837,Athirapally Falls,1752189761266.0
+1541,Kasaragod Colony,North,Kollam,676073,10.959917,76.545746,Kovalam Beach,1750607857424.0
+1542,Attingal Colony,South,Kasaragod,676799,10.892722,76.25534,Athirapally Falls,1752142217862.0
+1543,Neyyattinkara Colony,South,Pathanamthitta,672201,10.813827,76.346382,Periyar Wildlife Sanctuary,1748812425113.0
+1544,Nedumangad Colony,South,Pathanamthitta,686950,10.729436,76.041856,Athirapally Falls,1749898089722.0
+1545,Varkala Colony,North,Thrissur,679500,11.103864,76.121929,Kozhikode Beach,1752223912149.0
+1546,Kovalam Colony,South,Kannur,672451,10.871154,76.115939,Kovalam Beach,1749817857681.0
+1547,Kazhakkoottam Colony,East,Kottayam,671857,10.878065,76.506185,Kottakkunnu Park,1751282410094.0
+1548,Technopark Colony,North,Thiruvananthapuram,681078,10.803343,76.091407,Marine Drive Kochi,1749075040097.0
+1549,Peroorkada Colony,South,Malappuram,694048,10.748266,76.425507,Marine Drive Kochi,1749488768176.0
+1550,Kowdiar Colony,East,Ernakulam,688477,11.093094,76.392954,Marine Drive Kochi,1749962195392.0
+1551,Sasthamangalam Colony,North,Alappuzha,689601,10.994074,76.528718,Varkala Cliff,1749032846133.0
+1552,Palarivattom Colony,Central,Wayanad,671368,10.612937,76.269058,Chembra Peak,1750330145235.0
+1553,Edapally Colony,East,Kannur,677464,10.563366,76.004314,Alappuzha Beach,1750771110790.0
+1554,Kakkanad Colony,West,Kasaragod,682432,10.959665,76.413854,Marine Drive Kochi,1750139488316.0
+1555,Aluva Colony,East,Wayanad,674104,10.808331,76.2272,,1750357793200.0
+1556,Kalamassery Colony,North,Kottayam,682050,10.761573,76.176975,Palakkad Fort,1749473375994.0
+1557,Muvattupuzha Colony,North,Kottayam,670330,10.686776,76.419585,Athirapally Falls,1750916550224.0
+1558,Angamaly Colony,North,Pathanamthitta,670489,11.074453,76.121053,,1748720129601.0
+1559,Perumbavoor Colony,South,Palakkad,675918,10.720058,76.159576,Palakkad Fort,1749732703097.0
+1560,Kothamangalam Colony,South,Kottayam,683036,10.837721,76.044526,,1749551395898.0
+1561,Thodupuzha Colony,West,Thrissur,686218,10.973653,76.459155,Palakkad Fort,1750381797690.0
+1562,Manjeri Colony,Central,Kollam,688069,10.72611,76.363286,Kottakkunnu Park,1749846288764.0
+1563,Tirur Colony,West,Malappuram,673421,10.582899,76.511355,Varkala Cliff,1749678462484.0
+1564,Kondotty Colony,North,Thrissur,674494,11.055355,76.283697,Athirapally Falls,1749382048698.0
+1565,Perinthalmanna Colony,North,Kollam,693754,11.040328,76.056277,Idukki Arch Dam,1751268133967.0
+1566,Nilambur Colony,East,Ernakulam,670698,10.849844,75.991354,Sabarimala Temple,1749767063359.0
+1567,Irinjalakuda Colony,North,Thiruvananthapuram,679146,11.063245,76.201462,,1750120003736.0
+1568,Chalakudy Colony,East,Palakkad,671456,10.685169,76.198696,Athirapally Falls,1748701253476.0
+1569,Kodungallur Colony,Central,Thiruvananthapuram,687746,11.008298,76.533434,Eravikulam National Park,1752033709635.0
+1570,Guruvayur Colony,Central,Pathanamthitta,694685,10.905075,76.425451,Bekal Fort,1752195134842.0
+1571,Kunnamkulam Colony,East,Pathanamthitta,693896,11.10764,76.42254,Athirapally Falls,1750143722173.0
+1572,Thalassery Colony,Central,Kasaragod,687524,10.828602,76.314662,Kovalam Beach,1749593924041.0
+1573,Payyannur Colony,South,Alappuzha,685314,10.99788,76.525897,,1748542012280.0
+1574,Mattannur Colony,Central,Pathanamthitta,692368,11.12108,76.022422,Athirapally Falls,1749747358362.0
+1575,Kuthuparamba Colony,Central,Kottayam,682931,10.573664,76.135662,Kottakkunnu Park,1751837295296.0
+1576,Iritty Colony,West,Thiruvananthapuram,674074,10.734637,76.367566,Ashtamudi Lake,1750382943791.0
+1577,Kanhangad Colony,East,Thiruvananthapuram,684415,10.555822,75.993302,Athirapally Falls,1749412426401.0
+1578,Hosdurg Colony,East,Thiruvananthapuram,688992,11.113801,76.136967,Eravikulam National Park,1748751864676.0
+1579,Nileshwar Colony,East,Kozhikode,678455,11.010086,76.136787,St. Angelo Fort,1749453556811.0
+1580,Kayamkulam Colony,South,Kozhikode,690249,10.944087,76.110703,Ashtamudi Lake,1751416453369.0
+1581,Mavelikkara Colony,West,Kasaragod,684429,10.898434,75.996273,Marine Drive Kochi,1751545766990.0
+1582,Chengannur Colony,Central,Kannur,670529,10.957533,76.485594,Marine Drive Kochi,1751056266477.0
+1583,Tiruvalla Colony,South,Kollam,673578,10.596987,76.237388,Palakkad Fort,1749353153362.0
+1584,Adoor Colony,Central,Kottayam,682169,11.047983,76.37971,,1750308497593.0
+1585,Pala Colony,Central,Kozhikode,670810,10.746424,76.443999,Bekal Fort,1752331070267.0
+1586,Changanacherry Colony,Central,Palakkad,679636,10.92365,76.067288,,1749121316752.0
+1587,Ettumanoor Colony,West,Thiruvananthapuram,673482,10.915923,76.455921,Kovalam Beach,1751841765785.0
+1588,Vaikom Colony,West,Wayanad,681274,11.114464,76.198404,St. Angelo Fort,1750113567626.0
+1589,Erattupetta Colony,North,Ernakulam,677360,10.889741,76.569788,Bekal Fort,1750791647294.0
+1590,Kalpetta Colony,North,Kasaragod,687294,11.029423,76.335361,Kovalam Beach,1750370955380.0
+1591,Mananthavady Colony,Central,Kannur,676391,11.052105,76.146939,Palakkad Fort,1751908504416.0
+1592,Sulthan Bathery Colony,Central,Thrissur,684937,10.73939,76.554538,Idukki Arch Dam,1751624144863.0
+1593,Thiruvananthapuram Nagar,East,Kollam,672612,10.761691,76.274486,Varkala Cliff,1751076194028.0
+1594,Kochi Nagar,South,Palakkad,683725,10.688358,76.467793,Athirapally Falls,1749528826151.0
+1595,Kozhikode Nagar,East,Idukki,689162,10.950042,76.334427,Eravikulam National Park,1749824751178.0
+1596,Thrissur Nagar,North,Ernakulam,683386,10.803114,76.561049,Alappuzha Beach,1752341722819.0
+1597,Kannur Nagar,South,Palakkad,670509,10.650563,76.222275,Varkala Cliff,1751667333614.0
+1598,Kollam Nagar,North,Kozhikode,671117,11.050815,75.985459,Kozhikode Beach,1749045358136.0
+1599,Alappuzha Nagar,West,Kasaragod,687345,11.101674,76.513656,Sabarimala Temple,1751470085955.0
+1600,Palakkad Nagar,West,Thrissur,693331,10.726535,76.173185,Eravikulam National Park,1751017178675.0
+1601,Malappuram Nagar,West,Kottayam,673532,11.14698,75.998243,Chembra Peak,1750404790801.0
+1602,Kottayam Nagar,East,Idukki,684738,10.994918,76.232514,St. Angelo Fort,1751626914278.0
+1603,Munnar Nagar,South,Wayanad,689319,11.100305,76.533073,,1752323369158.0
+1604,Wayanad Nagar,North,Kottayam,689434,10.772424,76.360743,Idukki Arch Dam,1749235816330.0
+1605,Pathanamthitta Nagar,West,Wayanad,689271,10.71808,76.434904,Varkala Cliff,1749941887284.0
+1606,Kasaragod Nagar,North,Kottayam,686964,11.088881,76.318997,Bekal Fort,1749701970345.0
+1607,Attingal Nagar,Central,Alappuzha,680440,11.00488,76.543208,,1751631993545.0
+1608,Neyyattinkara Nagar,South,Alappuzha,687012,10.717454,76.49885,Chembra Peak,1749699967865.0
+1609,Nedumangad Nagar,South,Ernakulam,679433,10.714809,76.23445,Kumarakom Bird Sanctuary,1749591039121.0
+1610,Varkala Nagar,West,Pathanamthitta,673478,11.10521,76.37096,,1749365184398.0
+1611,Kovalam Nagar,West,Kasaragod,686670,11.003419,75.98751,Athirapally Falls,1750787131264.0
+1612,Kazhakkoottam Nagar,South,Thiruvananthapuram,686003,11.050003,75.986566,Periyar Wildlife Sanctuary,1750308614541.0
+1613,Technopark Nagar,East,Malappuram,674135,11.049123,76.148065,,1751510430731.0
+1614,Peroorkada Nagar,North,Palakkad,684165,10.846453,76.023218,,1749672747382.0
+1615,Kowdiar Nagar,North,Kollam,672591,10.997067,76.104565,,1749149938175.0
+1616,Sasthamangalam Nagar,West,Kollam,679048,10.822578,76.412413,Kozhikode Beach,1751512524969.0
+1617,Palarivattom Nagar,Central,Thiruvananthapuram,684201,10.610763,76.394162,Alappuzha Beach,1752090718807.0
+1618,Edapally Nagar,West,Idukki,690516,10.571882,76.351798,,1749064672229.0
+1619,Kakkanad Nagar,West,Alappuzha,677216,10.954509,76.130272,Ashtamudi Lake,1751627419152.0
+1620,Aluva Nagar,East,Kannur,674319,10.669644,76.496618,Alappuzha Beach,1748490534077.0
+1621,Kalamassery Nagar,East,Ernakulam,686079,10.885142,76.096228,Bekal Fort,1751431658727.0
+1622,Muvattupuzha Nagar,Central,Kottayam,682462,10.929116,76.111929,Kovalam Beach,1751298339961.0
+1623,Angamaly Nagar,South,Kannur,677599,11.075523,76.371885,Sabarimala Temple,1751044512298.0
+1624,Perumbavoor Nagar,Central,Malappuram,685761,10.72775,76.102458,Kumarakom Bird Sanctuary,1750278942606.0
+1625,Kothamangalam Nagar,East,Kollam,678107,10.947951,76.040592,Eravikulam National Park,1751314110642.0
+1626,Thodupuzha Nagar,North,Kollam,692839,10.789354,76.047935,Varkala Cliff,1751058327840.0
+1627,Manjeri Nagar,East,Idukki,677696,10.567878,76.131854,Bekal Fort,1748737948003.0
+1628,Tirur Nagar,West,Pathanamthitta,680591,10.707463,76.161671,Idukki Arch Dam,1750303017023.0
+1629,Kondotty Nagar,East,Kannur,671791,10.71149,76.408012,Marine Drive Kochi,1749801843139.0
+1630,Perinthalmanna Nagar,East,Alappuzha,677252,10.894003,76.071021,Thrissur Pooram Ground,1751110920508.0
+1631,Nilambur Nagar,West,Kollam,674235,10.913477,75.983052,Sabarimala Temple,1748864432437.0
+1632,Irinjalakuda Nagar,Central,Kollam,688118,10.588579,76.000629,Athirapally Falls,1749329092509.0
+1633,Chalakudy Nagar,South,Kasaragod,687554,10.787816,76.401792,Ashtamudi Lake,1750082602149.0
+1634,Kodungallur Nagar,Central,Alappuzha,677066,10.882271,76.120322,,1752108117398.0
+1635,Guruvayur Nagar,North,Pathanamthitta,687255,10.612012,76.209862,Ashtamudi Lake,1749692661114.0
+1636,Kunnamkulam Nagar,Central,Thiruvananthapuram,677537,10.929433,76.383942,,1751697662110.0
+1637,Thalassery Nagar,North,Kasaragod,682382,10.943666,76.049816,Kottakkunnu Park,1752178991781.0
+1638,Payyannur Nagar,North,Ernakulam,672422,10.853206,76.393194,Padmanabhaswamy Temple,1748540115480.0
+1639,Mattannur Nagar,West,Kottayam,674976,10.607834,76.324017,Kumarakom Bird Sanctuary,1751847369035.0
+1640,Kuthuparamba Nagar,Central,Alappuzha,686789,10.99659,76.152392,Thrissur Pooram Ground,1749611830796.0
+1641,Iritty Nagar,West,Palakkad,682340,10.725243,76.026937,Athirapally Falls,1749673197061.0
+1642,Kanhangad Nagar,East,Kannur,693032,10.870422,76.117868,,1750611548605.0
+1643,Hosdurg Nagar,East,Kollam,694993,10.878449,76.036083,Padmanabhaswamy Temple,1750183399308.0
+1644,Nileshwar Nagar,South,Palakkad,682119,10.836584,76.036469,St. Angelo Fort,1751954352498.0
+1645,Kayamkulam Nagar,North,Ernakulam,688380,10.652053,76.489997,Palakkad Fort,1748837099556.0
+1646,Mavelikkara Nagar,South,Alappuzha,690202,11.053342,76.285143,Palakkad Fort,1748729915128.0
+1647,Chengannur Nagar,East,Kannur,683496,10.737373,76.173821,Eravikulam National Park,1751436022174.0
+1648,Tiruvalla Nagar,West,Kottayam,683322,11.073357,76.131987,Athirapally Falls,1751889992445.0
+1649,Adoor Nagar,East,Malappuram,686378,10.73831,76.362305,Varkala Cliff,1750686264812.0
+1650,Pala Nagar,West,Kasaragod,694238,11.146153,76.019961,,1751480079786.0
+1651,Changanacherry Nagar,North,Alappuzha,674171,11.004632,76.068356,Ashtamudi Lake,1749324487424.0
+1652,Ettumanoor Nagar,East,Kasaragod,673725,10.573937,76.225609,Kovalam Beach,1750569279645.0
+1653,Vaikom Nagar,South,Wayanad,687927,10.801388,75.976655,,1749740480962.0
+1654,Erattupetta Nagar,Central,Malappuram,680564,10.91956,76.194079,St. Angelo Fort,1749723185682.0
+1655,Kalpetta Nagar,West,Idukki,676700,11.032188,76.542297,Kottakkunnu Park,1750504497163.0
+1656,Mananthavady Nagar,East,Thrissur,680820,11.106748,76.403178,St. Angelo Fort,1749182197748.0
+1657,Sulthan Bathery Nagar,West,Wayanad,685528,10.556393,76.220882,Kozhikode Beach,1748500862257.0
+1658,Thiruvananthapuram Road Area,Central,Wayanad,676150,10.670061,76.027409,Thrissur Pooram Ground,1748739255955.0
+1659,Kochi Road Area,West,Palakkad,689480,10.644372,76.181372,Palakkad Fort,1749958380938.0
+1660,Kozhikode Road Area,North,Thrissur,678998,10.721013,76.518006,Kumarakom Bird Sanctuary,1750054233265.0
+1661,Thrissur Road Area,West,Pathanamthitta,683215,11.111085,76.307767,Alappuzha Beach,1748809557422.0
+1662,Kannur Road Area,West,Kozhikode,673375,10.988895,76.139091,Thrissur Pooram Ground,1749020989915.0
+1663,Kollam Road Area,West,Kottayam,691130,11.010133,76.169196,Periyar Wildlife Sanctuary,1751074289738.0
+1664,Alappuzha Road Area,Central,Pathanamthitta,694159,11.073302,76.372198,Ashtamudi Lake,1748488270941.0
+1665,Palakkad Road Area,South,Thrissur,672993,11.108228,76.340054,,1750518902333.0
+1666,Hitech City,North,Medchal,500010,17.622572,78.218014,Necklace Road,1750303903713.0
+1667,Banjara Hills,East,Medchal,500039,17.385225,78.257078,Mecca Masjid,1751800759473.0
+1668,Secunderabad,East,Sangareddy,500046,17.272057,78.499891,NTR Gardens,1749190264098.0
+1669,Gachibowli,Central,Rangareddy,500056,17.421292,78.480756,Salar Jung Museum,1750872984086.0
+1670,Kukatpally,East,Medchal,500023,17.100177,78.406112,Qutb Shahi Tombs,1751605647185.0
+1671,Charminar,East,Rangareddy,500079,17.420876,78.78544,Mecca Masjid,1750084001922.0
+1672,Jubilee Hills,South,Hyderabad,500026,17.350248,78.502302,,1749809917905.0
+1673,Uppal,Central,Hyderabad,500048,17.634484,78.488376,,1749649445601.0
+1674,LB Nagar,North,Medchal,500083,17.372241,78.21305,Ramoji Film City,1749654367644.0
+1675,Ameerpet,North,Vikarabad,500004,17.602911,78.743245,Necklace Road,1750582624567.0
+1676,Madhapur,South,Sangareddy,500083,17.535352,78.671158,,1748600653836.0
+1677,Begumpet,West,Rangareddy,500023,17.607548,78.265689,Salar Jung Museum,1748717524297.0
+1678,Kondapur,East,Hyderabad,500041,17.143485,78.51315,NTR Gardens,1751290455496.0
+1679,Dilsukhnagar,West,Hyderabad,500043,17.587364,78.695638,Birla Mandir,1750997290780.0
+1680,Mehdipatnam,Central,Vikarabad,500002,17.649327,78.428604,Golconda Fort,1748755779168.0
+1681,Tolichowki,South,Vikarabad,500019,17.522374,78.237081,Ramoji Film City,1751090412286.0
+1682,Masab Tank,South,Vikarabad,500053,17.188781,78.634797,Charminar,1749813241445.0
+1683,Koti,Central,Vikarabad,500045,17.155629,78.466451,Hussain Sagar Lake,1750908564462.0
+1684,Nampally,East,Hyderabad,500015,17.635807,78.296201,,1749840457658.0
+1685,Abids,West,Hyderabad,500022,17.558242,78.317216,Hussain Sagar Lake,1752244338391.0
+1686,Himayatnagar,South,Medchal,500088,17.47039,78.727588,Chowmahalla Palace,1749810331793.0
+1687,Narayanguda,North,Sangareddy,500037,17.191802,78.270956,Nehru Zoological Park,1752064279963.0
+1688,Musheerabad,South,Medchal,500026,17.191267,78.363659,Ramoji Film City,1748873706760.0
+1689,Trimulgherry,East,Medchal,500075,17.303168,78.650122,Birla Mandir,1748634558823.0
+1690,Bowenpally,West,Sangareddy,500020,17.407769,78.313098,Qutb Shahi Tombs,1751251383157.0
+1691,Alwal,Central,Rangareddy,500044,17.504792,78.488959,Ramoji Film City,1748866600486.0
+1692,Quthbullapur,West,Rangareddy,500034,17.215953,78.343208,GVK One Mall,1751304315169.0
+1693,Kompally,South,Sangareddy,500018,17.365348,78.380495,HICC Convention Centre,1752347746211.0
+1694,Medchal,North,Medchal,500090,17.147768,78.40203,Birla Mandir,1750286732555.0
+1695,Chintal,East,Medchal,500044,17.473729,78.246825,Cyber Towers,1749175787223.0
+1696,Balanagar,East,Vikarabad,500024,17.536227,78.450105,HICC Convention Centre,1750950551684.0
+1697,Moosapet,East,Sangareddy,500061,17.585458,78.338245,Shilparamam,1750549369071.0
+1698,Erragadda,East,Medchal,500006,17.667459,78.71316,GVK One Mall,1748940035040.0
+1699,Miyapur,East,Sangareddy,500035,17.657389,78.42715,,1750676700930.0
+1700,Hafeezpet,South,Medchal,500077,17.664141,78.752408,HICC Convention Centre,1751705971556.0
+1701,Chandanagar,South,Rangareddy,500085,17.284888,78.762648,Cyber Towers,1751882122532.0
+1702,Nallagandla,South,Medchal,500059,17.322596,78.463053,NTR Gardens,1752269061745.0
+1703,Tellapur,South,Medchal,500040,17.133225,78.32841,Hussain Sagar Lake,1751586933535.0
+1704,Manikonda,South,Rangareddy,500088,17.418209,78.652065,,1749161116300.0
+1705,Narsingi,Central,Hyderabad,500061,17.414897,78.423128,Inorbit Mall,1751347714420.0
+1706,Puppalaguda,East,Sangareddy,500032,17.542834,78.244195,,1751754050274.0
+1707,Financial District,South,Sangareddy,500042,17.623813,78.678575,Laad Bazaar,1751040632929.0
+1708,Nanakramguda,East,Vikarabad,500010,17.29312,78.588626,Charminar,1749428968643.0
+1709,Kokapet,West,Rangareddy,500031,17.30648,78.390611,Mecca Masjid,1748808670528.0
+1710,Gandipet,South,Rangareddy,500064,17.197782,78.313439,Shilparamam,1750126353190.0
+1711,Rajendranagar,South,Sangareddy,500020,17.255978,78.418789,Golconda Fort,1749597870196.0
+1712,Attapur,East,Rangareddy,500021,17.32393,78.497109,,1751939526923.0
+1713,Khairatabad,North,Medchal,500088,17.524602,78.580221,Charminar,1749167790583.0
+1714,Panjagutta,Central,Rangareddy,500074,17.389182,78.598479,,1751284923623.0
+1715,Greenlands,East,Sangareddy,500007,17.266773,78.341889,Necklace Road,1750633138089.0
+1716,Somajiguda,Central,Sangareddy,500043,17.591501,78.769762,,1749244910072.0
+1717,Padmarao Nagar,East,Vikarabad,500050,17.607189,78.234705,,1751515767312.0
+1718,Malkajgiri,West,Medchal,500026,17.393938,78.555412,Laad Bazaar,1748685293169.0
+1719,Nacharam,East,Medchal,500006,17.157931,78.480473,Qutb Shahi Tombs,1749560535388.0
+1720,Habsiguda,East,Medchal,500087,17.262687,78.678202,Birla Mandir,1749736254849.0
+1721,Tarnaka,Central,Sangareddy,500003,17.353062,78.36531,,1748956476052.0
+1722,Sainikpuri,Central,Hyderabad,500069,17.528208,78.335876,,1748882986139.0
+1723,Ecil,South,Rangareddy,500082,17.38107,78.72233,Necklace Road,1751435997951.0
+1724,AS Rao Nagar,West,Rangareddy,500068,17.426441,78.211085,Golconda Fort,1749107088378.0
+1725,Kapra,West,Hyderabad,500049,17.392579,78.621939,Cyber Towers,1750291552137.0
+1726,Kushaiguda,East,Hyderabad,500024,17.655215,78.340815,Hussain Sagar Lake,1752071057600.0
+1727,Neredmet,East,Hyderabad,500025,17.427537,78.783651,Forum Sujana Mall,1752145748538.0
+1728,Vanasthalipuram,South,Hyderabad,500048,17.429002,78.315826,Ramoji Film City,1751684581317.0
+1729,Hayathnagar,South,Medchal,500065,17.487864,78.549474,Cyber Towers,1749647949129.0
+1730,Saroornagar,North,Sangareddy,500027,17.096231,78.435295,,1749623785095.0
+1731,Hitech City Extension,East,Vikarabad,500082,17.275896,78.319494,,1749870984320.0
+1732,Banjara Hills Extension,South,Hyderabad,500079,17.257699,78.61392,HICC Convention Centre,1750283970988.0
+1733,Secunderabad Extension,West,Medchal,500070,17.318424,78.744624,,1749939648582.0
+1734,Gachibowli Extension,Central,Medchal,500057,17.176067,78.699314,Forum Sujana Mall,1751473507622.0
+1735,Kukatpally Extension,South,Sangareddy,500033,17.326763,78.583119,Hussain Sagar Lake,1751188573904.0
+1736,Charminar Extension,East,Vikarabad,500045,17.134855,78.635507,Cyber Towers,1749730170409.0
+1737,Jubilee Hills Extension,Central,Sangareddy,500087,17.365428,78.28024,Qutb Shahi Tombs,1750902994535.0
+1738,Uppal Extension,East,Sangareddy,500003,17.535833,78.357033,Nehru Zoological Park,1750088633934.0
+1739,LB Nagar Extension,West,Rangareddy,500049,17.449273,78.696501,,1749414414470.0
+1740,Ameerpet Extension,South,Hyderabad,500074,17.258609,78.705636,Mecca Masjid,1750839334189.0
+1741,Madhapur Extension,East,Medchal,500028,17.335908,78.546249,Qutb Shahi Tombs,1751183813363.0
+1742,Begumpet Extension,North,Medchal,500065,17.406376,78.422004,Inorbit Mall,1751727352312.0
+1743,Kondapur Extension,East,Medchal,500058,17.179181,78.710705,Charminar,1750764581779.0
+1744,Dilsukhnagar Extension,Central,Sangareddy,500084,17.188362,78.731069,Laad Bazaar,1750273254173.0
+1745,Mehdipatnam Extension,East,Rangareddy,500082,17.102425,78.321216,GVK One Mall,1748822569830.0
+1746,Tolichowki Extension,West,Vikarabad,500053,17.652293,78.381712,HICC Convention Centre,1751163281113.0
+1747,Masab Tank Extension,East,Hyderabad,500048,17.098632,78.547506,Mecca Masjid,1750847868304.0
+1748,Koti Extension,West,Rangareddy,500021,17.359661,78.620536,Inorbit Mall,1751538220560.0
+1749,Nampally Extension,South,Medchal,500017,17.260789,78.723367,Necklace Road,1750449018606.0
+1750,Abids Extension,South,Vikarabad,500057,17.678828,78.664752,GVK One Mall,1751231502956.0
+1751,Himayatnagar Extension,North,Vikarabad,500043,17.608251,78.732027,Hussain Sagar Lake,1748506363612.0
+1752,Narayanguda Extension,North,Sangareddy,500067,17.682321,78.704001,,1750268186226.0
+1753,Musheerabad Extension,Central,Vikarabad,500016,17.514477,78.550886,Charminar,1750360233886.0
+1754,Trimulgherry Extension,East,Hyderabad,500038,17.571997,78.683685,Golconda Fort,1750037476300.0
+1755,Bowenpally Extension,East,Vikarabad,500081,17.474778,78.443853,,1749103795385.0
+1756,Alwal Extension,Central,Vikarabad,500015,17.518197,78.406579,Chowmahalla Palace,1749520771995.0
+1757,Quthbullapur Extension,East,Rangareddy,500034,17.143275,78.571921,,1752338814446.0
+1758,Kompally Extension,East,Rangareddy,500034,17.290466,78.600216,Necklace Road,1751481394515.0
+1759,Medchal Extension,Central,Vikarabad,500036,17.441657,78.643494,,1749715599281.0
+1760,Chintal Extension,North,Rangareddy,500048,17.423124,78.614982,Birla Mandir,1750914794930.0
+1761,Balanagar Extension,Central,Sangareddy,500057,17.488967,78.279365,Chowmahalla Palace,1749106124966.0
+1762,Moosapet Extension,West,Medchal,500050,17.239383,78.323451,HICC Convention Centre,1749777988571.0
+1763,Erragadda Extension,South,Vikarabad,500002,17.240653,78.619384,GVK One Mall,1750219889433.0
+1764,Miyapur Extension,East,Vikarabad,500022,17.668442,78.573011,GVK One Mall,1749826692049.0
+1765,Hafeezpet Extension,West,Medchal,500049,17.604245,78.477847,GVK One Mall,1750547199674.0
+1766,Chandanagar Extension,South,Sangareddy,500049,17.09354,78.754869,Cyber Towers,1749363406929.0
+1767,Nallagandla Extension,South,Rangareddy,500036,17.450185,78.623957,,1749322660330.0
+1768,Tellapur Extension,Central,Sangareddy,500059,17.426645,78.569882,,1751681947615.0
+1769,Manikonda Extension,West,Rangareddy,500026,17.303136,78.206404,Shilparamam,1750656137292.0
+1770,Narsingi Extension,North,Medchal,500071,17.661994,78.694663,Hussain Sagar Lake,1751903830904.0
+1771,Puppalaguda Extension,North,Sangareddy,500073,17.398769,78.333515,Birla Mandir,1751439034786.0
+1772,Financial District Extension,South,Rangareddy,500089,17.515428,78.293158,Ramoji Film City,1750847517381.0
+1773,Nanakramguda Extension,Central,Hyderabad,500025,17.525002,78.73718,Chowmahalla Palace,1750721168228.0
+1774,Kokapet Extension,Central,Hyderabad,500027,17.221552,78.538106,Necklace Road,1748898867452.0
+1775,Gandipet Extension,West,Hyderabad,500041,17.55901,78.230533,Necklace Road,1748834941037.0
+1776,Rajendranagar Extension,East,Rangareddy,500013,17.410421,78.315696,HICC Convention Centre,1748518042314.0
+1777,Attapur Extension,West,Sangareddy,500015,17.516989,78.452285,HICC Convention Centre,1751937538035.0
+1778,Khairatabad Extension,West,Sangareddy,500001,17.236049,78.431001,Birla Mandir,1749888295468.0
+1779,Panjagutta Extension,West,Sangareddy,500066,17.255253,78.573868,Forum Sujana Mall,1749546341355.0
+1780,Greenlands Extension,Central,Medchal,500087,17.421759,78.371982,Birla Mandir,1750570942051.0
+1781,Somajiguda Extension,North,Medchal,500066,17.367304,78.284579,,1750332289944.0
+1782,Padmarao Nagar Extension,Central,Hyderabad,500057,17.290459,78.598875,NTR Gardens,1751821685309.0
+1783,Malkajgiri Extension,North,Rangareddy,500028,17.26932,78.36993,Inorbit Mall,1748918825646.0
+1784,Nacharam Extension,Central,Vikarabad,500027,17.427605,78.279459,Mecca Masjid,1751851833100.0
+1785,Habsiguda Extension,South,Rangareddy,500079,17.482554,78.382109,Inorbit Mall,1751283520883.0
+1786,Tarnaka Extension,West,Sangareddy,500035,17.222234,78.344413,Cyber Towers,1750069335796.0
+1787,Sainikpuri Extension,South,Medchal,500043,17.521026,78.684239,Cyber Towers,1750303440623.0
+1788,Ecil Extension,West,Sangareddy,500054,17.088404,78.750692,,1750232530126.0
+1789,AS Rao Nagar Extension,Central,Rangareddy,500059,17.545229,78.198388,NTR Gardens,1751320302955.0
+1790,Kapra Extension,Central,Medchal,500048,17.099207,78.443199,Forum Sujana Mall,1750881862535.0
+1791,Kushaiguda Extension,South,Rangareddy,500080,17.386766,78.700542,,1749521068979.0
+1792,Neredmet Extension,South,Medchal,500062,17.649896,78.542464,Golconda Fort,1751832148462.0
+1793,Vanasthalipuram Extension,East,Sangareddy,500032,17.253086,78.550723,Salar Jung Museum,1748717810214.0
+1794,Hayathnagar Extension,Central,Medchal,500069,17.306669,78.740864,,1749053548520.0
+1795,Saroornagar Extension,North,Medchal,500053,17.579586,78.71107,HICC Convention Centre,1749335769003.0
+1796,Hitech City Layout,West,Hyderabad,500057,17.232136,78.53034,Ramoji Film City,1750867698494.0
+1797,Banjara Hills Layout,West,Medchal,500089,17.098111,78.64996,,1751852217843.0
+1798,Secunderabad Layout,Central,Medchal,500058,17.533364,78.315588,Nehru Zoological Park,1750455936775.0
+1799,Gachibowli Layout,Central,Medchal,500026,17.491601,78.609136,Charminar,1749079254789.0
+1800,Kukatpally Layout,North,Sangareddy,500055,17.322785,78.478515,,1750746249477.0
+1801,Charminar Layout,North,Vikarabad,500048,17.094721,78.449024,,1750642372149.0
+1802,Jubilee Hills Layout,Central,Vikarabad,500063,17.254588,78.386952,,1748801295819.0
+1803,Uppal Layout,West,Hyderabad,500072,17.553353,78.505757,Hussain Sagar Lake,1750941790141.0
+1804,LB Nagar Layout,East,Vikarabad,500084,17.68077,78.637844,Laad Bazaar,1751989034294.0
+1805,Ameerpet Layout,Central,Sangareddy,500058,17.618613,78.78331,Shilparamam,1748790443390.0
+1806,Madhapur Layout,South,Vikarabad,500044,17.357428,78.655368,Laad Bazaar,1752296730945.0
+1807,Begumpet Layout,North,Sangareddy,500074,17.261288,78.560914,Charminar,1749444155230.0
+1808,Kondapur Layout,Central,Sangareddy,500020,17.240312,78.320434,Shilparamam,1750763287150.0
+1809,Dilsukhnagar Layout,East,Rangareddy,500074,17.640214,78.722646,HICC Convention Centre,1749132232544.0
+1810,Mehdipatnam Layout,South,Rangareddy,500027,17.270089,78.247238,Golconda Fort,1751824569038.0
+1811,Tolichowki Layout,South,Vikarabad,500045,17.657796,78.383177,Nehru Zoological Park,1751303605935.0
+1812,Masab Tank Layout,South,Rangareddy,500039,17.182973,78.781302,NTR Gardens,1751793997954.0
+1813,Koti Layout,Central,Hyderabad,500018,17.611583,78.753332,,1750087902142.0
+1814,Nampally Layout,North,Sangareddy,500027,17.31325,78.454787,NTR Gardens,1751788149921.0
+1815,Abids Layout,East,Vikarabad,500016,17.140711,78.291758,GVK One Mall,1748999513644.0
+1816,Himayatnagar Layout,South,Rangareddy,500016,17.649417,78.631085,Shilparamam,1750259760617.0
+1817,Narayanguda Layout,South,Rangareddy,500012,17.564875,78.402615,Salar Jung Museum,1750439401437.0
+1818,Musheerabad Layout,North,Hyderabad,500049,17.567047,78.426885,Qutb Shahi Tombs,1750024673743.0
+1819,Trimulgherry Layout,Central,Hyderabad,500056,17.652564,78.577901,Hussain Sagar Lake,1751270386939.0
+1820,Bowenpally Layout,East,Sangareddy,500003,17.655785,78.35153,Shilparamam,1748671660493.0
+1821,Alwal Layout,South,Rangareddy,500023,17.423748,78.263469,Inorbit Mall,1751750801347.0
+1822,Quthbullapur Layout,North,Hyderabad,500077,17.566428,78.706507,Qutb Shahi Tombs,1751129178656.0
+1823,Kompally Layout,East,Rangareddy,500054,17.188452,78.748475,Birla Mandir,1750044755156.0
+1824,Medchal Layout,North,Rangareddy,500004,17.383533,78.370339,Ramoji Film City,1751147898432.0
+1825,Chintal Layout,Central,Hyderabad,500004,17.283949,78.719992,,1752222132581.0
+1826,Balanagar Layout,South,Sangareddy,500006,17.408685,78.644201,Birla Mandir,1749156146062.0
+1827,Moosapet Layout,North,Hyderabad,500045,17.623313,78.241974,Salar Jung Museum,1750519870295.0
+1828,Erragadda Layout,East,Sangareddy,500069,17.349249,78.700849,Charminar,1749814385463.0
+1829,Miyapur Layout,East,Sangareddy,500033,17.161919,78.580525,Salar Jung Museum,1750528891744.0
+1830,Hafeezpet Layout,East,Vikarabad,500026,17.1605,78.49554,Chowmahalla Palace,1749445537773.0
+1831,Chandanagar Layout,North,Hyderabad,500052,17.25438,78.555709,Ramoji Film City,1749269765872.0
+1832,Nallagandla Layout,Central,Medchal,500060,17.486014,78.49865,Ramoji Film City,1751740518226.0
+1833,Tellapur Layout,South,Medchal,500055,17.309862,78.273833,Golconda Fort,1751689160408.0
+1834,Manikonda Layout,East,Hyderabad,500026,17.672718,78.195293,Nehru Zoological Park,1749172091679.0
+1835,Narsingi Layout,East,Medchal,500002,17.428252,78.477007,HICC Convention Centre,1750219082931.0
+1836,Puppalaguda Layout,East,Rangareddy,500059,17.457788,78.514228,,1749676406663.0
+1837,Financial District Layout,West,Medchal,500044,17.683011,78.298492,Inorbit Mall,1751792548215.0
+1838,Nanakramguda Layout,West,Sangareddy,500085,17.142902,78.700429,Ramoji Film City,1748747888760.0
+1839,Kokapet Layout,Central,Sangareddy,500083,17.100248,78.512691,,1750441461658.0
+1840,Gandipet Layout,North,Hyderabad,500071,17.512617,78.26248,Necklace Road,1750350110569.0
+1841,Rajendranagar Layout,West,Hyderabad,500065,17.194567,78.678716,GVK One Mall,1749313794570.0
+1842,Attapur Layout,South,Rangareddy,500003,17.204206,78.633457,Chowmahalla Palace,1750894364087.0
+1843,Khairatabad Layout,West,Vikarabad,500007,17.565156,78.404294,GVK One Mall,1749193000696.0
+1844,Panjagutta Layout,Central,Rangareddy,500013,17.493238,78.567644,Nehru Zoological Park,1752098483021.0
+1845,Greenlands Layout,South,Vikarabad,500079,17.339409,78.308018,,1750198535754.0
+1846,Somajiguda Layout,Central,Sangareddy,500067,17.668205,78.722947,Chowmahalla Palace,1751575823544.0
+1847,Padmarao Nagar Layout,Central,Hyderabad,500010,17.235798,78.520154,Hussain Sagar Lake,1748731157533.0
+1848,Malkajgiri Layout,East,Rangareddy,500019,17.373559,78.282852,Nehru Zoological Park,1750157155571.0
+1849,Nacharam Layout,South,Sangareddy,500051,17.43985,78.335844,Nehru Zoological Park,1749663146730.0
+1850,Habsiguda Layout,South,Sangareddy,500016,17.520587,78.538258,NTR Gardens,1750381108418.0
+1851,Tarnaka Layout,South,Medchal,500042,17.091461,78.257075,Salar Jung Museum,1751791045985.0
+1852,Sainikpuri Layout,West,Sangareddy,500030,17.481253,78.365993,,1751667581573.0
+1853,Ecil Layout,West,Sangareddy,500020,17.127242,78.774096,Shilparamam,1752235907746.0
+1854,AS Rao Nagar Layout,Central,Hyderabad,500049,17.587786,78.339971,Laad Bazaar,1750989263846.0
+1855,Kapra Layout,South,Sangareddy,500038,17.21978,78.24853,Qutb Shahi Tombs,1749513143804.0
+1856,Kushaiguda Layout,East,Sangareddy,500054,17.118992,78.249814,Ramoji Film City,1752362591613.0
+1857,Neredmet Layout,Central,Vikarabad,500043,17.336787,78.688478,Hussain Sagar Lake,1748532317225.0
+1858,Vanasthalipuram Layout,North,Sangareddy,500032,17.43647,78.319533,Ramoji Film City,1748923328204.0
+1859,Hayathnagar Layout,East,Vikarabad,500078,17.587447,78.412193,Mecca Masjid,1748657623403.0
+1860,Saroornagar Layout,West,Hyderabad,500076,17.587923,78.572307,,1748884450680.0
+1861,Hitech City Colony,North,Rangareddy,500047,17.433073,78.612283,Mecca Masjid,1751561827746.0
+1862,Banjara Hills Colony,North,Medchal,500083,17.557882,78.69804,GVK One Mall,1748636900210.0
+1863,Secunderabad Colony,East,Sangareddy,500086,17.629849,78.316324,Shilparamam,1748901160814.0
+1864,Gachibowli Colony,Central,Sangareddy,500004,17.522434,78.696358,Qutb Shahi Tombs,1749990253893.0
+1865,Kukatpally Colony,South,Medchal,500058,17.555226,78.381407,Ramoji Film City,1751777959693.0
+1866,Charminar Colony,South,Rangareddy,500072,17.547485,78.515067,Mecca Masjid,1751712281151.0
+1867,Jubilee Hills Colony,Central,Rangareddy,500064,17.598988,78.386958,Nehru Zoological Park,1749836303803.0
+1868,Uppal Colony,Central,Hyderabad,500012,17.468671,78.374455,Birla Mandir,1751726219707.0
+1869,LB Nagar Colony,East,Rangareddy,500034,17.598586,78.477964,Necklace Road,1752324146810.0
+1870,Ameerpet Colony,Central,Rangareddy,500022,17.278656,78.253588,GVK One Mall,1751484257640.0
+1871,Madhapur Colony,West,Medchal,500072,17.407953,78.425483,NTR Gardens,1748877793945.0
+1872,Begumpet Colony,North,Vikarabad,500085,17.327782,78.344722,Forum Sujana Mall,1749996357927.0
+1873,Kondapur Colony,East,Rangareddy,500050,17.147176,78.760345,Cyber Towers,1751111418966.0
+1874,Dilsukhnagar Colony,West,Hyderabad,500042,17.684663,78.452222,,1750830387188.0
+1875,Mehdipatnam Colony,South,Medchal,500004,17.381696,78.686649,Nehru Zoological Park,1752235480301.0
+1876,Tolichowki Colony,South,Sangareddy,500083,17.571915,78.273926,Charminar,1752159869071.0
+1877,Masab Tank Colony,West,Sangareddy,500057,17.333716,78.517436,Laad Bazaar,1749275913190.0
+1878,Koti Colony,West,Vikarabad,500052,17.461353,78.719862,Ramoji Film City,1751512250653.0
+1879,Nampally Colony,Central,Medchal,500056,17.307137,78.726732,Shilparamam,1750797667659.0
+1880,Abids Colony,Central,Hyderabad,500089,17.165696,78.702667,Nehru Zoological Park,1751893691632.0
+1881,Himayatnagar Colony,West,Vikarabad,500017,17.142973,78.737188,Inorbit Mall,1750776153317.0
+1882,Narayanguda Colony,Central,Hyderabad,500078,17.221695,78.395706,Forum Sujana Mall,1752003301149.0
+1883,Musheerabad Colony,South,Sangareddy,500035,17.429555,78.218621,Inorbit Mall,1751015395944.0
+1884,Trimulgherry Colony,East,Hyderabad,500022,17.098269,78.455781,Qutb Shahi Tombs,1750523894980.0
+1885,Bowenpally Colony,South,Hyderabad,500088,17.297647,78.759541,Ramoji Film City,1752327362466.0
+1886,Alwal Colony,North,Vikarabad,500063,17.343498,78.645319,,1750178663688.0
+1887,Quthbullapur Colony,South,Sangareddy,500040,17.408037,78.591501,HICC Convention Centre,1751905972084.0
+1888,Kompally Colony,West,Sangareddy,500019,17.54478,78.774807,Charminar,1751094988178.0
+1889,Medchal Colony,North,Medchal,500076,17.15681,78.773112,GVK One Mall,1750253677098.0
+1890,Chintal Colony,South,Rangareddy,500032,17.672869,78.650941,Birla Mandir,1748603448093.0
+1891,Balanagar Colony,East,Hyderabad,500043,17.138463,78.754388,Mecca Masjid,1751933879093.0
+1892,Moosapet Colony,East,Sangareddy,500090,17.369645,78.695059,Cyber Towers,1750002187510.0
+1893,Erragadda Colony,South,Sangareddy,500033,17.384809,78.29744,Nehru Zoological Park,1749985195446.0
+1894,Miyapur Colony,North,Medchal,500058,17.536089,78.50102,,1751080234915.0
+1895,Hafeezpet Colony,North,Vikarabad,500008,17.494626,78.243994,,1750749357267.0
+1896,Chandanagar Colony,North,Hyderabad,500042,17.315852,78.203292,HICC Convention Centre,1750086708426.0
+1897,Nallagandla Colony,North,Rangareddy,500025,17.466889,78.485621,Qutb Shahi Tombs,1748893264848.0
+1898,Tellapur Colony,South,Vikarabad,500048,17.429391,78.721562,Birla Mandir,1750655760298.0
+1899,Manikonda Colony,South,Sangareddy,500004,17.45825,78.747876,Salar Jung Museum,1751943718340.0
+1900,Narsingi Colony,Central,Medchal,500014,17.294432,78.29495,Salar Jung Museum,1750614194980.0
+1901,Puppalaguda Colony,South,Vikarabad,500020,17.683405,78.738699,Forum Sujana Mall,1752049225491.0
+1902,Financial District Colony,East,Sangareddy,500015,17.486223,78.225978,Chowmahalla Palace,1749505235713.0
+1903,Nanakramguda Colony,East,Rangareddy,500052,17.109954,78.221875,Inorbit Mall,1751959620592.0
+1904,Kokapet Colony,West,Hyderabad,500067,17.139572,78.579582,HICC Convention Centre,1750946778973.0
+1905,Gandipet Colony,West,Vikarabad,500051,17.539154,78.572619,Chowmahalla Palace,1750400535457.0
+1906,Rajendranagar Colony,South,Medchal,500081,17.340792,78.447783,,1748579166896.0
+1907,Attapur Colony,East,Hyderabad,500042,17.421752,78.552498,Cyber Towers,1751787544330.0
+1908,Khairatabad Colony,North,Vikarabad,500006,17.197847,78.240212,HICC Convention Centre,1750808052563.0
+1909,Panjagutta Colony,South,Medchal,500007,17.405575,78.215025,NTR Gardens,1749987621772.0
+1910,Greenlands Colony,West,Hyderabad,500088,17.609223,78.629824,Birla Mandir,1750661845660.0
+1911,Somajiguda Colony,Central,Hyderabad,500028,17.14419,78.756679,Shilparamam,1748790175771.0
+1912,Padmarao Nagar Colony,South,Sangareddy,500027,17.427687,78.55451,,1750115281615.0
+1913,Malkajgiri Colony,South,Hyderabad,500038,17.087843,78.330932,Shilparamam,1749237257232.0
+1914,Nacharam Colony,East,Rangareddy,500048,17.63555,78.427875,Nehru Zoological Park,1751147254970.0
+1915,Habsiguda Colony,Central,Sangareddy,500088,17.427324,78.704946,NTR Gardens,1752250706358.0
+1916,Tarnaka Colony,Central,Sangareddy,500089,17.091136,78.680833,NTR Gardens,1751984605601.0
+1917,Sainikpuri Colony,East,Medchal,500077,17.091258,78.602214,,1751771583702.0
+1918,Ecil Colony,East,Rangareddy,500085,17.4987,78.229015,,1749159372659.0
+1919,AS Rao Nagar Colony,East,Hyderabad,500024,17.407164,78.28712,Mecca Masjid,1749700035833.0
+1920,Kapra Colony,West,Medchal,500037,17.598305,78.3436,Mecca Masjid,1752011031842.0
+1921,Kushaiguda Colony,South,Hyderabad,500072,17.592873,78.307173,Golconda Fort,1750490954934.0
+1922,Neredmet Colony,East,Hyderabad,500015,17.222187,78.686557,Hussain Sagar Lake,1749515116265.0
+1923,Vanasthalipuram Colony,East,Vikarabad,500048,17.347865,78.272355,Golconda Fort,1751323834009.0
+1924,Hayathnagar Colony,West,Rangareddy,500027,17.519946,78.212955,,1749132686725.0
+1925,Saroornagar Colony,Central,Medchal,500023,17.29507,78.30709,Mecca Masjid,1750109035074.0
+1926,Hitech City Nagar,South,Medchal,500065,17.12319,78.297078,Necklace Road,1748585504215.0
+1927,Banjara Hills Nagar,East,Hyderabad,500032,17.445996,78.359384,Forum Sujana Mall,1749840682153.0
+1928,Secunderabad Nagar,North,Hyderabad,500088,17.124079,78.497528,,1751571248609.0
+1929,Gachibowli Nagar,South,Medchal,500048,17.108058,78.727612,Charminar,1750114099068.0
+1930,Kukatpally Nagar,North,Vikarabad,500008,17.573224,78.647917,,1749441097779.0
+1931,Charminar Nagar,North,Vikarabad,500070,17.129354,78.576018,HICC Convention Centre,1751246152628.0
+1932,Jubilee Hills Nagar,East,Medchal,500088,17.454629,78.456503,Inorbit Mall,1751107933489.0
+1933,Uppal Nagar,Central,Medchal,500082,17.357991,78.738356,Forum Sujana Mall,1752253984575.0
+1934,LB Nagar Nagar,Central,Rangareddy,500019,17.257118,78.625287,Mecca Masjid,1749581512613.0
+1935,Ameerpet Nagar,South,Medchal,500003,17.344042,78.366615,,1750239331966.0
+1936,Madhapur Nagar,West,Rangareddy,500052,17.160015,78.5626,Mecca Masjid,1750285585316.0
+1937,Begumpet Nagar,East,Sangareddy,500058,17.351336,78.419766,Shilparamam,1751334557103.0
+1938,Kondapur Nagar,East,Rangareddy,500068,17.208549,78.316876,NTR Gardens,1752228909786.0
+1939,Dilsukhnagar Nagar,West,Medchal,500060,17.413923,78.645086,Cyber Towers,1749393834301.0
+1940,Mehdipatnam Nagar,East,Rangareddy,500061,17.15019,78.578042,Laad Bazaar,1748695352465.0
+1941,Tolichowki Nagar,South,Rangareddy,500044,17.416016,78.280732,GVK One Mall,1750331297381.0
+1942,Masab Tank Nagar,South,Sangareddy,500004,17.501382,78.418282,Ramoji Film City,1751680724043.0
+1943,Koti Nagar,West,Rangareddy,500083,17.326126,78.655815,Laad Bazaar,1749836117161.0
+1944,Nampally Nagar,East,Rangareddy,500017,17.542572,78.478711,GVK One Mall,1751634965130.0
+1945,Abids Nagar,North,Hyderabad,500009,17.13645,78.191901,Golconda Fort,1749900618740.0
+1946,Himayatnagar Nagar,North,Medchal,500046,17.206804,78.277062,Hussain Sagar Lake,1750035615699.0
+1947,Narayanguda Nagar,West,Medchal,500075,17.627709,78.45467,Birla Mandir,1749721228336.0
+1948,Musheerabad Nagar,Central,Hyderabad,500072,17.180887,78.715037,Salar Jung Museum,1750763033333.0
+1949,Trimulgherry Nagar,West,Sangareddy,500021,17.421998,78.563909,Ramoji Film City,1751440171553.0
+1950,Bowenpally Nagar,South,Hyderabad,500085,17.652241,78.732211,,1748645928713.0
+1951,Alwal Nagar,South,Sangareddy,500061,17.312622,78.288975,,1751432259324.0
+1952,Quthbullapur Nagar,Central,Sangareddy,500075,17.428146,78.4551,,1750588923327.0
+1953,Kompally Nagar,West,Medchal,500044,17.677689,78.718594,,1749056377482.0
+1954,Medchal Nagar,West,Medchal,500087,17.321169,78.276392,NTR Gardens,1751200766044.0
+1955,Chintal Nagar,Central,Medchal,500011,17.297827,78.776843,HICC Convention Centre,1750270973885.0
+1956,Balanagar Nagar,South,Medchal,500033,17.200214,78.354848,Charminar,1750579654879.0
+1957,Moosapet Nagar,Central,Rangareddy,500007,17.474643,78.607009,Laad Bazaar,1749926428041.0
+1958,Erragadda Nagar,North,Medchal,500085,17.359853,78.234847,Chowmahalla Palace,1752222183362.0
+1959,Miyapur Nagar,West,Hyderabad,500074,17.096527,78.415103,Mecca Masjid,1750144953018.0
+1960,Hafeezpet Nagar,North,Medchal,500090,17.310085,78.406776,Laad Bazaar,1750225689364.0
+1961,Chandanagar Nagar,Central,Rangareddy,500045,17.51647,78.51813,Ramoji Film City,1748834597065.0
+1962,Nallagandla Nagar,East,Hyderabad,500086,17.633005,78.703587,Charminar,1751958966571.0
+1963,Tellapur Nagar,South,Hyderabad,500032,17.129649,78.410733,Nehru Zoological Park,1751822049873.0
+1964,Manikonda Nagar,North,Hyderabad,500002,17.518864,78.628602,Hussain Sagar Lake,1749147861962.0
+1965,Narsingi Nagar,West,Sangareddy,500081,17.609041,78.658379,,1749000693241.0
+1966,Puppalaguda Nagar,North,Rangareddy,500026,17.635801,78.742637,Hussain Sagar Lake,1748493297552.0
+1967,Financial District Nagar,East,Rangareddy,500027,17.114999,78.234347,GVK One Mall,1749304176419.0
+1968,Nanakramguda Nagar,East,Rangareddy,500064,17.448275,78.298339,HICC Convention Centre,1752191982021.0
+1969,Kokapet Nagar,North,Sangareddy,500024,17.389551,78.234435,Ramoji Film City,1749094814751.0
+1970,Gandipet Nagar,West,Vikarabad,500025,17.50498,78.608421,,1749280165248.0
+1971,Rajendranagar Nagar,Central,Rangareddy,500021,17.321801,78.688324,Laad Bazaar,1750652864311.0
+1972,Attapur Nagar,Central,Rangareddy,500055,17.23557,78.393555,Charminar,1751289325690.0
+1973,Khairatabad Nagar,Central,Medchal,500021,17.123792,78.22437,Golconda Fort,1751139015659.0
+1974,Panjagutta Nagar,East,Hyderabad,500087,17.54366,78.616366,,1751673409707.0
+1975,Greenlands Nagar,North,Medchal,500076,17.547832,78.735386,Hussain Sagar Lake,1750921500252.0
+1976,Somajiguda Nagar,Central,Medchal,500058,17.299868,78.673279,Cyber Towers,1751755631624.0
+1977,Padmarao Nagar Nagar,East,Medchal,500070,17.684458,78.300871,Golconda Fort,1751444040936.0
+1978,Malkajgiri Nagar,Central,Sangareddy,500060,17.612985,78.381321,Mecca Masjid,1750468049311.0
+1979,Nacharam Nagar,East,Sangareddy,500020,17.17025,78.637031,Charminar,1752227860216.0
+1980,Habsiguda Nagar,South,Medchal,500049,17.678857,78.566016,Charminar,1750342453342.0
+1981,Tarnaka Nagar,South,Rangareddy,500076,17.652626,78.316896,,1750505262480.0
+1982,Sainikpuri Nagar,South,Medchal,500044,17.203654,78.485093,Forum Sujana Mall,1749669381843.0
+1983,Ecil Nagar,South,Rangareddy,500063,17.449095,78.486182,Birla Mandir,1750569918536.0
+1984,AS Rao Nagar Nagar,North,Medchal,500014,17.125144,78.38067,Cyber Towers,1749084442496.0
+1985,Kapra Nagar,South,Vikarabad,500064,17.567173,78.436507,,1749799682895.0
+1986,Kushaiguda Nagar,South,Medchal,500081,17.271367,78.557788,Chowmahalla Palace,1750751572408.0
+1987,Neredmet Nagar,Central,Medchal,500048,17.569275,78.705159,Inorbit Mall,1748747919796.0
+1988,Vanasthalipuram Nagar,North,Sangareddy,500048,17.3352,78.312374,Nehru Zoological Park,1752221469360.0
+1989,Hayathnagar Nagar,Central,Sangareddy,500036,17.417997,78.533032,NTR Gardens,1752350241245.0
+1990,Saroornagar Nagar,South,Medchal,500081,17.428365,78.733529,Nehru Zoological Park,1751969990937.0
+1991,Hitech City Road Area,South,Sangareddy,500073,17.366852,78.198338,Salar Jung Museum,1750126683087.0
+1992,Banjara Hills Road Area,South,Vikarabad,500042,17.133785,78.481264,Ramoji Film City,1748764242594.0
+1993,Secunderabad Road Area,East,Sangareddy,500025,17.559769,78.352426,,1752117956372.0
+1994,Gachibowli Road Area,North,Sangareddy,500032,17.219,78.188532,Inorbit Mall,1750890047225.0
+1995,Kukatpally Road Area,South,Medchal,500041,17.375819,78.375201,NTR Gardens,1752016439050.0
+1996,Charminar Road Area,South,Vikarabad,500078,17.157217,78.626752,NTR Gardens,1750725224769.0
+1997,Jubilee Hills Road Area,West,Medchal,500032,17.559426,78.440495,Charminar,1749757460525.0
+1998,Uppal Road Area,Central,Rangareddy,500019,17.262662,78.203993,Laad Bazaar,1748814855471.0
+1999,LB Nagar Road Area,Central,Sangareddy,500019,17.353011,78.415912,Necklace Road,1751734367642.0
+2000,Ameerpet Road Area,Central,Hyderabad,500036,17.358566,78.305368,Cyber Towers,1749176454867.0
